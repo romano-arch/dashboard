@@ -201,6 +201,16 @@ td.r,th.r{text-align:right}
 .kd-dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;padding:10px 14px;margin:6px 0 0;font-size:13px;border-top:1px solid var(--rand)}
 .kd-dl dt{color:var(--neben)} .kd-dl dd{margin:0;text-align:right}
 .kd-ap{padding:10px 14px;border-bottom:1px solid var(--rand);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.kk-kopf{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+.kk-stift{font:inherit;font-size:12.5px;color:var(--neben);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;flex:none}
+.kk-stift:hover{color:var(--text)} .kk-neu{padding:4px 10px}
+.kk-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kk-form label{display:grid;gap:3px;font-size:12.5px;color:var(--neben);min-width:0}
+.kk-form .voll{grid-column:1/-1}
+.kk-form input,.kk-form select{font:inherit;font-size:14px;color:var(--text);border:1px solid #cbd5e1;border-radius:6px;padding:7px 9px;background:#fff;min-height:36px;min-width:0;width:100%;box-sizing:border-box}
+.kk-form input:focus-visible,.kk-form select:focus-visible,.kk-stift:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
+.kk-form .tun{margin-top:2px} .kk-form .kk-weg{margin-left:auto;color:var(--rot)}
+.kk-fehler{margin:0;color:var(--rot);font-weight:500;font-size:13px} .kk-fehler:empty{display:none}
 @media (min-width:1025px){ .kd-seite{position:sticky;top:16px} }
 @media (max-width:1499px){ .kd-haupt .g2{grid-template-columns:1fr} .kd-haupt .g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:1023px){ .kd-zwei{grid-template-columns:1fr} .kd-seite{order:-1} }
@@ -1012,6 +1022,59 @@ function renderKundenListe(){
     + '</tbody></table></div>' + (l.length > zeig.length ? `<button class="mehr-knopf" data-kalle="1">Alle ${l.length} anzeigen</button>` : '')
     : `<div class="leer">Kein Kunde gefunden${wort ? ' für „'+esc(wort)+'“' : ''}.</div>`;
 }
+const KK = {nr:null, rows:null, offen:null, fehler:''};  
+const KK_FELDER = ['anrede','vorname','nachname','funktion','mail','tel','mobil'];
+const kkTel = t => `<a class="mm-link" href="tel:${esc(t.replace(/[^\d+]/g,''))}">${esc(t)}</a>`, kkMail = m => `<a class="mm-link" href="mailto:${esc(m)}">${esc(m)}</a>`;
+const kkName = a => [a.anrede, a.vorname, a.nachname].filter(Boolean).join(' ') || a.funktion || 'Ansprechpartner';
+async function kkLaden(nr){
+  try {
+    const p = JSON.parse(atob((await DB.token()).split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+    if(p.aal !== 'aal2') return;  
+    const r = await DB.api('GET', '/rest/v1/kunden_kontakte?select=id,kunden_nr,anrede,vorname,nachname,funktion,mail,tel,mobil&kunden_nr=eq.'+encodeURIComponent(nr)+'&geloescht=is.false&order=nachname,vorname');
+    if(KK.nr !== nr) return; KK.rows = r; KK.fehler = '';
+  } catch(e){ if(KK.nr !== nr) return; KK.rows = null; KK.fehler = /nicht angemeldet/.test(e.message) || e.status === 404 ? '' : e.message; }
+  kkZeigen();
+}
+function kkZeigen(){ const el = $('k-ap'), k = KD.liste && KD.liste.find(x => x.nr === KK.nr); if(el && k) el.innerHTML = kontakteKarte(k); }
+function kkFormular(a){
+  const f = (n, t, typ, voll) => `<label${voll?' class="voll"':''}>${t}<input name="${n}" type="${typ||'text'}" value="${esc(a[n]||'')}" maxlength="${n==='mail'?200:n==='tel'||n==='mobil'?60:100}" autocomplete="off"></label>`;
+  const anr = ['', 'Herr', 'Frau', ...(a.anrede && !['Herr','Frau'].includes(a.anrede) ? [a.anrede] : [])];
+  return `<form class="kk-form" data-id="${esc(a.id||'')}"><label>Anrede<select name="anrede">${anr.map(x => `<option${x===(a.anrede||'')?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+    ${f('vorname','Vorname')}${f('nachname','Nachname')}${f('funktion','Funktion')}${f('mail','E-Mail','email',true)}${f('tel','Telefon','tel')}${f('mobil','Mobil','tel')}
+    <div class="tun voll"><button class="btn btn-p">Speichern</button><button type="button" class="btn btn-o" data-kk="zu">Abbrechen</button>${a.id ? '<button type="button" class="btn btn-o kk-weg" data-kk="weg">Löschen</button>' : ''}</div>
+    <p class="kk-fehler voll" role="alert"></p></form>`;
+}
+function kontakteKarte(k){
+  const live = KK.nr === k.nr && Array.isArray(KK.rows), ap = live ? KK.rows : k.kontakte;
+  const zeile = a => live && KK.offen === a.id ? `<div class="kd-ap">${kkFormular(a)}</div>`
+    : `<div class="kd-ap"><div class="kk-kopf"><b>${esc(kkName(a))}</b>${live ? `<button class="kk-stift" data-kk="auf" data-id="${esc(a.id)}">Bearbeiten</button>` : ''}</div>
+      ${a.funktion && kkName(a) !== a.funktion ? `<div class="neben">${esc(a.funktion)}</div>` : ''}${a.mail ? '<div>'+kkMail(a.mail)+'</div>' : ''}${a.tel ? '<div>'+kkTel(a.tel)+'</div>' : ''}${a.mobil && a.mobil !== a.tel ? '<div>'+kkTel(a.mobil)+' <span class="neben klein">mobil</span></div>' : ''}</div>`;
+  return listeKopf('Ansprechpartner','users', `<span style="display:flex;gap:8px;align-items:center">${ap && ap.length ? badge(String(ap.length),'grau') : ''}${live && KK.offen !== 'neu' ? '<button class="btn btn-o kk-neu" data-kk="neu">Neu</button>' : ''}</span>`)
+    + (live && KK.offen === 'neu' ? `<div class="kd-ap">${kkFormular({})}</div>` : '')
+    + (!ap ? '<div class="leer">Ansprechpartner sind online noch nicht freigeschaltet.</div>'
+      : !ap.length ? (KK.offen === 'neu' ? '' : `<div class="leer">${live ? 'Noch kein Ansprechpartner eingetragen.' : 'In Sky ist kein Ansprechpartner hinterlegt.'}</div>`)
+      : KK.offen ? ap.map(zeile).join('') : mitMehr(ap.map(zeile), 6))
+    + `<div class="quelle" style="padding:6px 14px 10px">${live ? 'Im Dashboard gepflegt · Grundbestand aus Sky '+esc(KD.skyStand) : 'Stand Sky '+esc(KD.skyStand)+' · nur lesen'}${KK.fehler ? ' · Bearbeiten nicht erreichbar: '+esc(KK.fehler) : ''}</div>`;
+}
+async function kkSpeichern(form){
+  const id = form.dataset.id, nr = KK.nr, neu = {}; KK_FELDER.forEach(n => { neu[n] = form.elements[n].value.trim() || null; });
+  const fehler = t => { form.querySelector('.kk-fehler').textContent = t; };
+  if(!neu.vorname && !neu.nachname && !neu.funktion) return fehler('Bitte mindestens Name oder Funktion eintragen.');
+  if(neu.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(neu.mail)) return fehler('Die E-Mail-Adresse ist nicht vollständig.');
+  const b = form.querySelector('.btn-p'); b.disabled = true;
+  try {
+    const alt = id && KK.rows.find(x => x.id === id), vorher = alt && Object.fromEntries(KK_FELDER.map(n => [n, alt[n]]));
+    const r = id ? await DB.api('PATCH', '/rest/v1/kunden_kontakte?id=eq.'+id, neu, 'return=representation') : await DB.api('POST', '/rest/v1/kunden_kontakte', {kunden_nr:nr, ...neu}, 'return=representation');
+    if(!r || !r.length) throw new Error('keine Berechtigung oder Eintrag nicht mehr da');
+    KK.offen = null; await kkLaden(nr);
+    meldung((id ? 'Geändert: ' : 'Angelegt: ')+kkName(r[0]), async () => { await DB.api('PATCH', '/rest/v1/kunden_kontakte?id=eq.'+r[0].id, id ? vorher : {geloescht:true}, 'return=representation'); await kkLaden(nr); });
+  } catch(e){ b.disabled = false; fehler('Nicht gespeichert: '+e.message); }
+}
+async function kkLoeschen(id){
+  const nr = KK.nr, a = KK.rows.find(x => x.id === id); if(!a) return;
+  const setzen = async w => { const r = await DB.api('PATCH', '/rest/v1/kunden_kontakte?id=eq.'+id, {geloescht:w}, 'return=representation'); if(!r || !r.length) throw new Error('keine Berechtigung'); await kkLaden(nr); };
+  try { await setzen(true); KK.offen = null; kkZeigen(); meldung('Gelöscht: '+kkName(a), () => setzen(false)); } catch(e){ meldung('Nicht gelöscht: '+e.message); }
+}
 function renderKundenblatt(nr){
   const k = KD.fehler ? null : KD.liste.find(x => x.nr === nr), b = $('k-blatt');
   const zurueck = `<a class="btn btn-o" href="#kunden">${ikon('chevron-right').replace('<svg','<svg style="transform:rotate(180deg)"')}Alle Kunden</a>`;
@@ -1036,11 +1099,8 @@ function renderKundenblatt(nr){
     ${zl('phone', k.tel ? tel(k.tel) : '')}${zl('mail', k.mail ? mail(k.mail) : '')}${zl('external-link', web ? `<a class="mm-link" target="_blank" rel="noopener" href="${esc(web)}">${esc(k.web.replace(/^https?:\/\//i,''))}</a>` : '')}${zl('file-text', k.fax ? 'Fax '+esc(k.fax) : '')}
     <dl class="kd-dl">${dl.map(([a,w]) => `<dt>${a}</dt><dd>${w}</dd>`).join('')}</dl>
     ${k.kurzinfo ? `<div class="kd-block" style="border-top:1px solid var(--rand);border-bottom:0"><span class="neben klein">Kurzinfo aus Sky</span><br>${esc(k.kurzinfo)}</div>` : ''}</div>`;
-  const ap = k.kontakte, kontakte = `<div class="karte liste">${listeKopf('Ansprechpartner','users', ap && ap.length ? badge(String(ap.length),'grau') : '')}`
-    + (!ap ? '<div class="leer">Ansprechpartner sind online noch nicht freigeschaltet.</div>'
-      : !ap.length ? '<div class="leer">In Sky ist kein Ansprechpartner hinterlegt.</div>'
-      : mitMehr(ap.map(a => `<div class="kd-ap"><b>${esc([a.anrede, a.vorname, a.nachname].filter(Boolean).join(' '))}</b>${a.mail ? '<div>'+mail(a.mail)+'</div>' : ''}${a.tel ? '<div>'+tel(a.tel)+'</div>' : ''}${a.mobil && a.mobil !== a.tel ? '<div>'+tel(a.mobil)+' <span class="neben klein">mobil</span></div>' : ''}</div>`), 5))
-    + `<div class="quelle" style="padding:6px 14px 10px">Stand Sky ${esc(KD.skyStand)}</div></div>`;
+  if(KK.nr !== k.nr){ KK.nr = k.nr; KK.rows = null; KK.offen = null; KK.fehler = ''; kkLaden(k.nr); }
+  const kontakte = `<div class="karte liste" id="k-ap">${kontakteKarte(k)}</div>`;
   const kpis = `<div class="gitter g4 abschnitt">`
     + kpi('Umsatz letzte 12 Monate', k.u12 ? eur(k.u12) : '—', vorjahr ? `${vorjahr}: ${eur(k.umsatz[vorjahr])} · gesamt ${eur(gesamt)}` : `gesamt ${eur(gesamt)}`, 'bar-chart-3')
     + kpi('Zahlt nach', a.tage != null ? a.tage + ' Tagen' : '—', a.n ? `${a.zeit}, ${a.n} Zahlungen · Frist meist ${z.ziel} Tage` : 'keine auswertbare Zahlung seit 2022', 'alarm-clock')
@@ -1074,7 +1134,7 @@ function renderKundenblatt(nr){
     Der Tag der Zahlung ist der Tag der Zuordnung in Sky, meist ein Tag nach dem Geldeingang.</p>`;
 }
 function kundenSeite(nr){
-  $('k-liste').hidden = !!nr; $('k-blatt').hidden = !nr;
+  $('k-liste').hidden = !!nr; $('k-blatt').hidden = !nr; if(!nr) KK.nr = null;  
   if(nr) renderKundenblatt(nr); else renderKundenListe();
 }
 function kundenStarten(){
@@ -1082,7 +1142,12 @@ function kundenStarten(){
   $('s-kunden').addEventListener('click', e => {
     const f = e.target.closest('[data-kf]'); if(f){ kdFilter = f.dataset.kf; kdAlle = false; return renderKundenListe(); }
     if(e.target.closest('[data-kalle]')){ kdAlle = true; renderKundenListe(); }
+    const kk = e.target.closest('[data-kk]'); if(!kk) return;
+    if(kk.dataset.kk === 'weg') return kkLoeschen(kk.closest('form').dataset.id);
+    KK.offen = kk.dataset.kk === 'neu' ? 'neu' : kk.dataset.kk === 'auf' ? kk.dataset.id : null; kkZeigen();
+    const erstes = $('k-ap').querySelector('.kk-form input'); if(erstes) erstes.focus();
   });
+  $('s-kunden').addEventListener('submit', e => { if(e.target.matches('.kk-form')){ e.preventDefault(); kkSpeichern(e.target); } });
 }
 
 function seite(){
@@ -1114,7 +1179,7 @@ DB.start().then(renderArbeit, e => { renderArbeit(); meldung('Aufgaben nicht err
 Sitz.fertig();
 setInterval(async () => {
   try { const [k] = await Sitz.api('GET', '/rest/v1/dashboard_stand?select=gebaut&quelle=eq.kern');
-    const beschaeftigt = offeneZeilen.size || document.querySelector('.schleier.an') || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || location.hash === '#winter';
+    const beschaeftigt = offeneZeilen.size || document.querySelector('.schleier.an, .kk-form') || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || location.hash === '#winter';
     if(k && k.gebaut !== window.__GEBAUT && !beschaeftigt) location.reload(); } catch(e){}
 }, 300000);
 </script>
