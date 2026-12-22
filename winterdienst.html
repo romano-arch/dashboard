@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://hdcvzfljwhjepeceigfk.supabase.co; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ACS Winterdienst</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--bd:#e2e8f0;--tx:#0f172a;--mut:#64748b;--p:#0f172a;
+--g:#047857;--gb:#ecfdf5;--r:#b91c1c;--rb:#fef2f2;--y:#a16207;--yb:#fefce8;--b:#1d4ed8;--bb:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:18px;margin:0 12px 0 0;font-weight:600}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:500}
+.tab.on{background:var(--p);color:#fff;border-color:var(--p)}
+.sp{flex:1}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+input[type=date],input[type=time],input[type=month]{font:inherit;border:1px solid var(--bd);border-radius:8px;padding:7px 9px;color:var(--tx);background:#fff}
+.btn{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--bd);background:#fff;color:var(--tx);font-weight:500}
+.btn-p{background:var(--p);border-color:var(--p);color:#fff}
+.btn-g{background:var(--g);border-color:var(--g);color:#fff}
+.btn-s{padding:4px 9px;font-size:12px}
+main{padding:16px 20px;max-width:1200px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;margin-bottom:14px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.ch h2{font-size:15px;margin:0;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:5px;border:1px solid;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:500}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bg{color:var(--g);background:var(--gb);border-color:#a7f3d0}.by{color:var(--y);background:var(--yb);border-color:#fde68a}
+.bb{color:var(--b);background:var(--bb);border-color:#bfdbfe}.bm{color:var(--mut);background:#f1f5f9;border-color:var(--bd)}
+.obj{padding:8px 14px;border-bottom:1px solid #f1f5f9}
+.obj:last-child{border-bottom:0}
+.oh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.oh b{font-weight:600}.oh small{color:var(--mut)}
+.pos{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:3px 0 3px 12px}
+.pos span.n{color:#334155}
+.tg{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px;min-width:150px;text-align:left}
+.tg em{font-style:normal;color:var(--mut);float:right;margin-left:8px}
+.tg.on{background:var(--p);border-color:var(--p);color:#fff}.tg.on em{color:#cbd5e1}
+.tg:disabled{opacity:.45;cursor:not-allowed}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--bd);padding:10px 20px;display:flex;gap:10px;align-items:center;justify-content:flex-end}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 10px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:500}
+td.r,th.r{text-align:right;white-space:nowrap}
+.inv{padding:12px 14px}
+.inv .meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mut);font-size:12px;margin-bottom:8px}
+.inv .tt{font-size:12px;color:#334155;margin:0 0 6px}
+.sum td{border:0;padding:3px 10px}
+.sum .tot td{font-weight:600;border-top:1px solid var(--bd)}
+.hint{color:var(--mut);font-size:12px}
+.warn{color:var(--y)}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.hide{display:none}
+.br{color:var(--r);background:var(--rb);border-color:#fecaca}
+.zbg{position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.35);display:flex;align-items:flex-start;justify-content:center;padding:80px 16px}
+.zbg.hide{display:none}
+.zdlg{width:100%;max-width:400px}
+.zin{display:flex;flex-direction:column;gap:12px;padding:14px}
+.zin input{font:inherit;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--tx);background:#fff}
+.zin input:focus{outline:2px solid #cbd5e1;outline-offset:1px}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.chip small{opacity:.7;margin-left:4px}
+.dayh{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:16px;font-weight:600}
+.dayh:after{content:"";flex:1;border-top:1px solid var(--bd)}
+.runh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:#f8fafc;border-bottom:1px solid var(--bd)}
+.x{border:1px solid var(--bd);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--mut);font-size:15px;line-height:1}
+.x:hover{color:var(--r);border-color:#fecaca}
+.pos.e{grid-template-columns:1fr auto auto auto}.pos.r3{grid-template-columns:1fr auto auto auto}.pos.e.r3{grid-template-columns:1fr auto auto auto auto}
+@media(max-width:700px){.pos,.pos.r3,.pos.e.r3{grid-template-columns:1fr}.tg{min-width:0;width:100%}header{padding:10px}}
+
+#tor{position:fixed;inset:0;z-index:100;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+#tor[hidden]{display:none} .tor-karte{width:100%;max-width:400px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:24px}
+#tor h1{font-size:20px;font-weight:600;margin:0 0 6px} #tor p{margin:0 0 14px} .tor-neben{color:#64748b}
+#tor label{display:block;font-weight:500;margin-bottom:14px} #tor input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a}
+#tor button{display:block;width:100%;min-height:44px;font:inherit;font-weight:600;border-radius:6px;border:1px solid #0f172a;background:#0f172a;color:#fff;cursor:pointer} #tor button:disabled{opacity:.6}
+#tor button.tor-leise{background:#fff;color:#0f172a;border-color:#e2e8f0;margin-top:8px} #tor input:focus-visible,#tor button:focus-visible,#tor summary:focus-visible{outline:2px solid #0f172a;outline-offset:2px}
+#tor .tor-fehler{color:#b91c1c;font-weight:500;margin:12px 0 0} #tor .tor-fehler:empty{display:none} #tor img{display:block;width:200px;height:200px;margin:0 auto 12px} #tor details{margin-bottom:14px} #tor summary{cursor:pointer;color:#64748b} #tor code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div id="tor"></div>
+<template id="inhalt">
+<header>
+  <h1>Winterdienst</h1>
+  <div class="tabs">
+    <button class="tab on" data-t="erf">Erfassen</button>
+    <button class="tab" data-t="ein">Einsätze <span id="cnt"></span></button>
+    <button class="tab" data-t="rech">Monatsrechnung</button>
+  </div>
+  <span class="sp"></span>
+  <span class="badge by" id="zstat">verbindet …</span>
+  <button class="btn btn-s" id="zbtn">Anmelden</button>
+</header>
+
+<main>
+  <div id="zhinweis"></div>
+  <!-- ERFASSEN -->
+  <section id="erf">
+    <div class="card"><div class="ch">
+      <label class="f">Datum<input type="date" id="datum"></label>
+      <label class="f">Uhrzeit<input type="time" id="zeit" value="06:00"></label>
+      <span class="sp"></span>
+      <button class="btn btn-s" id="allRS">Alle: räumen + streuen</button>
+      <button class="btn btn-s" id="allS">Alle: streuen</button>
+      <button class="btn btn-s" id="clr">Auswahl leeren</button>
+    </div></div>
+    <div id="liste"></div>
+  </section>
+
+  <!-- EINSÄTZE -->
+  <section id="ein" class="hide">
+    <div class="card"><div class="ch">
+      <label class="f">Monat<input type="month" id="monat1"></label>
+      <label class="f">Kunde<select id="kfilt" style="font:inherit;border:1px solid var(--bd);border-radius:8px;padding:7px 9px;background:#fff">
+        <option value="">alle</option></select></label>
+      <span class="sp"></span>
+      
+      <button class="btn btn-s" id="alleWeg">Monat leeren</button>
+    </div>
+    <div class="ch" id="tage" style="border-bottom:0"></div></div>
+    <p class="hint" style="margin:0 0 10px 2px">Solange noch kein Entwurf in Lexware angelegt ist, ist alles änderbar: Art anklicken, Uhrzeit oder Datum eines Einsatzes ändern, einzelne Flächen löschen.</p>
+    <div id="einListe"></div>
+  </section>
+
+  <!-- RECHNUNG -->
+  <section id="rech" class="hide">
+    <div class="card"><div class="ch">
+      <label class="f">Monat<input type="month" id="monat2"></label>
+      <button class="btn btn-p" id="berechne">Berechnen</button>
+      <span class="sp"></span>
+      <span class="hint" id="gesamt"></span>
+    </div></div>
+    <div id="rechListe"></div>
+  </section>
+</main>
+
+<div class="bar" id="saveBar">
+  <span class="hint" id="selInfo">Nichts ausgewählt</span>
+  <button class="btn btn-p" id="save">Einsatz speichern</button>
+</div>
+<div class="toast" id="toast"></div>
+<form id="zform" hidden><button type="button" id="zzu"></button></form>
+
+</template>
+<script type="text/plain" id="programm">
+const KUNDEN = window.__KUNDEN;
+
+const $=s=>document.querySelector(s);
+const eur=v=>v==null?"—":v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const dDE=d=>d.split("-").reverse().join(".");
+const zeitDE=t=>{let [h,m]=t.split(":");return (+h)+":"+m+" Uhr"};
+const OBJ={},POS={};
+KUNDEN.forEach(k=>k.objekte.forEach(o=>{o.grp=k.grp;OBJ[o.id]=o;o.pos.forEach(p=>{p.obj=o.id;POS[p.id]=p})}));
+const preis=(p,d,art)=>{let x=null;p.preise.forEach(e=>{if(e.ab<=d)x=e});return x?x[art]:null};
+const aktiv=(o,d)=>!o.ab||o.ab<=d;
+const pauschGilt=(o,ym)=>!!o.pauschale&&(!o.pauschale.bis||ym<=o.pauschale.bis);
+const KEY="acs_winterdienst_probe";
+let E=[];
+let nidZ=0;const nid=()=>"e"+Date.now().toString(36)+"-"+(nidZ++).toString(36)+"-"+Math.random().toString(36).slice(2,10);
+const store=()=>{if(Z.an)Z.speichern();else toast("Nicht verbunden, nichts gespeichert",6000);$("#cnt").textContent="("+E.length+")"};
+let sel={};
+let toastZeit=0;const toast=(t,ms)=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastZeit);toastZeit=setTimeout(()=>e.classList.remove("on"),ms||1800)};
+
+function renderErf(){
+  const d=$("#datum").value;let h="";
+  KUNDEN.forEach(k=>{
+    const obs=k.objekte.filter(o=>aktiv(o,d));
+    h+=`<div class="card"><div class="ch"><h2>${k.name}</h2><span class="badge ${!k.mail?"bm":"bb"}">${k.nachweis}</span><span class="sp"></span>
+      <button class="btn btn-s" data-g="${k.grp}" data-a="rs">alle räumen + streuen</button>
+      <button class="btn btn-s" data-g="${k.grp}" data-a="s">alle streuen</button></div>`;
+    obs.forEach(o=>{
+      h+=`<div class="obj"><div class="oh"><b>${o.titel.split(" / ")[0]}</b><small>${o.firma} · Kd ${o.kd}</small>
+        ${o.ab?`<span class="badge bg">neu ab ${dDE(o.ab)}</span>`:""}${o.nachlass?`<span class="badge bm">−10 % Nachlass</span>`:""}
+        ${o.pruefen?`<span class="badge by">${o.pruefen}</span>`:""}
+        ${pauschGilt(o,d.slice(0,7))?`<span class="badge bb">Pauschale ${eur(o.pauschale.betrag)} / Monat${o.pauschale.bis?" · bis "+o.pauschale.bis.split("-").reverse().join("/"):""}</span>`:""}
+        ${stufeBadge(o.id+"|"+d.slice(0,7))}</div>`;
+      o.pos.forEach(p=>{
+        const rs=preis(p,d,"rs"),s=preis(p,d,"s"),r=preis(p,d,"r");
+        h+=`<div class="pos${r!=null?" r3":""}"><span class="n">${p.n}</span>
+          <button class="tg ${sel[p.id]=="rs"?"on":""}" data-p="${p.id}" data-a="rs" ${rs==null?"disabled":""}>räumen + streuen<em>${rs==null?"nach Absprache":eur(rs)}</em></button>
+          ${r!=null?`<button class="tg ${sel[p.id]=="r"?"on":""}" data-p="${p.id}" data-a="r">räumen<em>${eur(r)}</em></button>`:""}
+          <button class="tg ${sel[p.id]=="s"?"on":""}" data-p="${p.id}" data-a="s" ${s==null?"disabled":""}>streuen<em>${s==null?"nach Absprache":eur(s)}</em></button></div>`;
+      });
+      h+=`</div>`;
+    });
+    h+=`</div>`;
+  });
+  $("#liste").innerHTML=h;
+  const n=Object.keys(sel).length;
+  let sum=0;Object.entries(sel).forEach(([pid,a])=>sum+=preis(POS[pid],d,a)||0);
+  $("#selInfo").textContent=n?`${n} Flächen ausgewählt · ${dDE(d)} ${zeitDE($("#zeit").value)} · ${eur(sum)} netto`:"Nichts ausgewählt";
+}
+function setGroup(grp,a){
+  const d=$("#datum").value;
+  KUNDEN.filter(k=>!grp||k.grp==grp).forEach(k=>k.objekte.filter(o=>aktiv(o,d)).forEach(o=>o.pos.forEach(p=>{
+    if(p.std&&preis(p,d,a)!=null)sel[p.id]=a;})));
+  renderErf();
+}
+$("#liste").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.p){const p=b.dataset.p,a=b.dataset.a;if(sel[p]==a)delete sel[p];else sel[p]=a;renderErf();}
+  else if(b.dataset.g)setGroup(b.dataset.g,b.dataset.a);
+});
+$("#allRS").onclick=()=>setGroup(null,"rs");
+$("#allS").onclick=()=>setGroup(null,"s");
+$("#clr").onclick=()=>{sel={};renderErf()};
+$("#datum").onchange=()=>{const d=$("#datum").value;Object.keys(sel).forEach(p=>{if(!aktiv(OBJ[POS[p].obj],d))delete sel[p]});renderErf()};
+$("#zeit").onchange=renderErf;
+$("#save").onclick=()=>{
+  const d=$("#datum").value,t=$("#zeit").value,ids=Object.keys(sel);
+  if(!ids.length||!d||!t){toast("Bitte Datum, Uhrzeit und Flächen wählen");return}
+  const frei=ids.filter(pid=>!LK.has(lockKey(POS[pid].obj,d))),zu=ids.length-frei.length;
+  const ok=frei.filter(pid=>!E.some(x=>x.p==pid&&x.d==d&&x.t==t)),dop=frei.length-ok.length;
+  ok.forEach(pid=>E.push({id:nid(),d,t,p:pid,a:sel[pid]}));
+  sel={};store();renderErf();toast(ok.length+" Flächen gespeichert"+(zu?` · ${zu} übersprungen (Entwurf schon angelegt)`:"")+(dop?` · ${dop} schon erfasst`:""),zu||dop?4000:0);
+};
+
+const stLokal=()=>({});
+let ST=stLokal();
+const LK={has:k=>!!ST[k]};
+const sysName=m=>m.slice(0,7)>="2027-01"?"Lexware":"Sky";
+const stufeBadge=k=>{const s=ST[k],m=k.split("|")[1];
+  return s=="ausgestellt"?`<span class="badge bg">Rechnung ausgestellt · gesperrt</span>`
+    :s=="entwurf"?`<span class="badge bb">Entwurf in ${sysName(m)} · gesperrt</span>`:""};
+const lockKey=(obj,d)=>obj+"|"+d.slice(0,7);
+const gesperrt=e=>LK.has(lockKey(POS[e.p].obj,e.d));
+const storeLock=()=>{if(Z.an)Z.speichern();else toast("Nicht verbunden, nichts gespeichert",6000)};
+let selDays=new Set(),openRuns=new Set();
+const WT=["So","Mo","Di","Mi","Do","Fr","Sa"];
+const tagDE=d=>WT[new Date(d+"T12:00").getDay()]+", "+dDE(d);
+function renderTage(){
+  const m=$("#monat1").value,kf=$("#kfilt").value;
+  const T={};E.filter(e=>e.d.startsWith(m)&&(!kf||OBJ[POS[e.p].obj].grp==kf)).forEach(e=>{(T[e.d]=T[e.d]||new Set()).add(e.t)});
+  [...selDays].forEach(d=>{if(!T[d])selDays.delete(d)});
+  let h=`<span class="hint">Tage:</span><button class="chip ${selDays.size?"":"on"}" data-day="">alle</button>`;
+  Object.keys(T).sort().forEach(d=>h+=`<button class="chip ${selDays.has(d)?"on":""}" data-day="${d}">${tagDE(d).slice(0,10)}<small>${T[d].size}×</small></button>`);
+  $("#tage").innerHTML=Object.keys(T).length?h:`<span class="hint">Keine Einsätze in diesem Monat.</span>`;
+}
+function renderEin(){
+  renderTage();
+  const m=$("#monat1").value,kf=$("#kfilt").value;
+  const L=E.filter(e=>e.d.startsWith(m)&&(!kf||OBJ[POS[e.p].obj].grp==kf)&&(!selDays.size||selDays.has(e.d)));
+  const R={};L.forEach(e=>{const g=OBJ[POS[e.p].obj].grp,k=g+"|"+e.d+"|"+e.t;(R[k]=R[k]||[]).push(e)});
+  const tage=[...new Set(L.map(e=>e.d))].sort();
+  let h="";
+  tage.forEach(d=>{
+    h+=`<div class="dayh">${tagDE(d)}</div>`;
+    KUNDEN.forEach(k=>{
+      const runs=Object.keys(R).filter(x=>x.startsWith(k.grp+"|"+d+"|")).sort();
+      if(!runs.length)return;
+      h+=`<div class="card"><div class="ch"><h2>${k.name}</h2><span class="badge ${!k.mail?"bm":"bb"}">${k.nachweis}</span></div>`;
+      runs.forEach((rk,ri)=>{
+        const X=R[rk],t=rk.split("|")[2],byP={};X.forEach(e=>byP[e.p]=e);
+        const lockAny=X.some(gesperrt),offen=openRuns.has(rk);
+        let sum=0;X.forEach(e=>sum+=preis(POS[e.p],e.d,e.a)||0);
+        h+=`<div class="runh"><b>${runs.length>1?(ri+1)+". Einsatz":"Einsatz"}</b>
+          <label class="f" style="flex-direction:row;align-items:center;gap:6px">Uhrzeit<input type="time" data-run="${rk}" data-f="t" value="${t}" ${lockAny?"disabled":""}></label>
+          <label class="f" style="flex-direction:row;align-items:center;gap:6px">Datum<input type="date" data-run="${rk}" data-f="d" value="${d}" ${lockAny?"disabled":""}></label>
+          ${lockAny?`<span class="badge bm">gesperrt</span>`:""}
+          <span class="sp"></span><span class="hint">${X.length} Flächen · ${eur(Math.round(sum*100)/100)}</span>
+          <button class="btn btn-s" data-more="${rk}">${offen?"nur erfasste zeigen":"Fläche ergänzen"}</button>
+          ${lockAny?"":`<button class="btn btn-s" data-delrun="${rk}">Einsatz löschen</button>`}</div>`;
+        k.objekte.filter(o=>aktiv(o,d)&&(offen||o.pos.some(p=>byP[p.id]))).forEach(o=>{
+          const lk=LK.has(lockKey(o.id,d));
+          h+=`<div class="obj"><div class="oh"><b>${o.kurz||o.titel.split(" / ")[0]}</b><small>${o.firma} · Kd ${o.kd}</small>
+            ${o.nachlass?`<span class="badge bm">−10 % Nachlass</span>`:""}${stufeBadge(lockKey(o.id,d))}</div>`;
+          o.pos.filter(p=>offen||byP[p.id]).forEach(p=>{
+            const e=byP[p.id],rs=preis(p,d,"rs"),s=preis(p,d,"s"),r=preis(p,d,"r");
+            h+=`<div class="pos e${r!=null?" r3":""}"><span class="n">${p.n}</span>
+              <button class="tg ${e&&e.a=="rs"?"on":""}" data-run="${rk}" data-p="${p.id}" data-a="rs" ${rs==null||lk?"disabled":""}>räumen + streuen<em>${rs==null?"nach Absprache":eur(rs)}</em></button>
+              ${r!=null?`<button class="tg ${e&&e.a=="r"?"on":""}" data-run="${rk}" data-p="${p.id}" data-a="r" ${lk?"disabled":""}>räumen<em>${eur(r)}</em></button>`:""}
+              <button class="tg ${e&&e.a=="s"?"on":""}" data-run="${rk}" data-p="${p.id}" data-a="s" ${s==null||lk?"disabled":""}>streuen<em>${s==null?"nach Absprache":eur(s)}</em></button>
+              ${e&&!lk?`<button class="x" title="Fläche aus diesem Einsatz löschen" data-del="${e.id}">×</button>`:`<span style="width:30px"></span>`}</div>`;
+          });
+          h+=`</div>`;
+        });
+      });
+      h+=`</div>`;
+    });
+  });
+  $("#einListe").innerHTML=h;
+}
+const findE=id=>E.find(x=>String(x.id)==id);
+const runEntries=rk=>{const [g,d,t]=rk.split("|");return E.filter(e=>e.d==d&&e.t==t&&OBJ[POS[e.p].obj].grp==g)};
+$("#tage").addEventListener("click",ev=>{const b=ev.target.closest("[data-day]");if(!b)return;const d=b.dataset.day;
+  if(!d)selDays.clear();else if(selDays.has(d))selDays.delete(d);else selDays.add(d);renderEin()});
+$("#einListe").addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.del){E=E.filter(x=>String(x.id)!=b.dataset.del);store();renderEin();toast("Fläche gelöscht")}
+  else if(b.dataset.more){const r=b.dataset.more;openRuns.has(r)?openRuns.delete(r):openRuns.add(r);renderEin()}
+  else if(b.dataset.delrun){const X=runEntries(b.dataset.delrun).filter(e=>!gesperrt(e));if(!confirm(`Diesen Einsatz mit ${X.length} Flächen löschen?`))return;
+    const ids=new Set(X.map(e=>e.id));E=E.filter(e=>!ids.has(e.id));store();renderEin();toast("Einsatz gelöscht")}
+  else if(b.dataset.p){
+    const [g,d,t]=b.dataset.run.split("|"),p=b.dataset.p,a=b.dataset.a;
+    if(LK.has(lockKey(POS[p].obj,d)))return;
+    const e=E.find(x=>x.p==p&&x.d==d&&x.t==t);
+    if(!e){E.push({id:nid(),d,t,p,a});toast("Fläche ergänzt")}
+    else if(e.a==a){E=E.filter(x=>x!==e);toast("Fläche entfernt")}
+    else{e.a=a;toast("Art geändert")}
+    store();renderEin();
+  }
+});
+$("#einListe").addEventListener("change",ev=>{
+  const i=ev.target;if(!i.dataset.run||!i.value)return;
+  const X=runEntries(i.dataset.run);if(X.some(gesperrt)){renderEin();return}
+  const zd=i.dataset.f=="d"?i.value:X[0]&&X[0].d,zt=i.dataset.f=="d"?X[0]&&X[0].t:i.value;
+  if(X.some(e=>E.some(x=>!X.includes(x)&&x.p==e.p&&x.d==zd&&x.t==zt))){toast("Am "+dDE(zd)+" um "+zeitDE(zt)+" gibt es schon einen Einsatz mit denselben Flächen",5000);renderEin();return}
+  if(i.dataset.f=="d"){
+    if(X.some(e=>LK.has(lockKey(POS[e.p].obj,i.value)))){toast("Im Ziel-Monat ist schon ein Entwurf angelegt");renderEin();return}
+    if(X.some(e=>!aktiv(OBJ[POS[e.p].obj],i.value))){toast("Ein Objekt ist an diesem Tag noch nicht beauftragt");renderEin();return}
+    X.forEach(e=>e.d=i.value);
+  } else X.forEach(e=>e.t=i.value);
+  const r=i.dataset.run;openRuns.delete(r);store();renderEin();toast("Einsatz geändert");
+});
+$("#kfilt").onchange=renderEin;
+$("#alleWeg").onclick=()=>{const m=$("#monat1").value;if(!confirm("Alle noch nicht gesperrten Einsätze im "+m+" löschen?"))return;E=E.filter(e=>!e.d.startsWith(m)||gesperrt(e));store();renderEin()};
+$("#monat1").onchange=()=>{$("#monat2").value=$("#monat1").value;renderEin()};
+
+function berechne(){
+  const m=$("#monat2").value;if(!m)return;
+  const [y,mo]=m.split("-").map(Number);
+  const last=new Date(y,mo,0).getDate(),rdat=`${String(last).padStart(2,"0")}.${String(mo).padStart(2,"0")}.${y}`;
+  const L=E.filter(e=>e.d.startsWith(m));
+  const byObj={};L.forEach(e=>{const o=POS[e.p].obj;(byObj[o]=byObj[o]||[]).push(e)});
+  let h="",ges=0,gesB=0,anz=0;const gs={},stz={offen:0,entwurf:0,ausgestellt:0};
+  KUNDEN.forEach(k=>k.objekte.forEach(o=>{
+    const X=byObj[o.id]||[];
+    const pa=pauschGilt(o,m)&&o.pauschale.monate.includes(mo)&&aktiv(o,m+"-01")?o.pauschale:null;
+    if(!X.length&&!pa)return;
+    X.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)||o.pos.findIndex(p=>p.id==a.p)-o.pos.findIndex(p=>p.id==b.p));
+    const cnt={},tot={};X.forEach(e=>{const k2=e.p+e.d;tot[k2]=(tot[k2]||0)+1});
+    let rows="",net=0,offen=0,inPausch=[];
+    if(pa){net+=pa.betrag;rows+=`<tr><td>01.${String(mo).padStart(2,"0")}.–${rdat}</td><td>${pa.text}</td><td class="r">1 ${pa.einheit}</td><td class="r">${eur(pa.betrag)}</td></tr>`}
+    X.forEach(e=>{const p=POS[e.p],k2=e.p+e.d;cnt[k2]=(cnt[k2]||0)+1;
+      const pr=preis(p,e.d,e.a);if(pr==null)offen++;
+      const nr=tot[k2]>1?` / ${cnt[k2]}. Einsatz`:"";
+      if(pr===0){inPausch.push(dDE(e.d).slice(0,6)+" "+zeitDE(e.t));return}
+      if(p.zeilen){p.zeilen.forEach(z=>{net+=z.m*z.ep;
+        rows+=`<tr><td>${dDE(e.d)}</td><td>${z.t} ${zeitDE(e.t)}${nr}</td><td class="r">${z.m} ${z.e} à ${eur(z.ep)}</td><td class="r">${eur(z.m*z.ep)}</td></tr>`});return}
+      const lv=e.a=="rs"?(p.lvRS||""):e.a=="r"?(p.lvR||""):(p.lvS||"");
+      const art=e.a=="rs"?"räumen und streuen":e.a=="r"?"räumen":"streuen";
+      const txt=(lv?lv+" ":"")+`Winterdiensteinsatz ${zeitDE(e.t)}`+(p.lvRS?"":` – ${p.n} – ${art}`)+nr;
+      net+=pr||0;
+      rows+=`<tr><td>${dDE(e.d)}</td><td>${txt}${o.pos.length>1&&p.lvRS?`<br><span class="hint">${p.n} – ${art}</span>`:""}</td><td class="r">1 pauschal</td><td class="r">${pr==null?'<span class="warn">Preis fehlt</span>':eur(pr)}</td></tr>`});
+    if(inPausch.length)rows+=`<tr><td></td><td class="hint">${inPausch.length} Einsätze in der Pauschale enthalten: ${inPausch.join(", ")}</td><td></td><td></td></tr>`;
+    const lk=o.id+"|"+m,istLock=LK.has(lk);
+    let nl=0;if(o.nachlass){nl=-Math.round(net*o.nachlass*100)/100;rows+=`<tr><td>${rdat}</td><td>abzüglich Nachlass ${o.nachlass*100} %</td><td class="r">1 pauschal</td><td class="r">${eur(nl)}</td></tr>`}
+    const n2=Math.round((net+nl)*100)/100,mw=Math.round(n2*19)/100;
+    const br=Math.round((n2+mw)*100)/100;
+    ges+=n2;gesB+=br;anz++;stz[ST[lk]||"offen"]++;
+    const G=(gs[k.grp]=gs[k.grp]||{name:k.name,r:0,e:0,n:0,b:0,rows:[]});G.r++;G.e+=X.length;G.n+=n2;G.b+=br;
+    G.rows.push([o.kurz||o.titel.split(" / ")[0],X.length,n2,br]);
+    h+=`<div class="card"><div class="ch"><h2>${o.kurz||o.firma}</h2><span class="badge bm">Kd ${o.kd}</span>
+        ${stufeBadge(lk)||`<span class="badge by">offen · änderbar</span>`}
+        ${offen?`<span class="badge by">${offen} Preis fehlt</span>`:""}<span class="sp"></span><b>${eur(n2)} netto</b>
+        ${!ST[lk]?`<button class="btn btn-s btn-p" data-lock="${lk}" data-stufe="entwurf">Entwurf in ${sysName(m)} angelegt</button>`
+          :ST[lk]=="entwurf"?`<button class="btn btn-s" data-lock="${lk}" data-stufe="">wieder öffnen</button><button class="btn btn-s btn-p" data-lock="${lk}" data-stufe="ausgestellt">Rechnung ausgestellt</button>`
+          :`<button class="btn btn-s" data-lock="${lk}" data-stufe="entwurf">zurück auf Entwurf</button>`}</div>
+      <div class="inv"><div class="meta"><span>Rechnungsdatum ${rdat}</span><span>Leistungszeitraum 01.${String(mo).padStart(2,"0")}.–${rdat}</span>
+        <span>${y>=2027?"Lexware-Entwurf":"noch Sky (Dezember 2026)"}</span></div>
+      <p class="tt">${o.titel}</p>
+      <table><tr><th>Datum</th><th>Leistung</th><th class="r">Menge</th><th class="r">Preis</th></tr>${rows}</table>
+      <table class="sum" style="width:auto;margin-left:auto;margin-top:6px">
+        <tr><td>Netto</td><td class="r">${eur(n2)}</td></tr><tr><td>19 % MwSt.</td><td class="r">${eur(mw)}</td></tr>
+        <tr class="tot"><td>Gesamt</td><td class="r">${eur(n2+mw)}</td></tr></table></div></div>`;
+  }));
+  if(anz){
+    const r2=v=>Math.round(v*100)/100;
+    let s=`<div class="card"><div class="ch"><h2>Gesamtumsatz Winterdienst ${$("#monat2").value.split("-").reverse().join("/")}</h2><span class="sp"></span>
+      <b>${eur(r2(ges))} netto · ${eur(r2(gesB))} brutto</b></div><div class="inv"><table>
+      <tr><th>Kunde / Objekt</th><th class="r">Flächen-Einsätze</th><th class="r">Netto</th><th class="r">Brutto</th></tr>`;
+    Object.values(gs).forEach(G=>{
+      s+=`<tr><td><b>${G.name}</b> <span class="hint">· ${G.r} Rechnungen</span></td><td class="r"><b>${G.e}</b></td><td class="r"><b>${eur(r2(G.n))}</b></td><td class="r"><b>${eur(r2(G.b))}</b></td></tr>`;
+      G.rows.forEach(x=>s+=`<tr><td style="padding-left:24px">${x[0]}</td><td class="r">${x[1]}</td><td class="r">${eur(x[2])}</td><td class="r hint">${eur(x[3])}</td></tr>`);
+    });
+    s+=`<tr><td><b>Gesamt</b></td><td></td><td class="r"><b>${eur(r2(ges))}</b></td><td class="r"><b>${eur(r2(gesB))}</b></td></tr></table></div></div>`;
+    h=s+h;
+  }
+  $("#rechListe").innerHTML=h||`<div class="card"><p class="hint" style="padding:12px 14px">Keine Einsätze in diesem Monat.</p></div>`;
+  $("#gesamt").textContent=anz?`${anz} Rechnungen · ${eur(Math.round(ges*100)/100)} netto · ${stz.offen} offen · ${stz.entwurf} Entwurf in ${sysName(m)} · ${stz.ausgestellt} ausgestellt`:"";
+}
+$("#berechne").onclick=berechne;
+$("#rechListe").addEventListener("click",ev=>{const b=ev.target.closest("[data-lock]");if(!b)return;const k=b.dataset.lock;
+  const neu=b.dataset.stufe,alt=ST[k]||"",sy=sysName(k.split("|")[1]);
+  if(!neu&&!confirm("Wieder öffnen? Die Einsätze werden wieder änderbar. Der Entwurf in "+sy+" stimmt danach nicht mehr mit dem Blatt überein und muss dort angepasst werden."))return;
+  if(alt=="ausgestellt"&&!confirm("Zurück auf Entwurf? Nur wenn die Rechnung in "+sy+" noch nicht ausgestellt ist."))return;
+  if(neu)ST[k]=neu;else delete ST[k];
+  storeLock();berechne();toast(neu=="ausgestellt"?"Rechnung ausgestellt":neu=="entwurf"?(alt?"Zurück auf Entwurf":"Entwurf angelegt: Einsätze sind gesperrt"):"Wieder geöffnet")});
+$("#monat2").onchange=()=>{$("#monat1").value=$("#monat2").value;$("#rechListe").innerHTML="";$("#gesamt").textContent=""};
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x==t));
+  ["erf","ein","rech"].forEach(s=>$("#"+s).classList.toggle("hide",s!=t.dataset.t));
+  $("#saveBar").classList.toggle("hide",t.dataset.t!="erf");
+  if(t.dataset.t=="ein")renderEin();if(t.dataset.t=="rech")berechne();
+});
+
+const SB_URL="https://hdcvzfljwhjepeceigfk.supabase.co",SB_KEY="sb_publishable_BWyqcnc30a6ZpO3WpWCbNQ_QxzAdPdb";
+const uhr=()=>new Date().toTimeString().slice(0,5);
+function zeichnen(){
+  $("#cnt").textContent="("+E.length+")";renderErf();
+  if(!$("#ein").classList.contains("hide"))renderEin();
+  if(!$("#rech").classList.contains("hide"))berechne();
+  Z.hinweis();
+}
+const Z={an:false,wer:"",sitz:null,snapE:new Map(),snapST:{},lauf:Promise.resolve(),offen:0,stand:"",fehler:"",sig:null,unbekannt:0,erneuern:null,
+  eKey:e=>[e.d,e.t,e.p,e.a].join("|"),
+  status(){const s=$("#zstat"),b=$("#zbtn");
+    if(!this.an){s.className="badge by";s.textContent="verbindet …";b.textContent="Abmelden";return}
+    s.className="badge "+(this.fehler?"br":this.offen?"by":"bg");
+    s.textContent=this.fehler?"Speichern fehlgeschlagen":this.offen?"speichert …":`zentral gespeichert · ${this.wer} · Stand ${this.stand}`;
+    s.title=this.fehler||"";b.textContent="Abmelden"},
+  async roh(pfad,opt){const r=await fetch(SB_URL+pfad,opt),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+    if(!r.ok){const er=new Error((j&&(j.message||j.msg||j.error_description||j.error))||("Fehler "+r.status));er.status=r.status;er.code=j&&(j.code||j.error_code);throw er}
+    return j},
+  sitzSetzen(j){this.sitz={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600)};
+    localStorage.setItem(KEY+"_sitz",JSON.stringify(this.sitz))},
+  async token(){const s=this.sitz;if(!s)throw new Error("nicht angemeldet");
+    if(s.expires_at-60>Date.now()/1000)return s.access_token;
+    if(!this.erneuern)this.erneuern=this.roh("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},
+        body:JSON.stringify({refresh_token:s.refresh_token})})
+      .then(j=>{this.sitzSetzen(j);return j.access_token},
+            e=>{if(e.status>=400&&e.status<500)this.abmelden("Anmeldung abgelaufen – bitte neu anmelden");throw e})
+      .finally(()=>{this.erneuern=null});
+    return this.erneuern},
+  async api(method,pfad,body,prefer){const tk=await this.token(),h={apikey:SB_KEY,Authorization:"Bearer "+tk,"Content-Type":"application/json"};
+    if(prefer)h.Prefer=prefer;
+    return this.roh(pfad,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)})},
+  async anmelden(mail,pw){
+    const j=await this.roh("/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:mail,password:pw})});
+    this.sitzSetzen(j);await this.start()},
+  async start(){
+    const wer=await this.api("POST","/rest/v1/rpc/aufgaben_ich",{});
+    if(!wer){this.abmelden();throw new Error("Dieser Zugang darf den Winterdienst nicht sehen (nur Herr Romano und Frau Richter).")}
+    this.wer=wer;
+    try{await this.laden(true)}
+    catch(e){if(e.status==404||e.code=="PGRST205"||e.code=="42P01"){this.abmelden();throw new Error("Die Datenbank ist für den Winterdienst noch nicht eingerichtet.")}throw e}},
+  async laden(erst){
+    let rows=[],off=0;
+    for(;;){const p=await this.api("GET","/rest/v1/winterdienst_einsaetze?select=id,datum,zeit,flaeche,art&geloescht=is.false&order=id&limit=1000&offset="+off);
+      rows=rows.concat(p);if(p.length<1000)break;off+=1000}
+    const st=await this.api("GET","/rest/v1/winterdienst_stufen?select=objekt,monat,stufe");
+    if(this.offen)return;                      
+    const neuE=rows.filter(r=>POS[r.flaeche]).map(r=>({id:r.id,d:r.datum,t:String(r.zeit).slice(0,5),p:r.flaeche,a:r.art}));
+    this.unbekannt=rows.length-neuE.length;
+    const neuST={};st.forEach(s=>neuST[s.objekt+"|"+s.monat]=s.stufe);
+    const sig=JSON.stringify([neuE,neuST]),anders=sig!==this.sig;this.sig=sig;
+    this.stand=uhr();this.fehler="";
+    if(anders||erst){E=neuE;ST=neuST;this.snapE=new Map(E.map(e=>[String(e.id),this.eKey(e)]));this.snapST={...ST}}
+    this.an=true;this.status();
+    if(anders||erst)zeichnen()},
+  speichern(){if(!this.an)return;this.offen++;this.status();
+    this.lauf=this.lauf.then(()=>this.abgleich()).then(()=>{this.fehler=""},async e=>{
+        toast("Nicht gespeichert: "+e.message,7000);
+        const o=this.offen;this.offen=0;this.sig=null;
+        try{await this.laden(true)}catch(e2){}
+        this.offen=o;this.fehler=e.message})
+      .then(()=>{this.offen--;if(!this.fehler)this.stand=uhr();this.status()})},
+  async abgleich(){
+    if(!this.an)return;
+    const zielE=new Map(E.map(e=>[String(e.id),this.eKey(e)])),zielST={...ST},liste=E.slice();
+    const weg=[...this.snapE.keys()].filter(id=>!zielE.has(id));
+    const neu=liste.filter(e=>this.snapE.get(String(e.id))!==this.eKey(e));
+    const stWeg=Object.keys(this.snapST).filter(k=>!zielST[k]),stNeu=Object.keys(zielST).filter(k=>zielST[k]!==this.snapST[k]);
+    for(const k of stWeg){const [o,m]=k.split("|");
+      await this.api("DELETE",`/rest/v1/winterdienst_stufen?objekt=eq.${encodeURIComponent(o)}&monat=eq.${encodeURIComponent(m)}`)}
+    for(let i=0;i<weg.length;i+=80)
+      await this.api("PATCH","/rest/v1/winterdienst_einsaetze?id=in.("+encodeURIComponent(weg.slice(i,i+80).map(x=>'"'+x+'"').join(","))+")",{geloescht:true});
+    for(let i=0;i<neu.length;i+=500)
+      await this.api("POST","/rest/v1/winterdienst_einsaetze?on_conflict=id",
+        neu.slice(i,i+500).map(e=>({id:String(e.id),datum:e.d,zeit:e.t,objekt:POS[e.p].obj,flaeche:e.p,art:e.a,geloescht:false})),"resolution=merge-duplicates,return=minimal");
+    if(stNeu.length)await this.api("POST","/rest/v1/winterdienst_stufen?on_conflict=objekt,monat",
+        stNeu.map(k=>{const [o,m]=k.split("|");return{objekt:o,monat:m,stufe:zielST[k]}}),"resolution=merge-duplicates,return=minimal");
+    this.snapE=zielE;this.snapST=zielST;this.sig=null},
+  abmelden(text){this.an=false;this.sitz=null;this.wer="";this.fehler="";this.sig=null;localStorage.removeItem(KEY+"_sitz");
+    E=JSON.parse(localStorage.getItem(KEY)||"[]");ST=stLokal();this.status();zeichnen();if(text)toast(text,6000)},
+  lokalE(){return []},
+  hinweis(){let h="";
+    if(this.an&&!E.length&&!Object.keys(ST).length&&!this.offen){const n=this.lokalE().length;
+      if(n)h+=`<div class="card"><div class="ch"><span class="badge by">Zentrale Liste ist noch leer</span>
+        <span>In diesem Browser liegen ${n} Einsätze aus der Probezeit.</span><span class="sp"></span>
+        <button class="btn btn-s btn-p" id="zhoch">${n} Einsätze hochladen</button></div></div>`}
+    if(this.an&&this.unbekannt)h+=`<div class="card"><div class="ch"><span class="badge br">${this.unbekannt} Einsätze mit unbekannter Fläche</span>
+      <span class="hint">Sie liegen in der Datenbank, dieses Blatt kennt die Fläche aber nicht (ältere Fassung des Blatts?). Sie fehlen in der Rechnung.</span></div></div>`;
+    $("#zhinweis").innerHTML=h},
+  hochladen(){E=this.lokalE();ST=stLokal();Object.keys(ST).forEach(k=>{if(!OBJ[k.split("|")[0]])delete ST[k]});zeichnen();this.speichern();toast(E.length+" Einsätze werden hochgeladen",4000)},
+  auffrischen(){const a=document.activeElement;
+    if(!this.an||this.offen||(a&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.closest("#einListe")))return;
+    this.laden(false).catch(()=>{})},
+  init(){this.status();
+    try{this.sitz=JSON.parse(localStorage.getItem(KEY+"_sitz")||"null")}catch(e){this.sitz=null}
+    if(this.sitz)this.start().catch(e=>{this.status();toast(e.message,6000)});
+    setInterval(()=>this.auffrischen(),60000);
+    window.addEventListener("focus",()=>this.auffrischen())}
+};
+$("#zbtn").onclick=()=>{if(confirm("Abmelden? Gilt für alle ACS-Seiten in diesem Browser."))Sitz.abmelden()};
+$("#zzu").onclick=()=>{$("#zpw").value="";$("#zlogin").classList.add("hide")};
+$("#zform").onsubmit=async ev=>{ev.preventDefault();
+  const b=$("#zok");b.disabled=true;b.textContent="Anmelden …";
+  try{await Z.anmelden($("#zmail").value.trim(),$("#zpw").value);$("#zlogin").classList.add("hide");toast("Angemeldet: Einsätze werden zentral gespeichert",4000)}
+  catch(e){const z=$("#zerr");z.textContent=/invalid login|invalid_credentials/i.test(e.message+" "+(e.code||""))?"E-Mail oder Passwort stimmt nicht.":e.message;z.classList.remove("hide")}
+  $("#zpw").value="";b.disabled=false;b.textContent="Anmelden"};
+$("#zhinweis").addEventListener("click",ev=>{if(ev.target.id=="zhoch")Z.hochladen()});
+
+const heute=new Date(),iso=heute.getFullYear()+"-"+String(heute.getMonth()+1).padStart(2,"0")+"-"+String(heute.getDate()).padStart(2,"0");
+$("#datum").value=iso;$("#monat1").value=$("#monat2").value=iso.slice(0,7);
+KUNDEN.forEach(k=>$("#kfilt").add(new Option(k.name,k.grp)));
+Object.assign(Z,{token:Sitz.token,api:Sitz.api,abmelden(text){Sitz.abmelden(text)}});
+Z.start().then(()=>{Sitz.fertig();setInterval(()=>Z.auffrischen(),60000);window.addEventListener("focus",()=>Z.auffrischen())},e=>Sitz.fehler(e.message));
+</script>
+<script>
+window.Sitz = (() => {
+  const SB_URL = 'https://hdcvzfljwhjepeceigfk.supabase.co', SB_KEY = 'sb_publishable_BWyqcnc30a6ZpO3WpWCbNQ_QxzAdPdb';
+  const SPEICHER = 'acs_sitz', AKTIV = 'acs_sitz_aktiv', SEIT = 'acs_sitz_seit', GRUND = 'acs_sitz_grund';
+  const RUHE = 30*60000, HOECHSTENS = 10*3600000;  
+  const L = localStorage, uhr = () => Date.now();
+
+  async function roh(pfad, opt){
+    const r = await fetch(SB_URL+pfad, opt), t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
+    if(!r.ok){ const er = new Error((j && (j.message||j.msg||j.error_description||j.error)) || 'Fehler '+r.status); er.status = r.status; er.code = j && (j.code||j.error_code); throw er; }
+    return j;
+  }
+  const auth = (pfad, body, tk, method) => roh('/auth/v1/'+pfad, {method:method||'POST', headers:{apikey:SB_KEY, 'Content-Type':'application/json', ...(tk?{Authorization:'Bearer '+tk}:{})}, body:method==='GET'||method==='DELETE'?undefined:JSON.stringify(body||{})});
+  const stufe = tk => { try { return JSON.parse(atob(tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).aal || ''; } catch(e){ return ''; } };
+
+  const abgelaufen = () => uhr() - (+L.getItem(AKTIV)||0) > RUHE || uhr() - (+L.getItem(SEIT)||0) > HOECHSTENS;
+  function lesen(){ try { const s = JSON.parse(L.getItem(SPEICHER)||'null'); return s && s.access_token && s.refresh_token ? s : null; } catch(e){ return null; } }
+  const schreiben = j => L.setItem(SPEICHER, JSON.stringify({...j, expires_at: j.expires_at || Math.floor(uhr()/1000)+(j.expires_in||3600)}));
+  const frisch = s => s.expires_at-60 > uhr()/1000;
+  const sperre = f => navigator.locks ? navigator.locks.request('lock:'+SPEICHER, f) : f();
+
+  async function token(){
+    let s = lesen(); if(!s) throw new Error('nicht angemeldet');
+    if(frisch(s)) return s.access_token;
+    return sperre(async () => {
+      s = lesen(); if(!s) throw new Error('nicht angemeldet');
+      if(frisch(s)) return s.access_token;             
+      try { const j = await auth('token?grant_type=refresh_token', {refresh_token:s.refresh_token});
+        if(!lesen()) throw new Error('nicht angemeldet');  
+        schreiben(j); return j.access_token; }
+      catch(e){ if([400,401,403].includes(e.status)) abmelden('Die Anmeldung ist abgelaufen.'); throw e; }
+    });
+  }
+  async function api(method, pfad, body, prefer){
+    const h = {apikey:SB_KEY, Authorization:'Bearer '+await token(), 'Content-Type':'application/json'}; if(prefer) h.Prefer = prefer;
+    return roh(pfad, {method, headers:h, body:body===undefined?undefined:JSON.stringify(body)});
+  }
+
+  let geht = false;
+  function abmelden(grund){
+    if(geht) return; geht = true; const s = lesen();
+    [SPEICHER, AKTIV, SEIT].forEach(k => L.removeItem(k)); if(grund) sessionStorage.setItem(GRUND, grund);
+    document.documentElement.style.visibility = 'hidden';  
+    const neu = () => location.reload();
+    if(s) Promise.race([auth('logout?scope=local', {}, s.access_token).catch(()=>{}), new Promise(f => setTimeout(f, 1500))]).then(neu, neu); else neu();
+  }
+  function bewacht(){  
+    let zuletzt = 0;
+    const pruefen = () => { if(lesen() && abgelaufen()) abmelden('Du wurdest automatisch abgemeldet.'); };
+    const tat = () => { if(uhr()-zuletzt < 15000) return; if(abgelaufen()) return pruefen(); zuletzt = uhr(); L.setItem(AKTIV, zuletzt); };
+    ['pointerdown','keydown','wheel','touchmove'].forEach(e => addEventListener(e, tat, {capture:true, passive:true}));
+    setInterval(pruefen, 15000); document.addEventListener('visibilitychange', pruefen); addEventListener('pageshow', pruefen); addEventListener('focus', pruefen);
+    addEventListener('storage', e => { if((e.key === SPEICHER || e.key === null) && !lesen() && !geht){ geht = true; document.documentElement.style.visibility = 'hidden'; location.reload(); } });
+  }
+
+  const tor = () => document.getElementById('tor');
+  const maske = h => { tor().innerHTML = `<div class="tor-karte">${h}</div>`; tor().hidden = false; const i = tor().querySelector('input'); if(i) i.focus(); };
+  const sicher = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const laedt = () => maske('<p class="tor-neben" role="status">Lädt …</p>');
+  function fehler(text){ maske(`<h1>Das hat nicht geklappt</h1><p role="alert">${sicher(text)}</p><button type="button" id="tor-neu">Neu versuchen</button><button type="button" class="tor-leise" id="tor-ab">Abmelden</button>`);
+    document.getElementById('tor-neu').onclick = () => location.reload(); document.getElementById('tor-ab').onclick = () => abmelden(); }
+  const fertig = () => { tor().hidden = true; tor().innerHTML = ''; };
+  function formular(h, tun){
+    maske(`<form>${h}<p class="tor-fehler" role="alert"></p></form>`); const f = tor().querySelector('form'), b = f.querySelector('button'), t = b.textContent;
+    f.addEventListener('submit', async e => { e.preventDefault(); b.disabled = true; b.textContent = 'Einen Moment …'; f.querySelector('.tor-fehler').textContent = '';
+      try { await tun(f); } catch(x){ if(!f.isConnected) return; f.querySelector('.tor-fehler').textContent = klartext(x); const p = f.querySelector('[name=pw],[name=code]'); if(p){ p.value = ''; p.focus(); } b.disabled = false; b.textContent = t; } });
+  }
+  function klartext(e){ const c = (e.code||'')+' '+e.message;
+    if(/invalid.?login|invalid_credentials/i.test(c)) return 'E-Mail oder Passwort stimmt nicht.';
+    if(/mfa_verification_failed|invalid totp/i.test(c)) return 'Der Code stimmt nicht. Bitte den aktuellen Code aus der App nehmen.';
+    if(/challenge.*expired/i.test(c)) return 'Das hat zu lange gedauert. Bitte den Code noch einmal eingeben.';
+    if(e.status === 429) return 'Zu viele Versuche. Bitte ein paar Minuten warten.';
+    if(e instanceof TypeError) return 'Keine Verbindung. Bitte Internet prüfen.';
+    return e.message; }
+  const codeFeld = '<label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>';
+
+  function anmelden(weiter){
+    const grund = sessionStorage.getItem(GRUND); sessionStorage.removeItem(GRUND);
+    addEventListener('storage', e => { if(e.key === SPEICHER && lesen() && stufe(lesen().access_token) === 'aal2') location.reload(); });  
+    formular(`<h1>Anmelden</h1><p class="tor-neben">${grund ? sicher(grund)+' ' : ''}Mit deiner Anmeldung vom MitarbeiterManager.</p>
+      <label>E-Mail<input name="mail" type="email" autocomplete="username" required></label><label>Passwort<input name="pw" type="password" autocomplete="current-password" required></label><button>Weiter</button>`,
+      async f => zweiterSchritt(await auth('token?grant_type=password', {email:f.mail.value.trim(), password:f.pw.value}), weiter));
+  }
+  async function zweiterSchritt(j, weiter){
+    const tk = j.access_token, faktoren = ((j.user && j.user.factors) || (await auth('user', null, tk, 'GET')).factors || []).filter(x => x.factor_type === 'totp');
+    const da = faktoren.find(x => x.status === 'verified');
+    const pruefen = id => async f => {
+      const c = await auth(`factors/${id}/challenge`, {}, tk), neu = await auth(`factors/${id}/verify`, {challenge_id:c.id, code:f.code.value.trim()}, tk);
+      if(stufe(neu.access_token) !== 'aal2') throw new Error('Die zweite Bestätigung wurde nicht angenommen.');
+      L.setItem(AKTIV, uhr()); L.setItem(SEIT, uhr()); schreiben(neu); await weiter(); };
+    if(da) return formular(`<h1>Zweite Bestätigung</h1><p class="tor-neben">Öffne die Code-App auf deinem Handy und gib die sechs Ziffern ein.</p>${codeFeld}<button>Anmelden</button>`, pruefen(da.id));
+    for(const x of faktoren) await auth('factors/'+x.id, null, tk, 'DELETE');  
+    const neu = await auth('factors', {factor_type:'totp', friendly_name:'Handy', issuer:'ACS'}, tk);
+    const bild = neu.totp.qr_code.startsWith('data:') ? neu.totp.qr_code : 'data:image/svg+xml;utf-8,'+encodeURIComponent(neu.totp.qr_code);
+    formular(`<h1>Handy einmalig verbinden</h1><p class="tor-neben">Scanne das Bild mit einer Code-App (z. B. Google Authenticator oder Microsoft Authenticator). Danach zeigt die App alle 30 Sekunden sechs Ziffern.</p>
+      <img alt="QR-Code zum Scannen" src="${sicher(bild)}"><details><summary>Scannen geht nicht?</summary><p>Diesen Schlüssel in der App eintippen:<br><code>${sicher(neu.totp.secret)}</code></p></details>${codeFeld}<button>Verbinden und anmelden</button>`, pruefen(neu.id));
+  }
+
+  function starten(laden){
+    if(self !== top){ let eigen = false; try { eigen = top.location.origin === location.origin; } catch(e){} if(!eigen){ document.body.textContent = ''; return; } }  
+    const weiter = async () => { laedt(); bewacht(); try { await laden(); } catch(e){ if(!geht) fehler(klartext(e)); } };
+    const s = lesen();
+    if(s && abgelaufen()) return abmelden('Du wurdest automatisch abgemeldet.');
+    if(s && stufe(s.access_token) === 'aal2') return weiter();
+    anmelden(weiter);
+  }
+  function einsetzen(){
+    document.body.append(document.getElementById('inhalt').content.cloneNode(true));
+    const s = document.createElement('script'); s.textContent = document.getElementById('programm').textContent; document.body.append(s);
+  }
+  return {token, api, abmelden, fehler, fertig, starten, einsetzen};
+})();
+
+Sitz.starten(async () => {
+  const [z] = await Sitz.api('GET', '/rest/v1/dashboard_stand?select=daten&quelle=eq.winter_stamm');
+  if(!z) throw new Error('Dieser Zugang darf den Winterdienst nicht sehen.');
+  if(!z.daten) throw new Error('Es wurde noch kein Stand hochgeladen.');
+  window.__KUNDEN = z.daten; Sitz.einsetzen();
+});
+</script>
+</body>
+</html>
