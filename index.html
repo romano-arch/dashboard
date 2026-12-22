@@ -32,7 +32,11 @@ i[data-lucide], svg.lucide{width:16px;height:16px;stroke-width:2;flex:none}
 .nav a.aktiv{background:var(--haupt);color:#fff}
 .nav a .zahl{margin-left:auto;font-size:11px;background:var(--grau-h);color:var(--text);border-radius:999px;padding:1px 7px;font-weight:600}
 .nav a.aktiv .zahl{background:rgba(255,255,255,.18);color:#fff}
-.nav .fuss{margin-top:auto;font-size:12px;color:var(--neben);padding:8px;border-top:1px solid var(--rand)}
+.nav .fuss{font-size:12px;color:var(--neben);padding:8px;border-top:1px solid var(--rand)}
+.nav-unten{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.ab-knopf{justify-content:center;min-height:38px;font-weight:600;white-space:nowrap;font-family:inherit}
+.ab-knopf[hidden]{display:none}
+.oben-leiste{display:none}
 
 main{margin-left:232px;padding:24px 28px 48px;max-width:1360px}
 .kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
@@ -202,12 +206,15 @@ td.r,th.r{text-align:right}
   .marke{border:0;padding:0 12px 0 0;margin:0}
   .marke span,.nav .fuss{display:none}
   .nav a{white-space:nowrap}
+  .nav-unten{margin:0 0 0 auto;position:sticky;right:0;flex:none;background:var(--card);padding-left:8px}
   main{margin-left:0;padding:18px 16px 40px}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:639px){
   .nav{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;border-top:1px solid var(--rand);border-bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .marke{display:none}
+  .marke,.nav-unten{display:none}
+  .oben-leiste:not([hidden]){display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--rand);padding:6px 12px}
+  .oben-leiste .ab-knopf{min-height:40px;padding:8px 14px}
   .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
   .nav a .zahl{position:absolute;top:2px;left:50%;margin-left:8px;font-size:10px;padding:0 5px;line-height:15px}
   .nav a{position:relative}
@@ -248,8 +255,9 @@ td.r,th.r{text-align:right}
   <a href="#geld" data-seite="geld"><i data-lucide="wallet"></i><span>Geld</span><span class="zahl" id="nz-geld"></span></a>
   <a href="#kunden" data-seite="kunden"><i data-lucide="building-2"></i><span>Kunden</span></a>
   <a href="#winter" data-seite="winter"><i data-lucide="snowflake"></i><span class="lbl-lang">Winterdienst</span><span class="lbl-kurz" style="display:none">Winter</span></a>
-  <div class="fuss" id="fuss"></div>
+  <div class="nav-unten"><button type="button" class="btn btn-o ab-knopf" data-abmelden><i data-lucide="log-out"></i>Abmelden</button><div class="fuss" id="fuss"></div></div>
 </nav>
+<div class="oben-leiste"><b>ACS Dashboard</b><button type="button" class="btn btn-o ab-knopf" data-abmelden><i data-lucide="log-out"></i>Abmelden</button></div>
 
 <main>
   <!-- ÜBERSICHT -->
@@ -363,6 +371,7 @@ const SVG = {
   'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   'snowflake':'<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
   'wallet':'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  'log-out':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   'external-link':'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   'info':'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
   'sparkles':'<path d="M9.94 14.06 12 21l2.06-6.94L21 12l-6.94-2.06L12 3 9.94 9.94 3 12z"/>',
@@ -762,7 +771,7 @@ function arbeitZeile(p){
 function renderArbeit(){
   const alle = arbeitsPunkte(), inFach = f => f === 'neu' ? alle.filter(p => NEU_KEYS.has(p.key)) : alle.filter(p => p.fach === f);
   const st = $('anmeldung');
-  st.innerHTML = DB.an ? `<button class="btn btn-o" data-anmeldung="ab" title="Abmelden">${DB.fehler?'Keine Verbindung':'Angemeldet'}</button>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
+  st.innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Angemeldet'}</span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
   if(!inFach(fachJetzt).length && fachJetzt === 'neu') fachJetzt = 'heute';
   $('arbeit-reiter').innerHTML = FAECHER.map(([f,t]) => { const k = inFach(f).length; if(f==='neu' && !k) return '';
     return `<button role="tab" aria-selected="${f===fachJetzt}" class="${f===fachJetzt?'aktiv':''}" data-fach="${f}">${t}<span class="zahl">${k}</span></button>`; }).join('');
@@ -827,7 +836,8 @@ function arbeitStarten(){
   });
   k.addEventListener('submit', e => { e.preventDefault(); const p = arbeitsPunkte().find(x => x.key === e.target.closest('.zeile').dataset.key); if(p) tun(p, 'claude', e.target.querySelector('input').value.trim()); });
   k.addEventListener('change', e => { if(e.target.dataset.tun !== 'datum') return; const p = arbeitsPunkte().find(x => x.key === e.target.closest('.zeile').dataset.key); if(p) tun(p, 'datum', e.target.value); });
-  $('anmeldung').addEventListener('click', e => { const b = e.target.closest('[data-anmeldung]'); if(!b) return; if(b.dataset.anmeldung === 'an') anmeldeFenster(); else if(confirm('Abmelden?')) DB.abmelden(); });
+  $('anmeldung').addEventListener('click', e => { const b = e.target.closest('[data-anmeldung]'); if(!b) return; if(b.dataset.anmeldung === 'an') anmeldeFenster(); });
+  document.addEventListener('click', e => { if(e.target.closest('[data-abmelden]') && confirm('Abmelden? Gilt für alle ACS-Seiten in diesem Browser.')) DB.abmelden(); });
   $('an-form').addEventListener('submit', async e => { e.preventDefault(); const b = $('an-ok'); b.disabled = true; b.textContent = 'Anmelden …';
     try { await DB.anmelden($('an-mail').value.trim(), $('an-pw').value); anmeldeZu(); renderArbeit(); meldung('Angemeldet. Du kannst jetzt direkt arbeiten.'); }
     catch(x){ $('an-fehler').textContent = /invalid login|invalid_credentials/i.test(x.message+' '+(x.code||'')) ? 'E-Mail oder Passwort stimmt nicht.' : x.message; }
