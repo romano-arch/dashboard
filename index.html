@@ -191,6 +191,19 @@ td.r,th.r{text-align:right}
 .kd-datei{display:flex;gap:10px;justify-content:space-between;font-size:12.5px;color:#334155;padding:2px 0}
 .kd-datei span:first-child{overflow-wrap:anywhere}
 .zahl-r{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kd-zwei{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start;margin-bottom:12px}
+.kd-haupt,.kd-seite{display:grid;gap:16px;min-width:0}
+.kd-haupt>.abschnitt{margin:0}
+.kd-block{padding:12px 14px;border-bottom:1px solid var(--rand);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.kd-zeile{display:flex;gap:10px;align-items:flex-start;padding:6px 14px;font-size:13.5px;overflow-wrap:anywhere}
+.kd-zeile svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--neben)}
+.kd-zeile>div{min-width:0}
+.kd-dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;padding:10px 14px;margin:6px 0 0;font-size:13px;border-top:1px solid var(--rand)}
+.kd-dl dt{color:var(--neben)} .kd-dl dd{margin:0;text-align:right}
+.kd-ap{padding:10px 14px;border-bottom:1px solid var(--rand);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+@media (min-width:1025px){ .kd-seite{position:sticky;top:16px} }
+@media (max-width:1499px){ .kd-haupt .g2{grid-template-columns:1fr} .kd-haupt .g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1023px){ .kd-zwei{grid-template-columns:1fr} .kd-seite{order:-1} }
 
 .seite{display:none}
 #winter-rahmen{display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--rand);border-radius:8px;background:var(--card)}
@@ -377,6 +390,7 @@ const SVG = {
   'sparkles':'<path d="M9.94 14.06 12 21l2.06-6.94L21 12l-6.94-2.06L12 3 9.94 9.94 3 12z"/>',
   'bot':'<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
   'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  'phone':'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
   'building-2':'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
   'receipt':'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M12 16H8"/>',
   'clipboard-list':'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
@@ -1004,10 +1018,29 @@ function renderKundenblatt(nr){
   if(!k){ b.innerHTML = `<div class="kd-kopf">${zurueck}</div><div class="karte leer">Kunde ${esc(nr)} gibt es in diesem Stand nicht.</div>`; return; }
   const a = kdAmpel(k), z = k.zahlung, jahre = Object.keys(k.umsatz).sort().reverse(), max = Math.max(1, ...jahre.map(j => k.umsatz[j]));
   const vorjahr = jahre.find(j => j < KD.skyStand.slice(6)) , gesamt = jahre.reduce((s,j) => s + k.umsatz[j], 0);
-  const kopf = `<div class="kd-kopf">${zurueck}<div style="flex:1;min-width:220px"><h1>${esc(k.name)}</h1>
-    <p>Kundennummer ${esc(k.nr)} · ${k.status === 'Kunde' ? badge('Kunde','gruen') : badge(k.status||'unbekannt','grau')}${k.seit ? ' · Kunde seit '+kdDatum(k.seit) : ''}</p>
-    <p>${esc([k.strasse, k.ort].filter(Boolean).join(', '))}${k.tel ? ` · <a class="mm-link" href="tel:${esc(k.tel.replace(/[^\d+]/g,''))}">${esc(k.tel)}</a>` : ''}</p></div></div>`
+  const statusMarke = k.status === 'Kunde' ? badge('Kunde','gruen') : badge(k.status||'unbekannt','grau');
+  const kopf = `<div class="kd-kopf">${zurueck}<div style="flex:1;min-width:220px"><h1>${esc(k.name)} <span class="neben" style="font-weight:400;font-size:.7em">(${esc(k.nr)})</span></h1>
+    <p>${statusMarke} · ${esc([k.strasse, k.ort].filter(Boolean).join(', '))}</p></div></div>`
     + (k.hinweis ? `<div class="hinweisband">${ikon('info')}<div><b>Hinweis aus Sky:</b> ${esc(k.hinweis)}</div></div>` : '');
+  const tel = t => `<a class="mm-link" href="tel:${esc(t.replace(/[^\d+]/g,''))}">${esc(t)}</a>`, mail = m => `<a class="mm-link" href="mailto:${esc(m)}">${esc(m)}</a>`;
+  const zl = (ic, inhalt) => inhalt ? `<div class="kd-zeile">${ikon(ic)}<div>${inhalt}</div></div>` : '';
+  const web = k.web ? (/^https?:\/\//i.test(k.web) ? k.web : 'https://' + k.web) : '', anschrift = [k.strasse, k.ort].filter(Boolean).join(', ');
+  const aktivObj = k.objekte.filter(o => o.status === 'aktiv'), reviere = aktivObj.flatMap(o => o.reviere), unbesetzt = reviere.filter(r => !r.ma && r.wstd > 0).length;
+  const leitung = [...new Set(aktivObj.map(o => o.ol).filter(Boolean))].map(o => (KD.ol||{})[o] || o).join(', ');
+  const dl = [['Kundennummer', esc(k.nr)], ['Status', statusMarke], k.seit && ['Kunde seit', kdDatum(k.seit)], leitung && ['Objektleitung', esc(leitung)],
+    aktivObj.length && ['Objekte / Reviere', `${aktivObj.length} / ${reviere.length}`], aktivObj.length && ['Stunden je Woche', kdStd(aktivObj.reduce((s,o) => s + (Number(o.wstd)||0), 0))],
+    ['Erste Rechnung', jahre.length ? jahre[jahre.length-1] : '–']].filter(Boolean);
+  const stamm = `<div class="karte liste">${listeKopf('Stammdaten','building-2')}
+    <div class="kd-block"><b>${esc(k.name)}</b>${k.strasse ? '<br>'+esc(k.strasse) : ''}${k.ort ? '<br>'+esc(k.ort) : ''}
+      ${anschrift ? `<br><a class="mm-link klein" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(anschrift)}">Auf der Karte zeigen</a>` : ''}</div>
+    ${zl('phone', k.tel ? tel(k.tel) : '')}${zl('mail', k.mail ? mail(k.mail) : '')}${zl('external-link', web ? `<a class="mm-link" target="_blank" rel="noopener" href="${esc(web)}">${esc(k.web.replace(/^https?:\/\//i,''))}</a>` : '')}${zl('file-text', k.fax ? 'Fax '+esc(k.fax) : '')}
+    <dl class="kd-dl">${dl.map(([a,w]) => `<dt>${a}</dt><dd>${w}</dd>`).join('')}</dl>
+    ${k.kurzinfo ? `<div class="kd-block" style="border-top:1px solid var(--rand);border-bottom:0"><span class="neben klein">Kurzinfo aus Sky</span><br>${esc(k.kurzinfo)}</div>` : ''}</div>`;
+  const ap = k.kontakte, kontakte = `<div class="karte liste">${listeKopf('Ansprechpartner','users', ap && ap.length ? badge(String(ap.length),'grau') : '')}`
+    + (!ap ? '<div class="leer">Ansprechpartner sind online noch nicht freigeschaltet.</div>'
+      : !ap.length ? '<div class="leer">In Sky ist kein Ansprechpartner hinterlegt.</div>'
+      : mitMehr(ap.map(a => `<div class="kd-ap"><b>${esc([a.anrede, a.vorname, a.nachname].filter(Boolean).join(' '))}</b>${a.mail ? '<div>'+mail(a.mail)+'</div>' : ''}${a.tel ? '<div>'+tel(a.tel)+'</div>' : ''}${a.mobil && a.mobil !== a.tel ? '<div>'+tel(a.mobil)+' <span class="neben klein">mobil</span></div>' : ''}</div>`), 5))
+    + `<div class="quelle" style="padding:6px 14px 10px">Stand Sky ${esc(KD.skyStand)}</div></div>`;
   const kpis = `<div class="gitter g4 abschnitt">`
     + kpi('Umsatz letzte 12 Monate', k.u12 ? eur(k.u12) : '—', vorjahr ? `${vorjahr}: ${eur(k.umsatz[vorjahr])} · gesamt ${eur(gesamt)}` : `gesamt ${eur(gesamt)}`, 'bar-chart-3')
     + kpi('Zahlt nach', a.tage != null ? a.tage + ' Tagen' : '—', a.n ? `${a.zeit}, ${a.n} Zahlungen · Frist meist ${z.ziel} Tage` : 'keine auswertbare Zahlung seit 2022', 'alarm-clock')
@@ -1021,9 +1054,10 @@ function renderKundenblatt(nr){
     <div class="tab-wrap"><table><thead><tr><th>Rechnung</th><th>vom</th><th class="r">Netto</th><th>bezahlt nach</th></tr></thead><tbody>`
     + k.letzteRechnungen.map(r => `<tr><td><b>${esc(r.nr)}</b></td><td>${kdDatum(r.d)}</td><td class="r zahl-r">${eur(r.n)}</td><td>${wie(r)}</td></tr>`).join('') + '</tbody></table></div>'
     + (k.offen.length ? `<div class="gruppe-titel"><span>Offene Rechnungen am ${esc(KD.skyStand)}</span></div>` + mitMehr(k.offen.map(o => `<div class="kd-datei" style="padding:4px 14px"><span><b>${esc(o.nr)}</b> vom ${kdDatum(o.d)}, fällig ${kdDatum(o.f)}</span><span class="zahl-r">${eur(o.b)}</span></div>`), 5) : '') + '</div>';
-  const objekte = `<div class="karte liste">${listeKopf('Objekte und Reviere','building-2', k.objekte.length ? '<span class="neben klein">aus dem MM · Name öffnet das Objekt dort</span>' : '')}`
+  const objekte = `<div class="karte liste">${listeKopf('Objekte und Reviere','building-2', k.objekte.length ? `<span class="neben klein">${reviere.length} ${reviere.length===1?'Revier':'Reviere'} · ${kdStd(aktivObj.reduce((s,o) => s + (Number(o.wstd)||0), 0))} Std./Woche</span>${unbesetzt ? ' '+badge(unbesetzt+' unbesetzt','rot') : ''}` : '')}`
     + (k.objekte.length ? k.objekte.map(o => `<div class="kd-obj"><b>${MM.adresse ? mmLink('kd', o.id, o.name) : esc(o.name)}</b> ${o.status==='aktiv' ? '' : badge('ehemalig'+(o.bis?' bis '+kdDatum(o.bis):''),'grau')}
         <span class="neben klein">· ${kdStd(o.wstd)} Std./Woche${o.ol ? ' · Objektleitung '+esc((KD.ol||{})[o.ol]||o.ol) : ''}</span>
+        ${o.adresse || o.tel || o.mail ? `<div class="neben klein">${[o.adresse ? esc(o.adresse) : '', o.tel ? tel(o.tel) : '', o.mail ? mail(o.mail) : ''].filter(Boolean).join(' · ')}</div>` : ''}
         ${o.reviere.length ? '<ul>'+o.reviere.map(r => `<li><span>${esc(r.name||'Revier')} · ${r.ma ? esc(r.ma) : badge('unbesetzt','rot')}</span><span class="zahl-r">${kdStd(r.wstd)} Std.</span></li>`).join('')+'</ul>' : ''}</div>`).join('')
       : `<div class="leer">Kein Objekt im MM${k.skyObjekte.length ? '. In Sky hinterlegt: '+esc(k.skyObjekte.join(' · ')) : ' (Einmalauftrag oder Nachunternehmer)'}.</div>`) + '</div>';
   const ordnerName = n => n.replace(/^\d+_/,'').replace(/_/g,' ');
@@ -1035,7 +1069,7 @@ function renderKundenblatt(nr){
   const angebote = `<div class="karte liste">${listeKopf('Angebote aus Sky','file-pen-line', badge(k.angeboteAnzahl+' insgesamt','grau'))}`
     + (k.angebote.length ? `<div class="tab-wrap"><table><thead><tr><th>Angebot</th><th>vom</th><th class="r">Brutto</th></tr></thead><tbody>${k.angebote.map(o => `<tr><td><b>${esc(o.nr)}</b></td><td>${kdDatum(o.d)}</td><td class="r zahl-r">${o.b != null ? eur(o.b) : '–'}</td></tr>`).join('')}</tbody></table></div>`
       : '<div class="leer">Kein Angebot in Sky.</div>') + '</div>';
-  b.innerHTML = kopf + kpis + `<div class="gitter g2 abschnitt">${umsatz}${rechnungen}</div><div class="gitter g2 abschnitt">${objekte}${akte}</div><div class="abschnitt">${angebote}</div>
+  b.innerHTML = kopf + `<div class="kd-zwei"><div class="kd-haupt">${kpis}${objekte}<div class="gitter g2">${umsatz}${rechnungen}</div>${akte}${angebote}</div><aside class="kd-seite">${stamm}${kontakte}</aside></div>
     <p class="neben klein">Zahlungsdauer ist erst ab 2022 auswertbar (davor wurden Rechnungen gesammelt als bezahlt markiert). „Spät“ heißt: nach der Frist auf der Rechnung bezahlt; steht dort keine, gelten 21 Tage.
     Der Tag der Zahlung ist der Tag der Zuordnung in Sky, meist ein Tag nach dem Geldeingang.</p>`;
 }
