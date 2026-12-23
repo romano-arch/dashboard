@@ -503,11 +503,11 @@ function mitMehr(zeilen, n){
 const kpi = (lbl, wert, sub, ic, cls) => `<div class="karte kpi ${cls||''}"><div class="lbl">${ikon(ic)}${lbl}</div><div class="wert">${wert}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`;
 
 const AGENTEN = [
-  {id:'postfach',   name:'Postfach',           ic:'mail',           zeit:'werktags 7–17 Uhr, alle 2 Std.'},
-  {id:'angebote',   name:'Vertrieb',           ic:'trending-up',    zeit:'werktags 7:40'},
-  {id:'objekte',    name:'Objekte & Personal', ic:'building-2',     zeit:'werktags 7:20'},
-  {id:'buchhaltung',name:'Buchhaltung',        ic:'receipt',        zeit:'werktags 8:00'},
-  {id:'chef',       name:'Chef · Tagesbericht',ic:'clipboard-list', zeit:'werktags 8:30'},
+  {id:'postfach',   name:'Postfach',           ic:'mail',           zeit:'werktags 6:30, 9:30, dann alle 2 Std. bis 17:30'},
+  {id:'angebote',   name:'Vertrieb',           ic:'trending-up',    zeit:'werktags 6:55'},
+  {id:'objekte',    name:'Objekte & Personal', ic:'building-2',     zeit:'werktags 6:45 und 12:45'},
+  {id:'buchhaltung',name:'Buchhaltung',        ic:'receipt',        zeit:'werktags 7:10'},
+  {id:'chef',       name:'Chef · Tagesbericht',ic:'clipboard-list', zeit:'werktags 7:30'},
 ];
 const A = id => D.agenten[id];
 const n = x => Array.isArray(x) ? x.length : (x||0);
@@ -524,7 +524,7 @@ function agentZahlen(id, a){
   }
   return [];
 }
-const SLOTS = {postfach:['07:00','09:00','11:00','13:00','15:00','17:00'], objekte:['07:20'], angebote:['07:40'], buchhaltung:['08:00'], chef:['08:30']};
+const SLOTS = {postfach:['06:30','09:30','11:30','13:30','15:30','17:30'], objekte:['06:45','12:45'], angebote:['06:55'], buchhaltung:['07:10'], chef:['07:30']};
 const kurzZeit = d => d ? `${WT[d.getDay()]} ${d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}` : '';
 function feiertagName(d){
   const j = d.getFullYear(), k = (m,t) => m*100+t, heuteK = k(d.getMonth()+1, d.getDate());
