@@ -140,6 +140,8 @@ button:focus:not(:focus-visible){outline:none}
 .tun input{font:inherit;color:inherit;border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px;background:#fff;min-height:36px}
 .tun input[type=text]{flex:1 1 260px;min-width:0}
 .tun .btn{min-height:36px}
+.marken-zeile{display:flex;gap:6px;flex-wrap:wrap}
+.antwort{white-space:pre-line;background:var(--blau-h);border:1px solid #bfdbfe;border-radius:6px;padding:8px 10px;margin:6px 0 10px}
 .tun input:focus-visible,.anmelde input:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
 .btn:disabled{opacity:.5}
 .agenten-klappe summary{display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;flex-wrap:wrap}
@@ -148,7 +150,7 @@ button:focus:not(:focus-visible){outline:none}
 .anmelde{width:min(420px,100%)} .anmelde-inhalt{display:flex;flex-direction:column;gap:14px;padding:18px}
 .anmelde label{display:flex;flex-direction:column;gap:5px;font-weight:500} .anmelde input{font:inherit;border:1px solid #cbd5e1;border-radius:6px;padding:10px}
 .anmelde .btn{justify-content:center;min-height:42px} #an-fehler{margin:0;color:var(--rot);font-weight:500} #an-fehler:empty{display:none}
-#meldung{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#0f172a;color:#fff;border-radius:8px;padding:11px 16px;display:none;gap:16px;align-items:center;max-width:calc(100vw - 24px)}
+#meldung{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#0f172a;color:#fff;border-radius:8px;padding:11px 16px;display:none;gap:16px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
 #meldung.an{display:flex} #meldung button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #meldung button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
@@ -732,7 +734,7 @@ const DB = {
   },
   async laden(){
     const ab = new Date(Date.now()-30*864e5).toISOString();
-    this.rows = await this.api('GET', '/rest/v1/aufgaben?select=id,nr,titel,was,frist,status,zustaendig,bezug,geaendert_von,geaendert_am&or='
+    this.rows = await this.api('GET', '/rest/v1/aufgaben?select=id,nr,titel,was,frist,status,zustaendig,bezug,erledigt_wie,geaendert_von,geaendert_am&or='
       + encodeURIComponent(`(status.in.(offen,antwort_da),geaendert_am.gte.${ab})`) + '&order=id.desc&limit=1000');
     this.fehler = '';
   },
@@ -744,17 +746,28 @@ function passendeZeile(titel, was, key){
   const offenZuerst = l => l.find(r => r.status==='offen'||r.status==='antwort_da') || l[0] || null;
   const t = normT(titel), direkt = DB.rows.filter(r => r.bezug === key || normT(r.titel) === t); if(direkt.length) return offenZuerst(direkt);
   const nrn = (String(was||'').match(/\b[A-W]\d{1,3}\b/g)||[]), worte = new Set(t.split(' ').filter(w => w.length >= 5));
-  return offenZuerst(DB.rows.filter(r => nrn.includes(r.nr) && normT(r.titel).split(' ').some(w => worte.has(w))));
+  return offenZuerst(DB.rows.filter(r => nrn.includes(r.nr) && !/^todo:/.test(r.bezug||'') && normT(r.titel).split(' ').some(w => worte.has(w))));
 }
+const istOffen = r => ['offen','antwort_da'].includes(r.status), istAuftrag = r => /ROMANO [\d., :]+ \(Dashboard\): /.test((r&&r.was)||'');
+function vonClaude(r){
+  const m = [...String((r&&r.was)||'').matchAll(/(?:^|\n)(ROMANO|CLAUDE) (\d\d\.\d\d\.)\d{4}, (\d\d:\d\d) \(([^)]+)\):? ?/g)].pop();
+  return m && m[1] === 'CLAUDE' && m[4] !== 'in Arbeit' ? {art:m[4], wann:m[2]+' '+m[3], text:r.was.slice(m.index+m[0].length).trim()} : null;
+}
+function letzterAuftrag(r){ return String(r.was||'').split(/ROMANO [\d., :]+ \(Dashboard\): /).pop().split(/\n+CLAUDE /)[0].trim(); }
+const naechsterLauf = () => { const d = new Date(), m = d.getHours()*60+d.getMinutes(), we = d.getDay()===0 || d.getDay()===6;
+  if(we || m >= 17*60+30) return 'am nächsten Werktag ab 7 Uhr'; if(m < 7*60) return 'ab 7 Uhr'; const n = (Math.floor(m/30)+1)*30; return `gegen ${Math.floor(n/60)}:${String(n%60).padStart(2,'0')} Uhr`; };
 const NEU_KEYS = new Set();  
 function arbeitsPunkte(){
   const heuteT = jetztTag(), so = new Date(heuteT); so.setDate(so.getDate() + (7-so.getDay())%7);
-  const abgleich = D.abgleich || '', aus = [];
+  const abgleich = D.abgleich || '', aus = [], benutzt = new Set();
   const vonRomanoNeu = r => r && r.geaendert_von === 'romano' && r.geaendert_am > abgleich;
   const fach = (d, gruppe) => !d ? (/Diese Woche/i.test(gruppe||'') ? 'woche' : 'spaeter') : d <= heuteT ? 'heute' : d <= so ? 'woche' : 'spaeter';
+  DB.rows.filter(r => istOffen(r) && r.zustaendig === 'romano' && vonClaude(r)).forEach(r => { benutzt.add(r.id);
+    const d = datumAus(r.frist); aus.push({key:'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, claude:vonClaude(r), d, fach:fach(d), row:r, quelle:'von Claude zurück'}); });
   D.todo.forEach(g => g.zeilen.forEach(x => {
-    const key = 'todo:'+normT(x.titel), r = passendeZeile(x.titel, x.was, key); let d = datumAus(x.frist) || (/heute|sofort/i.test(x.frist) ? t0 : null);
-    if(vonRomanoNeu(r)){ if(!['offen','antwort_da'].includes(r.status) || r.zustaendig !== 'romano') return; if(r.frist) d = datumAus(r.frist); }
+    const key = 'todo:'+normT(x.titel), r = passendeZeile(x.titel, x.was, key); if(r && benutzt.has(r.id) && normT(r.titel) === normT(x.titel)) return; let d = datumAus(x.frist) || (/heute|sofort/i.test(x.frist) ? t0 : null);
+    if(vonRomanoNeu(r) || (istAuftrag(r) && r.geaendert_am > abgleich)){ if(!istOffen(r) || r.zustaendig !== 'romano') return; if(r.frist) d = datumAus(r.frist); }
+    if(r) benutzt.add(r.id);
     aus.push({key, art:'todo', titel:x.titel, was:x.was, d, fach:fach(d, g.gruppe), row:r, quelle:'deine Liste'+(d?'':' · '+(x.frist||'ohne Termin'))});
   }));
   const text = D.todo.flatMap(g=>g.zeilen).map(x=>x.titel+' '+x.was).join('\n'), klein = text.toLowerCase();
@@ -770,8 +783,8 @@ function arbeitsPunkte(){
       aus.push({key, art:'agent', aid:m.id, titel:x.titel, was:x.was, d, fach: d && d <= heuteT ? 'heute' : 'frei', row:null, quelle:'Meldung: '+m.name});
     });
   });
-  DB.rows.filter(r => /^agent:/.test(r.bezug||'') && r.zustaendig==='romano' && r.status==='offen' && r.geaendert_am > abgleich)
-    .forEach(r => { const d = datumAus(r.frist); aus.push({key:r.bezug, art:'todo', titel:r.titel, was:r.was, d, fach:fach(d), row:r, quelle:'deine Liste'}); });
+  DB.rows.filter(r => !benutzt.has(r.id) && r.zustaendig==='romano' && r.status==='offen' && (vonRomanoNeu(r) || (/^agent:/.test(r.bezug||'') && r.geaendert_am > abgleich)))
+    .forEach(r => { const d = datumAus(r.frist); aus.push({key:r.bezug || 'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, d, fach:fach(d), row:r, quelle:'deine Liste'}); });
   const da = new Set(); return aus.filter(p => !da.has(p.key) && da.add(p.key)).sort((a,b) => (a.d?a.d.getTime():9e15)-(b.d?b.d.getTime():9e15));
 }
 function fristText(d){
@@ -779,10 +792,23 @@ function fristText(d){
   return diff < 0 ? badge('seit '+t,'rot') : diff === 0 ? badge('heute','orange') : diff === 1 ? badge('morgen','gelb') : badge(t, diff <= 7 ? 'gelb' : 'grau');
 }
 
-const FAECHER = [['heute','Heute'],['woche','Diese Woche'],['frei','Entscheiden'],['spaeter','Später'],['neu','Neu']];
-const LEER = {heute:'Für heute ist alles erledigt.', woche:'Diese Woche steht nichts weiter an.', frei:'Nichts wartet auf deine Entscheidung.', spaeter:'Nichts Weiteres geplant.', neu:'Seit deinem letzten Besuch ist nichts dazugekommen.'};
+const FAECHER = [['heute','Heute'],['woche','Diese Woche'],['frei','Entscheiden'],['spaeter','Später'],['neu','Neu'],['claude','Bei Claude'],['erledigt','Erledigt']];
+const LEER = {heute:'Für heute ist alles erledigt.', woche:'Diese Woche steht nichts weiter an.', frei:'Nichts wartet auf deine Entscheidung.', spaeter:'Nichts Weiteres geplant.', neu:'Seit deinem letzten Besuch ist nichts dazugekommen.', claude:'Zurzeit liegt kein Auftrag bei Claude.', erledigt:'In den letzten 7 Tagen hast du hier nichts abgehakt.'};
 let fachJetzt = 'heute', alleZeigen = false; const offeneZeilen = new Set();
 const GRENZE = 5;
+const seitTagen = (r, n) => Date.now() - new Date(r.geaendert_am) < n*864e5;
+const beiClaude = () => DB.rows.filter(r => istAuftrag(r) && ((istOffen(r) && r.zustaendig === 'claude') || (r.status === 'erledigt' && (vonClaude(r)||{}).art === 'Erledigt' && seitTagen(r,7))))
+  .sort((a,b) => (istOffen(b)-istOffen(a)) || String(b.geaendert_am).localeCompare(a.geaendert_am));
+const abgehakt = () => DB.rows.filter(r => !istOffen(r) && r.geaendert_von === 'romano' && seitTagen(r,7) && !(r.status === 'verworfen' && !r.bezug)).sort((a,b) => String(b.geaendert_am).localeCompare(a.geaendert_am));
+const zeitText = s => new Date(s).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function dbZeile(r, f){
+  const key = 'db:'+r.id, auf = offeneZeilen.has(key), wartet = istOffen(r) && r.geaendert_von === 'romano', c = vonClaude(r);
+  const stand = f === 'erledigt' ? badge('abgehakt '+zeitText(r.geaendert_am),'grau') : !istOffen(r) ? badge('fertig '+zeitText(r.geaendert_am),'gruen') : wartet ? badge('wartet seit '+zeitText(r.geaendert_am),'gelb') : badge('in Arbeit seit '+zeitText(r.geaendert_am),'blau');
+  const knopfe = f === 'erledigt' ? '<button class="btn btn-o aktion" data-tun="zurueckholen">Zurückholen</button>' : wartet ? '<button class="btn btn-o aktion" data-tun="zurueckholen">Selbst machen</button>' : '';
+  return `<div class="zeile ${auf?'offen':''}" data-key="${key}"><div class="zeile-kopf"><button class="kipp" data-tun="kipp" aria-expanded="${auf}"><span class="pfeil">${ikon('chevron-right')}</span>
+      <span class="text"><span class="titel">${esc(ohneBetrag(r.titel))}</span>${stand}</span></button>${knopfe}</div>
+    <div class="mehr">${f==='claude' ? `<div><b>Dein Auftrag:</b> ${esc(letzterAuftrag(r))}</div>` : ''}${c ? `<div class="antwort"><b>Claude, ${esc(c.wann)} Uhr:</b> ${esc(c.text)}</div>` : ''}${f==='erledigt' ? `<div style="white-space:pre-line">${esc(ohneBetrag(r.was)) || '<span class="neben">keine Einzelheiten</span>'}</div>` : ''}<div class="quelle">${esc(r.nr)}</div></div></div>`;
+}
 function arbeitZeile(p){
   const tx = txAgent(p.aid), auf = offeneZeilen.has(p.key), z = aktionZiel(p.titel, p.was, p.aid);
   const link = z ? `<a class="btn btn-o" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(z[0])}</a>` : '';
@@ -790,21 +816,21 @@ function arbeitZeile(p){
       <input type="date" aria-label="Anderes Datum" min="${isoTag(jetztTag())}" data-tun="datum"></div>` : '';
   const ent = p.art === 'agent' ? `<div class="tun"><button class="btn btn-p" data-tun="ja">Ja, so machen</button><button class="btn btn-o" data-tun="nein">Nein, nicht nötig</button><button class="btn btn-o" data-tun="liste">Auf meine Liste</button>${link}</div>` : '';
   return `<div class="zeile ${auf?'offen':''}" data-key="${esc(p.key)}"><div class="zeile-kopf"><button class="kipp" data-tun="kipp" aria-expanded="${auf}"><span class="pfeil">${ikon('chevron-right')}</span>
-      <span class="text"><span class="titel">${tx(p.titel)}</span>${fristText(p.d)}</span></button>
-      ${p.art==='todo' ? '<button class="btn btn-o aktion" data-tun="erledigt">Erledigt</button>' : '<button class="btn btn-p aktion" data-tun="kipp">Entscheiden</button>'}</div>
-    <div class="mehr"><div style="white-space:pre-line">${tx(p.was)||'<span class="neben">keine Einzelheiten</span>'}</div><div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
-      ${ent}<form class="tun" data-tun="claude"><input type="text" maxlength="600" placeholder="Claude sagen, was zu tun ist" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
+      <span class="text"><span class="titel">${tx(p.titel)}</span><span class="marken-zeile">${p.claude ? badge(p.claude.art==='Rückfrage'?'Rückfrage von Claude':'Von Claude zurück', p.claude.art==='Rückfrage'?'orange':'blau') : ''}${fristText(p.d)}</span></span></button>
+      ${p.art==='todo' ? '<button class="btn btn-o aktion" data-tun="erledigt">Ist schon erledigt</button>' : '<button class="btn btn-p aktion" data-tun="kipp">Entscheiden</button>'}</div>
+    <div class="mehr">${p.claude ? `<div class="antwort"><b>Claude, ${esc(p.claude.wann)} Uhr:</b> ${esc(p.claude.text)}</div>` : ''}<div style="white-space:pre-line">${tx(p.claude ? p.was.slice(0, p.was.lastIndexOf('\nCLAUDE ')).trim() : p.was)||'<span class="neben">keine Einzelheiten</span>'}</div><div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
+      ${ent}${p.art==='todo' && !p.claude ? '<div class="tun"><button class="btn btn-p" data-tun="mach">Claude, mach das</button></div>' : ''}<form class="tun" data-tun="claude"><input type="text" maxlength="1000" placeholder="${p.claude ? 'Antwort an Claude' : 'Oder genau sagen, was zu tun ist'}" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
       ${wann}${p.art==='todo'&&link?`<div class="tun">${link}</div>`:''}</div></div>`;
 }
 function renderArbeit(){
-  const alle = arbeitsPunkte(), inFach = f => f === 'neu' ? alle.filter(p => NEU_KEYS.has(p.key)) : alle.filter(p => p.fach === f);
+  const alle = arbeitsPunkte(), inFach = f => f === 'claude' ? (DB.an ? beiClaude() : []) : f === 'erledigt' ? (DB.an ? abgehakt() : []) : f === 'neu' ? alle.filter(p => NEU_KEYS.has(p.key)) : alle.filter(p => p.fach === f);
   const st = $('anmeldung');
   st.innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Angemeldet'}</span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
   if(!inFach(fachJetzt).length && fachJetzt === 'neu') fachJetzt = 'heute';
-  $('arbeit-reiter').innerHTML = FAECHER.map(([f,t]) => { const k = inFach(f).length; if(f==='neu' && !k) return '';
+  $('arbeit-reiter').innerHTML = FAECHER.map(([f,t]) => { const k = f==='claude' ? inFach(f).filter(istOffen).length : inFach(f).length; if((f==='neu' && !k) || (f==='erledigt' && !k && fachJetzt!==f) || (f==='claude' && !DB.an)) return '';
     return `<button role="tab" aria-selected="${f===fachJetzt}" class="${f===fachJetzt?'aktiv':''}" data-fach="${f}">${t}<span class="zahl">${k}</span></button>`; }).join('');
   const l = inFach(fachJetzt), zeig = alleZeigen ? l : l.slice(0, GRENZE);
-  $('arbeit-liste').innerHTML = (zeig.map(arbeitZeile).join('') || `<div class="leer">${LEER[fachJetzt]}</div>`)
+  $('arbeit-liste').innerHTML = (zeig.map(p => fachJetzt==='claude' || fachJetzt==='erledigt' ? dbZeile(p, fachJetzt) : arbeitZeile(p)).join('') || `<div class="leer">${LEER[fachJetzt]}</div>`)
     + (l.length > zeig.length ? `<button class="mehr-knopf" data-alle="1">Alle ${l.length} anzeigen</button>` : alleZeigen && l.length > GRENZE ? '<button class="mehr-knopf" data-alle="0">Weniger anzeigen</button>' : '');
 }
 
@@ -825,7 +851,7 @@ async function schreiben(p, felder, text){
   const alt = p.row && ['offen','antwort_da'].includes(p.row.status) ? p.row : null; let zurueck;
   try {
     if(alt){
-      const vorher = {status:alt.status, zustaendig:alt.zustaendig, frist:alt.frist, was:alt.was}; const r = await aendern(alt.id, felder, true);
+      const vorher = {status:alt.status, zustaendig:alt.zustaendig, frist:alt.frist, was:alt.was, bezug:alt.bezug}; const r = await aendern(alt.id, felder, true);
       zurueck = () => aendern(r.id, vorher);
     } else {
       const r = (await DB.api('POST', '/rest/v1/aufgaben', {titel:String(p.titel).slice(0,300), was:p.was||null, zustaendig:'romano', frist:p.d?isoTag(p.d):null, bezug:p.key, quelle:'Dashboard', ...felder}, 'return=representation'))[0];
@@ -835,7 +861,8 @@ async function schreiben(p, felder, text){
     offeneZeilen.delete(p.key); renderArbeit(); meldung(text, zurueck);
   } catch(e){ renderArbeit(); meldung('Nicht gespeichert: '+e.message); }
 }
-const anClaude = (p, text) => ({zustaendig:'claude', frist:isoTag(jetztTag()), was:`${p.was||''}\n\nROMANO ${new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})} (Dashboard): ${text}`.trim()});
+const anClaude = (p, text) => ({zustaendig:'claude', frist:isoTag(jetztTag()), ...(p.row && p.row.bezug ? {} : {bezug:p.key}), was:`${(istAuftrag(p.row) ? p.row.was : p.was)||''}\n\nROMANO ${new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})} (Dashboard): ${text.replace(/\s+/g,' ')}`.trim()});
+const uebergeben = () => 'An Claude gegeben. Er sieht '+naechsterLauf()+' nach.';
 function tun(p, was, wert){
   const tag = n => { const d = jetztTag(); d.setDate(d.getDate()+n); return d; };
   const auf = d => schreiben(p, {frist:isoTag(d)}, 'Verschoben auf '+d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}));
@@ -844,11 +871,20 @@ function tun(p, was, wert){
     case 'morgen':   return auf(tag(1));
     case 'montag':   return auf(tag((8-jetztTag().getDay())%7 || 7));
     case 'datum':    return wert && auf(datumAus(wert));
-    case 'ja':       return schreiben(p, anClaude(p, 'Ja, so machen.'), 'An Claude gegeben: Ja');
+    case 'ja':       return schreiben(p, anClaude(p, 'Ja, so machen.'), uebergeben());
+    case 'mach':     return schreiben(p, anClaude(p, 'Bitte so erledigen, wie es dasteht.'), uebergeben());
     case 'nein':     return schreiben(p, {status:'erledigt', erledigt_wie:'Romano im Dashboard: nein, nicht nötig'}, 'Weggelegt');
     case 'liste':    return schreiben(p, {frist:p.d?isoTag(p.d):isoTag(jetztTag())}, 'Steht auf deiner Liste');
-    case 'claude':   return wert ? schreiben(p, anClaude(p, wert), 'An Claude gegeben') : meldung('Bitte kurz schreiben, was zu tun ist.');
+    case 'claude':   return wert ? schreiben(p, anClaude(p, wert), uebergeben()) : meldung('Bitte kurz schreiben, was zu tun ist.');
   }
+}
+async function zurueckholen(id){
+  try {
+    const alt = DB.rows.find(r => String(r.id) === id), filter = alt.zustaendig === 'claude' && istOffen(alt) ? '&zustaendig=eq.claude&geaendert_von=eq.romano&status=in.(offen,antwort_da)' : '&status=in.(erledigt,verworfen)';
+    const r = await DB.api('PATCH', `/rest/v1/aufgaben?id=eq.${id}${filter}`, {status:'offen', zustaendig:'romano', erledigt_wie:null}, 'return=representation');
+    if(!r || !r.length){ await DB.laden(); throw new Error('Claude arbeitet schon daran oder sie ist wieder offen.'); }
+    einsetzen(r[0]); offeneZeilen.delete('db:'+id); renderArbeit(); meldung('Steht wieder auf deiner Liste');
+  } catch(e){ renderArbeit(); meldung('Nicht zurückgeholt: '+e.message); }
 }
 function anmeldeFenster(){ DB.start().then(renderArbeit, e => meldung('Keine Verbindung: '+e.message)); }
 function anmeldeZu(){}
@@ -860,6 +896,7 @@ function arbeitStarten(){
     const b = e.target.closest('button[data-tun]'); if(!b || e.target.closest('a')) return;
     const key = b.closest('.zeile').dataset.key, z = b.closest('.zeile');
     if(b.dataset.tun === 'kipp'){ const auf = z.classList.toggle('offen'); auf ? offeneZeilen.add(key) : offeneZeilen.delete(key); z.querySelector('.kipp').setAttribute('aria-expanded', auf); return; }
+    if(b.dataset.tun === 'zurueckholen'){ b.disabled = true; zurueckholen(key.slice(3)).finally(() => { b.disabled = false; }); return; }
     const p = arbeitsPunkte().find(x => x.key === key); if(p){ b.disabled = true; Promise.resolve(tun(p, b.dataset.tun)).finally(() => { b.disabled = false; }); }
   });
   k.addEventListener('submit', e => { e.preventDefault(); const p = arbeitsPunkte().find(x => x.key === e.target.closest('.zeile').dataset.key); if(p) tun(p, 'claude', e.target.querySelector('input').value.trim()); });
