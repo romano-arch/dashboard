@@ -262,6 +262,19 @@ td.r,th.r{text-align:right}
   .zeile .zeile-kopf .titel{-webkit-line-clamp:3}
   .zeile-kopf .aktion{margin-left:40px;min-height:40px;padding:9px 16px}
 }
+.au-schritte{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 12px}
+.au-schritt{border-top:3px solid var(--rand);padding-top:5px;font-size:12px;color:var(--neben);overflow-wrap:anywhere}
+.au-schritt b{display:block;color:var(--text);font-weight:600}
+.au-schritt.ja{border-color:var(--gruen)} .au-schritt.jetzt{border-color:var(--orange)} .au-schritt.jetzt b{color:var(--orange)}
+.au-weg{background:var(--bg);border:1px solid var(--rand);border-radius:6px;padding:8px 10px;margin-top:10px}
+.au-hinweis{background:var(--gelb-h);border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin:0 0 10px;color:#713f12}
+#s-auftraege .zeile > button{align-items:flex-start} #s-auftraege .zeile .pfeil{margin-top:2px}
+#s-auftraege .zeile .titel{white-space:normal;overflow-wrap:anywhere}
+.au-rechts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.au-sub{display:block;font-weight:400;font-size:12px;color:var(--neben);margin-top:1px}
+.au-filter{padding:0;border:0;margin-bottom:16px}
+@media (max-width:639px){ .au-schritte{grid-template-columns:repeat(3,minmax(0,1fr))} #s-auftraege .zeile .mehr{padding-left:14px} .au-rechts{flex-direction:column;align-items:flex-end} .au-filter button{padding:8px 10px;min-height:40px} }
+@media (max-width:639px){ .nav a{flex:1 1 0;min-width:0;padding:6px 1px;font-size:10px} }
 
 #tor{position:fixed;inset:0;z-index:100;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #tor[hidden]{display:none} .tor-karte{width:100%;max-width:400px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:24px}
@@ -282,6 +295,7 @@ td.r,th.r{text-align:right}
   <a href="#vertrieb" data-seite="vertrieb"><i data-lucide="trending-up"></i><span>Vertrieb</span><span class="zahl" id="nz-vertrieb"></span></a>
   <a href="#personal" data-seite="personal"><i data-lucide="users"></i><span class="lbl-lang">Personal & Objekte</span><span class="lbl-kurz" style="display:none">Personal</span><span class="zahl" id="nz-personal"></span></a>
   <a href="#geld" data-seite="geld"><i data-lucide="wallet"></i><span>Geld</span><span class="zahl" id="nz-geld"></span></a>
+  <a href="#auftraege" data-seite="auftraege"><i data-lucide="clipboard-list"></i><span>Aufträge</span><span class="zahl" id="nz-auftraege"></span></a>
   <a href="#kunden" data-seite="kunden"><i data-lucide="building-2"></i><span>Kunden</span></a>
   <a href="#winter" data-seite="winter"><i data-lucide="snowflake"></i><span class="lbl-lang">Winterdienst</span><span class="lbl-kurz" style="display:none">Winter</span></a>
   <div class="nav-unten"><button type="button" class="btn btn-o ab-knopf" data-abmelden><i data-lucide="log-out"></i>Abmelden</button><div class="fuss" id="fuss"></div></div>
@@ -364,6 +378,13 @@ td.r,th.r{text-align:right}
     <div id="k-blatt" hidden></div>
   </section>
 
+<section class="seite" id="s-auftraege">
+  <div class="kopf"><div><h1>Aufträge bis Rechnung</h1><p id="au-stand"></p></div></div>
+  <div class="gitter g4 abschnitt" id="au-kpi"></div>
+  <div class="reiter au-filter" id="au-filter" role="tablist"></div>
+  <div id="au-listen"></div>
+  <p class="neben klein" id="au-grenze"></p>
+</section>
   <!-- WINTERDIENST: das Blatt winterdienst.html (gleicher Ordner) läuft hier im Rahmen, wird erst beim ersten Öffnen geladen.
        Gleiche Herkunft wie das Dashboard, also derselbe Browser-Speicher und dieselbe Anmeldung wie im eigenen Fenster. -->
   <section class="seite" id="s-winter">
@@ -1214,6 +1235,52 @@ function start(){
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
 }
+const AU = D.auftraege;
+const AU_GRUPPEN = [
+  ['abrechnen','Jetzt abrechnen','Gereinigt, Rechnung nicht gefunden','receipt','orange'],
+  ['pruefen','Bitte prüfen','Termin fehlt oder etwas passt nicht zusammen','info','gelb'],
+  ['nachweis','Wartet auf den Leistungsnachweis','Gereinigt oder eingereicht, Rückmeldung vom Kunden fehlt','file-pen-line','blau'],
+  ['laeuft','Läuft oder geplant','','truck','grau'],
+  ['zahlung','Rechnung geschrieben, Zahlung offen','','wallet','grau'],
+  ['bezahlt','Bezahlt','','check','gruen'],
+];
+let auFilter = 'alle';
+const auTag = s => !s ? '' : /^\d{4}-/.test(s) ? s.slice(8,10)+'.'+s.slice(5,7)+'.' : s;
+function auZeile(a){
+  const st = [['Beauftragt', a.beauftragt==='ja' ? '✓' : auTag(a.beauftragt)], ['Termin', auTag(a.termin)], ['Gereinigt', auTag(a.gereinigt)],
+              ['Nachweis', a.nachweis==='entfällt' ? 'entfällt' : auTag(a.nachweis)], ['Rechnung', a.rechnung.split(' vom ')[0]], ['Bezahlt', auTag(a.bezahlt)]];
+  const jetzt = {abrechnen:4, nachweis:3, zahlung:5, laeuft:a.app?2:a.termin?2:1, pruefen:a.termin?-1:1}[a.gruppe] ?? -1;
+  const schritte = `<div class="au-schritte">${st.map(([n,w],i)=>`<div class="au-schritt ${w?'ja':i===jetzt?'jetzt':''}">${n}<b>${esc(w || (i===jetzt?'offen':'–'))}</b></div>`).join('')}</div>`;
+  const sub = {abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'kein Termin im Kalender', a.nachweis && a.nachweis!=='entfällt' ? (a.app?'geprüft ':'Rückmeldung Nachweis ')+auTag(a.nachweis) : ''].filter(Boolean).join(' · '),
+    pruefen: a.termin ? 'letzter Termin '+auTag(a.termin) : 'Auftrag vom '+auTag(a.beauftragt)+' · kein Termin',
+    nachweis: a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'Auftrag vom '+auTag(a.beauftragt),
+    laeuft: a.app ? 'angefordert '+auTag(a.beauftragt) : 'fertig am '+auTag(a.termin)+(a.fortschritt && a.fortschritt[1]>1 ? ` · ${a.fortschritt[0]} von ${a.fortschritt[1]} Terminen vorbei` : ''),
+    zahlung: 'Rechnung '+a.rechnung, bezahlt: 'Rechnung '+a.rechnung.split(' vom ')[0]+' · bezahlt '+auTag(a.bezahlt)}[a.gruppe];
+  const w = AU.wege[a.kunde], weg = ['abrechnen','nachweis','laeuft','pruefen'].includes(a.gruppe) ? `<div class="au-weg"><b>So entsteht die Rechnung:</b> ${esc(w.text)}<br><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.knopf)}</a></div>` : '';
+  return zeile(esc(a.titel)+`<span class="au-sub">${esc(sub)}</span>`, schritte + (a.hinweis?`<div class="au-hinweis">${esc(a.hinweis)}</div>`:'') + a.text.split('<br>').map(esc).join('<br>') + weg,
+    `<span class="au-rechts">${a.betrag!=null?`<b>${eur(a.betrag)}</b>`:''}${badge(a.kunde, w.farbe)}</span>`, 'Auftrag '+esc(a.nr));
+}
+function auZeigen(){
+  const l = AU.auftraege.filter(a => auFilter==='alle' || a.kunde===auFilter), z = g => l.filter(a => a.gruppe===g);
+  const summe = g => { const m = z(g).filter(a => a.betrag!=null), o = z(g).length - m.length; return (m.length ? eur(m.reduce((s,a)=>s+a.betrag,0))+' netto' : '') + (o ? (m.length?', ':'')+o+' ohne Betrag' : ''); };
+  $('au-kpi').innerHTML = kpi('Jetzt abrechnen', z('abrechnen').length, summe('abrechnen')||'nichts offen','receipt') + kpi('Bitte prüfen', z('pruefen').length, 'Termin oder Zuordnung unklar','info')
+    + kpi('Wartet auf Nachweis', z('nachweis').length, 'danach Rechnung','file-pen-line') + kpi('Zahlung offen', z('zahlung').length, summe('zahlung')||'nichts offen','wallet');
+  $('au-filter').innerHTML = ['alle',...Object.keys(AU.wege)].map(k => `<button type="button" class="${k===auFilter?'aktiv':''}" data-au="${esc(k)}">${k==='alle'?'Alle':esc(k)}<span class="zahl">${AU.auftraege.filter(a=>(k==='alle'||a.kunde===k) && a.gruppe!=='bezahlt').length}</span></button>`).join('');
+  $('au-listen').innerHTML = AU_GRUPPEN.map(([g,t,u,ic,f]) => { const x = z(g); if(!x.length && g!=='abrechnen') return '';
+    return `<div class="abschnitt karte liste">${listeKopf(t, ic, `<span style="display:flex;gap:8px;align-items:center">${u?`<span class="neben klein nur-gross">${u}</span>`:''}${badge(x.length, f)}</span>`)}${x.length ? mitMehr(x.map(auZeile), g==='bezahlt'?0:g==='laeuft'?6:20) : '<div class="leer">Nichts offen.</div>'}</div>`; }).join('');
+}
+function auStarten(){
+  if(!AU || !AU.auftraege){ $('au-listen').innerHTML = `<div class="karte leer">Keine Daten: ${esc((AU||{}).fehler||'nicht gebaut')}</div>`; return; }
+  $('au-stand').textContent = Object.keys(AU.wege).join(', ') + ' · Stand ' + new Date(AU.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}) + ' · nur ansehen, die Seite ändert nichts';
+  const alt = [AU.fehler ? 'Die Aufträge konnten beim letzten Bau nicht neu gelesen werden, gezeigt wird der letzte Stand. Grund: '+AU.fehler : '', AU.kalender_tage > 4 ? `Der Kalender wurde seit ${AU.kalender_tage} Tagen nicht aufgefrischt, neue Termine fehlen.` : ''].filter(Boolean);
+  if(alt.length) $('au-kpi').insertAdjacentHTML('beforebegin', `<div class="au-hinweis">${alt.map(esc).join('<br>')}</div>`);
+  $('au-grenze').innerHTML = 'Quellen: ' + Object.entries(AU.quellen).map(([k,v]) => esc(k)+' '+esc(v)).join(' · ') + '.<br>' + esc(AU.grenze);
+  $('s-auftraege').addEventListener('click', e => { const b = e.target.closest('[data-au]'); if(b){ auFilter = b.dataset.au; auZeigen(); } });
+  $('nz-auftraege').textContent = AU.auftraege.filter(a => a.gruppe==='abrechnen').length || '';
+  auZeigen();
+}
+auStarten();
+
 Object.assign(DB, {token:Sitz.token, api:Sitz.api, abmelden(){ Sitz.abmelden(); }});
 start();
 DB.start().then(renderArbeit, e => { renderArbeit(); meldung('Aufgaben nicht erreichbar: '+e.message); });
@@ -1344,7 +1411,7 @@ Sitz.starten(async () => {
   if(!q.kern) throw new Error('Es wurde noch kein Stand hochgeladen.');
   const agenten = {}; Object.keys(q).filter(k => k.startsWith('agent_') && q[k]).forEach(k => { agenten[k.slice(6)] = q[k]; });
   window.__GEBAUT = zeilen.find(z => z.quelle === 'kern').gebaut;
-  window.__STAND = {...q.kern, agenten, todo:q.todo||[], winter:q.winter, mm:q.mm, uebergabe:q.uebergabe, kunden:q.kunden || {fehler:'Die Kundenblätter sind online noch nicht freigeschaltet.'}};
+  window.__STAND = {...q.kern, agenten, todo:q.todo||[], winter:q.winter, mm:q.mm, uebergabe:q.uebergabe, kunden:q.kunden || {fehler:'Die Kundenblätter sind online noch nicht freigeschaltet.'}, auftraege:q.auftraege || {fehler:'Es wurden noch keine Aufträge hochgeladen.'}};
   Sitz.einsetzen();
 });
 </script>
