@@ -13,7 +13,7 @@
 <title>ACS-Dashboard</title>
 <style>
 :root{
-  --bg:#f8fafc; --card:#fff; --rand:#e2e8f0; --text:#0f172a; --neben:#64748b; --haupt:#0f172a;
+  --bg:#f8fafc; --card:#fff; --rand:#e2e8f0; --text:#0f172a; --neben:#64748b; --haupt:#0f172a; --firma:#0b2a5b; --firma-h:#123a7a;
   --gruen:#047857; --gruen-h:#ecfdf5; --rot:#b91c1c; --rot-h:#fef2f2; --gelb:#a16207; --gelb-h:#fefce8;
   --blau:#1d4ed8; --blau-h:#eff6ff; --orange:#c2410c; --orange-h:#fff7ed; --grau-h:#f1f5f9;
   --r:8px;
@@ -120,7 +120,11 @@ button:focus:not(:focus-visible){outline:none}
 .zeile-kopf .text{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .zeile .zeile-kopf .titel{flex:none;max-width:100%;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .zeile.offen .zeile-kopf .text .titel{-webkit-line-clamp:none}
-.aktion{flex:none;justify-content:center;min-width:112px;font-weight:600;white-space:nowrap}
+.aktion,.aktion.btn-o,.aktion.btn-p{flex:none;box-sizing:border-box;justify-content:center;width:150px;min-width:150px;max-width:150px;min-height:40px;padding:8px 10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--firma);color:#fff;border:1px solid var(--firma);border-radius:8px}
+.aktion:hover{background:var(--firma-h);border-color:var(--firma-h)}
+.tag-feld{flex:none;width:46px;min-height:40px;border-radius:8px;background:#eef1f5;color:#334155;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-weight:700;font-size:13px}
+.tag-feld small{font-size:11px;font-weight:500}
+.tag-feld.rot{background:#b91c1c;color:#fff}.tag-feld.gelb{background:#fef3c7;color:#92400e}.tag-feld.leer{background:#f8fafc;color:#cbd5e1}
 .aktion .nur-zu{display:inline}.zeile.offen .aktion .nur-zu{display:none}
 .aktion .nur-auf{display:none}.zeile.offen .aktion .nur-auf{display:inline}
 .zeile .titel{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -260,7 +264,7 @@ td.r,th.r{text-align:right}
   .zeile-kopf{flex-wrap:wrap;padding:0 12px 10px 0}
   .zeile-kopf .kipp{flex:1 1 100%;padding-bottom:8px}
   .zeile .zeile-kopf .titel{-webkit-line-clamp:3}
-  .zeile-kopf .aktion{margin-left:40px;min-height:40px;padding:9px 16px}
+  .zeile-kopf .aktion{margin-left:70px;min-height:40px}
 }
 .au-schritte{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 12px}
 .au-schritt{border-top:3px solid var(--rand);padding-top:5px;font-size:12px;color:var(--neben);overflow-wrap:anywhere}
@@ -530,8 +534,9 @@ const AGENTEN = [
   {id:'angebote',   name:'Vertrieb',           ic:'trending-up',    zeit:'werktags 6:55'},
   {id:'objekte',    name:'Objekte & Personal', ic:'building-2',     zeit:'werktags 6:45 und 12:45'},
   {id:'buchhaltung',name:'Buchhaltung',        ic:'receipt',        zeit:'werktags 7:10'},
+  {id:'aqt',        name:'AQT',                ic:'inbox',          zeit:'werktags 6:50, 12:50, 16:50'},
   {id:'chef',       name:'Chef · Tagesbericht',ic:'clipboard-list', zeit:'werktags 7:30'},
-];
+].filter(m => m.id !== 'aqt' || D.agenten.aqt || new Date() > new Date(2026,11,28,8));  
 const A = id => D.agenten[id];
 const n = x => Array.isArray(x) ? x.length : (x||0);
 const teile = l => (l||[]).flatMap(x => typeof x === 'string' ? x.split(/;\s*|\.\s+(?=Morgen|Heute|Überfällig)/).map(s=>s.trim()).filter(Boolean) : [x]);
@@ -668,6 +673,23 @@ function ohneVertretung(o){
 
 const MM = D.mm || {ma:{}, kd:{}};
 const mmLink = (art, id, text) => `<a class="mm-link" onclick="event.stopPropagation()" href="${esc(MM.adresse)}?${art}=${encodeURIComponent(id)}" target="_blank" rel="noopener" title="Im MM öffnen">${esc(text)}</a>`;
+const MM_ZIEL = MM.adresse || ZIELE.MM[1];
+let mmFenster = 'acs-mm', mmNr = 0;
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if(!a || !a.href.startsWith(MM_ZIEL) || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const w = window.open('', mmFenster); if(!w) return;  
+  e.preventDefault();
+  let leer = false; try { leer = w.location.href === 'about:blank'; } catch(x){}
+  if(leer){ w.location.href = a.href; w.focus(); return; }
+  const q = new URL(a.href).searchParams, art = q.has('ma') ? 'ma' : q.has('kd') ? 'kd' : '', nr = ++mmNr;
+  const ok = m => { if(m.source === w && m.data && m.data.acs === 'mm-ok' && m.data.nr === nr) ende(); };
+  const ende = () => { clearTimeout(uhr); removeEventListener('message', ok); };
+  const uhr = setTimeout(() => { ende(); mmFenster = 'acs-mm-'+Date.now(); window.open(a.href, mmFenster); }, 1000);
+  addEventListener('message', ok);
+  w.postMessage({acs:'mm-oeffnen', art, id:art ? q.get(art) : '', nr}, new URL(MM_ZIEL).origin);
+  w.focus();
+}, true);
 const mmMA = name => MM.ma[name] ? mmLink('ma', MM.ma[name], name) : esc(name);
 const mmKD = text => String(text||'').split(/(\s*[,+]\s*|\s+und\s+)/).map((t,i) => i%2 ? esc(t) : (MM.kd[t.trim()] ? mmLink('kd', MM.kd[t.trim()], t) : esc(t))).join('');
 
@@ -830,18 +852,25 @@ function dbZeile(r, f){
       <span class="text"><span class="titel">${esc(ohneBetrag(r.titel))}</span>${stand}</span></button>${knopfe}</div>
     <div class="mehr">${f==='claude' ? `<div><b>Dein Auftrag:</b> ${esc(letzterAuftrag(r))}</div>` : ''}${c ? `<div class="antwort"><b>Claude, ${esc(c.wann)} Uhr:</b> ${esc(c.text)}</div>` : ''}${f==='erledigt' ? `<div style="white-space:pre-line">${esc(ohneBetrag(r.was)) || '<span class="neben">keine Einzelheiten</span>'}</div>` : ''}<div class="quelle">${esc(r.nr)}</div></div></div>`;
 }
+function tagFeld(d){
+  if(!d) return '<span class="tag-feld leer" aria-hidden="true">–</span>';
+  const diff = Math.round((d - jetztTag())/864e5), wt = d.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','');
+  return `<span class="tag-feld ${diff<=0?'rot':diff===1?'gelb':''}" title="${d.toLocaleDateString('de-DE')}"><small>${wt}</small>${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.</span>`;
+}
 function arbeitZeile(p){
   const tx = txAgent(p.aid), auf = offeneZeilen.has(p.key), z = aktionZiel(p.titel, p.was, p.aid);
+  const kopfKnopf = z ? `<a class="btn aktion" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''} title="${esc(z[0])}">${esc(z[0])}</a>`
+    : `<button class="btn aktion" data-tun="kipp">${p.art==='todo' ? 'Ansehen' : 'Entscheiden'}</button>`;
   const link = z ? `<a class="btn btn-o" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(z[0])}</a>` : '';
   const wann = p.art === 'todo' ? `<div class="tun"><span class="neben">Verschieben auf</span><button class="btn btn-o" data-tun="morgen">Morgen</button><button class="btn btn-o" data-tun="montag">Montag</button>
       <input type="date" aria-label="Anderes Datum" min="${isoTag(jetztTag())}" data-tun="datum"></div>` : '';
   const ent = p.art === 'agent' ? `<div class="tun"><button class="btn btn-p" data-tun="ja">Ja, so machen</button><button class="btn btn-o" data-tun="nein">Nein, nicht nötig</button><button class="btn btn-o" data-tun="liste">Auf meine Liste</button>${link}</div>` : '';
-  return `<div class="zeile ${auf?'offen':''}" data-key="${esc(p.key)}"><div class="zeile-kopf"><button class="kipp" data-tun="kipp" aria-expanded="${auf}"><span class="pfeil">${ikon('chevron-right')}</span>
-      <span class="text"><span class="titel">${tx(p.titel)}</span><span class="marken-zeile">${p.claude ? badge(p.claude.art==='Rückfrage'?'Rückfrage von Claude':'Von Claude zurück', p.claude.art==='Rückfrage'?'orange':'blau') : ''}${fristText(p.d)}</span></span></button>
-      ${p.art==='todo' ? '<button class="btn btn-o aktion" data-tun="erledigt">Ist schon erledigt</button>' : '<button class="btn btn-p aktion" data-tun="kipp">Entscheiden</button>'}</div>
+  return `<div class="zeile ${auf?'offen':''}" data-key="${esc(p.key)}"><div class="zeile-kopf"><button class="kipp" data-tun="kipp" aria-expanded="${auf}">${tagFeld(p.d)}
+      <span class="text"><span class="titel">${tx(p.titel)}</span><span class="marken-zeile">${p.claude ? badge(p.claude.art==='Rückfrage'?'Rückfrage von Claude':'Von Claude zurück', p.claude.art==='Rückfrage'?'orange':'blau') : ''}${p.d && p.d < jetztTag() ? fristText(p.d) : ''}</span></span></button>
+      ${kopfKnopf}</div>
     <div class="mehr">${p.claude ? `<div class="antwort"><b>Claude, ${esc(p.claude.wann)} Uhr:</b> ${esc(p.claude.text)}</div>` : ''}<div style="white-space:pre-line">${tx(p.claude ? p.was.slice(0, p.was.lastIndexOf('\nCLAUDE ')).trim() : p.was)||'<span class="neben">keine Einzelheiten</span>'}</div><div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
-      ${ent}${p.art==='todo' && !p.claude ? '<div class="tun"><button class="btn btn-p" data-tun="mach">Claude, mach das</button></div>' : ''}<form class="tun" data-tun="claude"><input type="text" maxlength="1000" placeholder="${p.claude ? 'Antwort an Claude' : 'Oder genau sagen, was zu tun ist'}" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
-      ${wann}${p.art==='todo'&&link?`<div class="tun">${link}</div>`:''}</div></div>`;
+      ${ent}${p.art==='todo' ? `<div class="tun">${!p.claude ? '<button class="btn btn-p" data-tun="mach">Claude, mach das</button>' : ''}<button class="btn btn-o" data-tun="erledigt">Ist schon erledigt</button></div>` : ''}<form class="tun" data-tun="claude"><input type="text" maxlength="1000" placeholder="${p.claude ? 'Antwort an Claude' : 'Oder genau sagen, was zu tun ist'}" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
+      ${wann}</div></div>`;
 }
 function renderArbeit(){
   const alle = arbeitsPunkte(), inFach = f => f === 'claude' ? (DB.an ? beiClaude() : []) : f === 'erledigt' ? (DB.an ? abgehakt() : []) : f === 'neu' ? alle.filter(p => NEU_KEYS.has(p.key)) : alle.filter(p => p.fach === f);
@@ -993,7 +1022,9 @@ function renderVertrieb(){
   $('v-kpi').innerHTML = kpi('Angebote zu erstellen', z.angebot_zu_erstellen, `${z.frist_7_tage} mit Frist ≤ 7 Tage`, 'file-pen-line')
     + kpi('Offene Angebote', z.offene_angebote, 'warten auf Entscheidung', 'send')
     + kpi('Nachfassen fällig', z.nachfassen_faellig, `${z.antworten_da} Antworten da`, 'repeat')
-    + kpi('Nicht in AQT übernommen', z.nicht_uebernommen, 'Anfragen aus Outlook', 'inbox');
+    + (() => { const q = A('aqt'), qz = (q||{}).zahlen||{};  
+        return q ? kpi('Automatisch in AQT', (qz.anfragen_eingetragen||0)+(qz.vorschlaege_eingetragen||0), `${qz.zurueckgestellt||0} zurückgestellt · Stand ${esc(q.lauf||'')}`, 'inbox')
+                 : kpi('Nicht in AQT übernommen', z.nicht_uebernommen, 'Anfragen aus Outlook', 'inbox'); })();
   $('v-anfragen').innerHTML = listeKopf('Offene Anfragen','inbox', badge(n(v.anfragen_offen)+' offen','blau'))
     + [...(v.anfragen_offen||[])].sort((a,b)=>(tageBis(a)??999)-(tageBis(b)??999))
       .map(x=>zeile(`${esc(x.firma)} <span class="neben">· ${esc(x.titel)}</span>`,
@@ -1009,6 +1040,10 @@ function renderVertrieb(){
     + '</tbody></table></div>';
   $('v-wartet').innerHTML = listeKopf('Wartet auf dich','hand', badge(n(v.wartet_auf_romano),'orange'))
     + mitMehr((v.wartet_auf_romano||[]).map(x=>zeile(esc(x.titel), esc(x.was), fristBadge(x.frist), x.eintrag?'Eintrag '+esc(x.eintrag):'')), 6);
+  const q = A('aqt');  
+  if(q) $('v-wartet').insertAdjacentHTML('beforeend', listeKopf('Automatisch in AQT eingetragen','inbox', `<span class="neben klein">${esc(q.lauf||'')}</span>`)
+    + (mitMehr((q.eingetragen||[]).map(x=>zeile(`${esc(x.firma||'')} <span class="neben">· ${esc(x.was||'')}</span>`, esc(x.ergebnis||''), badge(x.status==='fehler'?'Fehler':'eingetragen', x.status==='fehler'?'rot':'gruen'))), 6)
+       || '<div class="leer">Im letzten Lauf war nichts einzutragen.</div>'));
 }
 
 function renderPersonal(){
@@ -1410,6 +1445,7 @@ Sitz.starten(async () => {
   if(!('kern' in q)){ location.replace('winterdienst.html'); return; }
   if(!q.kern) throw new Error('Es wurde noch kein Stand hochgeladen.');
   const agenten = {}; Object.keys(q).filter(k => k.startsWith('agent_') && q[k]).forEach(k => { agenten[k.slice(6)] = q[k]; });
+  if(q.kern.agent_aqt) agenten.aqt = q.kern.agent_aqt;
   window.__GEBAUT = zeilen.find(z => z.quelle === 'kern').gebaut;
   window.__STAND = {...q.kern, agenten, todo:q.todo||[], winter:q.winter, mm:q.mm, uebergabe:q.uebergabe, kunden:q.kunden || {fehler:'Die Kundenblätter sind online noch nicht freigeschaltet.'}, auftraege:q.auftraege || {fehler:'Es wurden noch keine Aufträge hochgeladen.'}};
   Sitz.einsetzen();
