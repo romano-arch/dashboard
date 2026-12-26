@@ -175,9 +175,9 @@ td.r,th.r{text-align:right}
 .gt-reiter a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--neben);font-weight:600;text-decoration:none;white-space:nowrap}
 .gt-reiter a:hover{color:var(--text)} .gt-reiter a.an{color:var(--text);border-bottom-color:var(--firma)}
 .gt-reiter .zahl{font-size:12px;background:var(--orange-h);color:var(--orange);border-radius:999px;padding:1px 8px}
-:is(#s-geld,#s-lieferanten,#s-kunden) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
-:is(#s-geld,#s-lieferanten,#s-kunden) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden) .g2>.geld-karte{margin-bottom:0}
-:is(#s-geld,#s-lieferanten,#s-kunden) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .g2>.geld-karte{margin-bottom:0}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
 .verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
 #g-saeulen,#g-saeulen2{position:relative} [data-gs]{fill:transparent;cursor:pointer;outline:none} [data-gs].an{fill:rgba(15,23,42,.06)}
 .gt-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;background:#fff;border:1px solid var(--rand);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;white-space:nowrap} .gt-tip[hidden]{display:none}
@@ -205,7 +205,7 @@ td.r,th.r{text-align:right}
   .gt-breit td.gt-kn{justify-content:stretch} .gt-breit td.gt-kn::before{content:none} .gt-breit td.gt-kn .aktion,.gt-breit td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
 }
 @media (max-width:767px){ .gt-t:not(.gt-karten):not(.gt-breit) :is(th,td){padding-left:5px;padding-right:5px} }
-@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden) .g2{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .g2{grid-template-columns:minmax(0,1fr)} }
 
 .wo-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px} .wo-nav .btn{min-height:34px;min-width:36px;justify-content:center}
 .wo-summe{padding:10px 14px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--neben);border-bottom:1px solid var(--rand)}
@@ -255,6 +255,14 @@ td.r,th.r{text-align:right}
 .lg-karte ul{list-style:none;margin:8px 0 6px;padding:0;font-size:13.5px} .lg-karte li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--rand)} .lg-karte li a:hover{text-decoration:underline} .lg-karte li a{color:inherit;text-decoration:none;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .lg-karte .fussz{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 14px}
 .lg-klein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 @media (max-width:1023px){ .lg-karten{grid-template-columns:repeat(2,minmax(0,1fr))} } @media (max-width:639px){ .lg-karten,.lg-klein{grid-template-columns:minmax(0,1fr)} }
+button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kachel .bild{background:var(--firma)} .v-kachel.rot .bild{background:#b91c1c} .v-kachel.gelb .bild{background:#b45309} .v-kachel.gruen .bild{background:#15803d} .v-kachel.grau .bild{background:#64748b}
+.v-kachel .was{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere} .v-kachel .unten{justify-content:flex-start} .v-kachel .ort.ganz{white-space:normal}
+.v-kachel .name a{color:inherit;text-decoration:none} .v-kachel .name a:hover{text-decoration:underline} div.v-kachel:hover{border-color:var(--rand);box-shadow:none} .v-kachel .badge{white-space:normal;text-align:left;max-width:100%} .v-titel{margin-top:22px} .v-schritte{list-style:none;margin:0;padding:0;font-size:12.5px;display:grid;gap:5px} .v-schritte li{display:flex;gap:8px;justify-content:space-between} .v-schritte .ok{color:#15803d;font-weight:600}
+.v-knopf{font:inherit;font-weight:500;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .v-knopf:hover{text-decoration:underline} .lg-karte li>span:last-child{flex:none}
+.v-tun{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0} .v-akt{margin:0;padding:0;list-style:none} .v-akt li{padding:8px 0;border-top:1px solid var(--rand);overflow-wrap:anywhere}
+.ob-kachel{position:relative} .ob-kachel .bild{background:var(--firma)} .ob-kachel.leer-rev .bild{background:#b91c1c}
+.ob-kachel .name a{color:inherit;text-decoration:none} .ob-kachel .name a::after{content:'';position:absolute;inset:0;border-radius:12px} .ob-kachel .name a:focus-visible{outline:none} .ob-kachel:focus-within{outline:2px solid var(--firma);outline-offset:2px}
+.ob-kachel .kd{position:relative;z-index:1;font-size:12.5px;min-width:0} .ob-kachel .kd a:hover{text-decoration:underline} .ob-kachel .kd a{color:var(--firma);text-decoration:none;font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kk-kachel .ort{font-size:12.5px;color:var(--neben);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .kk-kachel .unten{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:auto} .kk-kachel .unten b{font-size:15px}
 .kd-kopf p{margin:4px 0 0;color:var(--neben)}
 .balkenzeile{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:6px 14px;font-size:13px}
@@ -407,14 +415,8 @@ td.r,th.r{text-align:right}
   <section class="seite" id="s-vertrieb">
     <div class="kopf"><div><h1>Vertrieb</h1><p id="v-stand"></p></div>
       <div class="knopfleiste"><a class="btn btn-p" href="https://romano-arch.github.io/Aquise_Manager/aqt.html" target="_blank" rel="noopener"><i data-lucide="external-link"></i>In AQT bearbeiten</a></div></div>
-    <div class="gitter g4 abschnitt" id="v-kpi"></div>
-    <div class="gitter g2 abschnitt">
-      <div class="karte liste" id="v-anfragen"></div>
-      <div class="karte liste" id="v-ausschreibungen"></div>
-    </div>
-    <div class="abschnitt karte liste" id="v-uebergabe"></div>
-    <div class="abschnitt karte liste" id="v-nachfassen"></div>
-    <div class="abschnitt karte liste" id="v-wartet"></div>
+    <nav class="gt-reiter" id="v-reiter" aria-label="Bereiche der Seite Vertrieb"></nav>
+    <div id="v-inhalt"></div>
   </section>
 
   <!-- PERSONAL & OBJEKTE -->
@@ -1091,48 +1093,112 @@ function nuTermine(o){
   });
 }
 
-function renderUebergabe(){
-  const u = D.uebergabe, fertig = a => ['erledigt','verworfen'].includes(a.status);
-  if(!u){ $('v-uebergabe').remove(); return; }
-  const schritte = [['akte','Akte'],['vertrag','Vertrag'],['objekt','Objekt'],['personal','Personal'],['rechnung','1. Rechnung']];
-  const offen = u.auftraege.filter(x => Object.values(x.aufgaben).some(a => !fertig(a)));
-  const zelle = a => !a ? '–' : fertig(a) ? badge('erledigt','gruen')
-    : `${fristBadge(a.frist)} <span class="neben klein">${esc(a.nr)} · ${esc({romano:'Romano',claude:'Claude',richter:'Fr. Richter'}[a.zustaendig]||'')}</span>`;
-  $('v-uebergabe').innerHTML = listeKopf('Gewonnene Aufträge – Übergabe','list-checks', badge(offen.length+' laufen', offen.length?'blau':'grau'))
-    + (offen.length ? `<div class="tab-wrap"><table><thead><tr><th>Auftrag</th>${schritte.map(s=>`<th>${s[1]}</th>`).join('')}</tr></thead><tbody>`
-      + offen.map(x=>`<tr><td><b>${esc(x.firma)}</b><br><span class="neben klein">${esc(x.titel)}${x.beginn?' · ab '+esc(x.beginn.split('-').reverse().join('.')):''}</span></td>${schritte.map(s=>`<td>${zelle(x.aufgaben[s[0]])}</td>`).join('')}</tr>`).join('')
-      + '</tbody></table></div>'
-      : '<div class="leer">Keine Übergabe offen. Steht ein Vorgang in AQT neu auf „Auftrag“, erscheint er hier nach dem nächsten Lauf des Vertriebsagenten.</div>');
+const V = D.vertrieb || null, VA = D.agenten.angebote || {}, VT = [['uebersicht','Übersicht'],['anfragen','Anfragen'],['angebote','Angebote'],['ergebnis','Gewonnen und verloren'],['akquise','Akquise'],['vertraege','Verträge']];
+const VF = {teil:'uebersicht', wort:{}, wahl:{anfragen:'', angebote:'', ergebnis:'gewonnen', akquise:'ruf'}, alle:false}, vHeute = () => isoTag(jetztTag());
+const vIso = s => { const d = datumAus(s); return d ? isoTag(d) : ''; };
+const V_AUS_AGENT = [...(VA.anfragen_offen||[]).map((x,i) => ({id:'a'+i, f:x.firma||'', t:x.titel||'', s:'anfrage', an:vIso(x.anfrage_am), fr:vIso(x.frist), akt:[]})), ...(VA.nachfassen||[]).map((x,i) => ({id:'n'+i, f:x.firma||'', t:x.titel||'', s:'angebot', ang:vIso(x.angebot_am||x.angebot), st:x.stufe||0, wv:vIso(x.faellig_seit||x.faellig), wa:'Nachfassen', akt:[]}))];
+const V_ALLE = V ? V.vorgaenge : V_AUS_AGENT, vArt = (...s) => V_ALLE.filter(v => s.includes(v.s));
+const vKurz = s => String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'').slice(0,7);
+const vNotiz = v => v.s === 'angebot' ? (VA.nachfassen||[]).find(x => vKurz(x.firma) === vKurz(v.f) && vIso(x.angebot_am||x.angebot) === v.ang) : null;
+const vRuf = v => !!v.wv && v.wv <= vHeute(), vTage = iso => -gTage(iso), vTagKurz = iso => { const [j,m,t] = iso.split('-').map(Number); return new Date(j,m-1,t).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}); };
+const vNachFrist = (a,b) => (a.fr||'9999').localeCompare(b.fr||'9999') || (b.an||'').localeCompare(a.an||'');
+const vNachWv = (a,b) => (vNotiz(a) ? 0 : 1)-(vNotiz(b) ? 0 : 1) || (a.wv||'9999').localeCompare(b.wv||'9999');
+const vFrist = v => { if(!v.fr) return ['ohne Frist','grau']; const t = vTage(v.fr); return t < 0 ? ['Frist war '+vTagKurz(v.fr),'rot'] : t === 0 ? ['Frist heute','rot'] : [vTagKurz(v.fr)+' · noch '+t+(t === 1 ? ' Tag' : ' Tage'), t <= 7 ? 'gelb' : 'grau']; };
+const vStatus = v => v.s === 'anfrage' ? vFrist(v) : v.s === 'gewonnen' ? ['gewonnen','gruen'] : v.s === 'verloren' || v.s === 'kalt_nein' ? [v.g||'verloren','grau'] : v.s === 'kalt_neu' && !v.wv ? ['noch kein Kontakt','grau']
+  : vNotiz(v) ? ['jetzt nachfassen','rot'] : !v.wv ? ['keine Wiedervorlage','grau'] : vRuf(v) ? ['Wiedervorlage seit '+vTagKurz(v.wv),'gelb'] : ['wieder am '+vTagKurz(v.wv),'grau'];
+const vZeit = v => v.s === 'anfrage' ? (v.an ? 'Anfrage vom '+kdDatum(v.an) : 'Anfrage ohne Datum') : v.ang ? 'Angebot vom '+kdDatum(v.ang)+(v.s === 'angebot' && v.st ? ' · '+v.st+' × nachgefasst' : '') : v.neu ? 'seit '+kdDatum(v.neu)+' in AQT' : '';
+function vKachel(v){
+  const [text, farbe] = vStatus(v);
+  return '<button type="button" class="kk-kachel v-kachel '+(farbe === 'grau' && !['verloren','kalt_nein'].includes(v.s) ? '' : farbe)+'" data-vid="'+esc(v.id)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(v.f))+'</span><span class="name" title="'+esc(v.f)+'">'+esc(v.f)+'</span></span>'+(v.t ? '<span class="was">'+esc(ohneBetrag(v.t))+'</span>' : '')+'<span class="ort ganz">'+esc(vZeit(v))+'</span><span class="unten">'+badge(text,farbe)+'</span></button>';
 }
+const vGitter = (l, leer, zahl) => { const z = VF.alle ? l : l.slice(0, zahl||48); return l.length ? '<div class="kk-gitter">'+z.map(vKachel).join('')+'</div>'+(l.length > z.length ? '<div class="karte" style="margin-top:12px;overflow:hidden"><button type="button" class="mehr-knopf" data-valle="1">Alle '+l.length+' anzeigen</button></div>' : '') : '<div class="karte leer">'+leer+'</div>'; };
+const vTitel = (t, r, cls) => '<div class="kk-titel '+(cls||'')+'"><h2>'+t+'</h2><span class="neben klein">'+(r||'')+'</span></div>';
+const vFinde = l => { const w = (VF.wort[VF.teil]||'').trim(); return w ? l.filter(v => lWort([v.f,v.t,v.ap,v.ort,v.tel,v.mail].join(' '), w)) : l; };
+const vKnoepfe = (l, basis) => '<div class="lg-knoepfe" role="group" aria-label="Auswahl">'+l.map(([id,t,f]) => '<button type="button" data-vwahl="'+id+'" aria-pressed="'+(VF.wahl[VF.teil] === id)+'"><span>'+t+'</span><span>'+basis.filter(f).length+'</span></button>').join('')+'</div>';
+const vPlatte = (kopf, bild, farbe, was, ort, unten) => '<div class="kk-kachel v-kachel '+farbe+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(bild))+'</span><span class="name">'+kopf+'</span></span><span class="was">'+was+'</span>'+(ort ? '<span class="ort ganz">'+ort+'</span>' : '')+(unten ? '<span class="unten">'+unten+'</span>' : '')+'</div>';
+
+const vUeberg = () => (((D.uebergabe||{}).auftraege)||[]).filter(x => Object.values(x.aufgaben).some(a => !['erledigt','verworfen'].includes(a.status)));
+const vJetzt = () => { const l = vArt('angebot'), m = l.filter(vNotiz); return m.length ? m : l.filter(vRuf); };
+function vUebersicht(){
+  const an = [...vArt('anfrage')].sort(vNachFrist), ag = vArt('angebot'), jetzt = [...vJetzt()].sort(vNachWv), mitFrist = an.filter(v => v.fr && vTage(v.fr) >= 0), knapp = mitFrist.filter(v => vTage(v.fr) <= 7).length, vorbei = an.filter(v => v.fr && vTage(v.fr) < 0).length;
+  const gew = vArt('gewonnen').length, ver = vArt('verloren').length, ruf = ag.filter(vRuf).length, kommt = ag.filter(v => v.wv && !vRuf(v)).sort((a,b) => a.wv.localeCompare(b.wv)), ue = vUeberg();
+  const punkt = (v, r) => '<li><button type="button" class="v-knopf" data-vid="'+esc(v.id)+'" title="'+esc(v.f+(v.t ? ', '+v.t : ''))+'">'+esc(v.f)+'</button><span>'+r+'</span></li>';
+  const karte = (farbe, t, sub, zahl, rechts, l, fuss) => '<div class="karte lg-karte" style="--lg:'+farbe+'"><h2>'+t+'</h2><span class="neben klein">'+sub+'</span><div class="zahlen"><b>'+zahl+'</b><span>'+rechts+'</span></div>'+(l ? '<ul>'+l+'</ul>' : '<p class="neben klein">Nichts offen.</p>')+'<div class="fussz">'+fuss+'</div></div>';
+  const q = A('aqt'), wa = VA.wartet_auf_romano||[];
+  return '<div class="gitter g4 abschnitt">'+gKpi('Angebote zu schreiben', an.length, vorbei ? vorbei+(vorbei === 1 ? ' Frist' : ' Fristen')+' vorbei, '+knapp+' in 7 Tagen' : knapp ? knapp+' mit Frist in 7 Tagen' : mitFrist.length ? 'nächste Frist '+vTagKurz(mitFrist[0].fr) : 'keine Frist eingetragen')
+    + gKpi('Offene Angebote', V ? ag.length : (VA.zahlen||{}).offene_angebote ?? '–', 'warten auf Entscheidung') + gKpi('Jetzt nachfassen', jetzt.length, V && ruf > jetzt.length ? ruf+' Wiedervorlagen in AQT fällig' : 'nach Mailverlauf geprüft')
+    + gKpi('Gewonnen', V ? gew : (VA.zahlen||{}).gewonnen ?? '–', V && gew+ver ? 'von '+(gew+ver)+' entschiedenen Anfragen' : 'laut AQT')+'</div>'
+    + '<div class="abschnitt lg-karten">'
+    + karte('#0b2a5b','Angebote schreiben','nach Abgabefrist', an.length, knapp ? knapp+' in 7 Tagen' : '', an.slice(0,5).map(v => punkt(v, v.fr ? vTagKurz(v.fr) : 'ohne Frist')).join(''), '<a class="mm-link" href="#vertrieb/anfragen">Alle '+an.length+' ansehen</a>')
+    + karte('#b91c1c','Jetzt nachfassen','Kunde hat noch nicht geantwortet', jetzt.length, '', jetzt.slice(0,5).map(v => punkt(v, 'seit '+vTagKurz(v.wv||v.ang))).join(''), '<a class="mm-link" href="#vertrieb/angebote" data-vzu="'+(ag.some(vNotiz) ? 'jetzt' : 'ruf')+'">Alle '+jetzt.length+' ansehen</a>')
+    + karte('#0f766e','Kommt als Nächstes','geplante Wiedervorlagen', kommt.length, '', kommt.slice(0,5).map(v => punkt(v, vTagKurz(v.wv))).join(''), '<a class="mm-link" href="#vertrieb/angebote" data-vzu="kommt">Alle '+kommt.length+' ansehen</a>')+'</div>'
+    + (ue.length ? '<div class="abschnitt">'+vTitel('Gewonnene Aufträge werden eingerichtet', ue.length+' laufen')+'<div class="kk-gitter">'+ue.map(vUebergabe).join('')+'</div></div>' : '')
+    + '<div class="abschnitt karte liste">'+listeKopf('Wartet auf dich','hand',badge(wa.length,'orange'))+(mitMehr(wa.map(x => zeile(esc(ohneBetrag(x.titel)), esc(ohneBetrag(x.was)), fristBadge(x.frist), x.eintrag ? 'Eintrag '+esc(x.eintrag) : '')),5) || '<div class="leer">Nichts offen.</div>')+'</div>'
+    + (q ? '<div class="abschnitt karte liste">'+listeKopf('Automatisch in AQT eingetragen','inbox','<span class="neben klein">'+esc(q.lauf||'')+'</span>')+(mitMehr((q.eingetragen||[]).map(x => zeile(esc(x.firma||'')+' <span class="neben">· '+esc(ohneBetrag(x.was||''))+'</span>', esc(ohneBetrag(x.ergebnis||'')), badge(x.status === 'fehler' ? 'Fehler' : 'eingetragen', x.status === 'fehler' ? 'rot' : 'gruen'))),6) || '<div class="leer">Im letzten Lauf war nichts einzutragen.</div>')+'</div>' : '');
+}
+function vUebergabe(x){
+  const wer = {romano:'Romano', claude:'Claude', richter:'Fr. Richter'}, l = [['akte','Akte'],['vertrag','Vertrag'],['objekt','Objekt'],['personal','Personal'],['rechnung','1. Rechnung']].filter(([k]) => x.aufgaben[k]);
+  const fertig = a => ['erledigt','verworfen'].includes(a.status), n = l.filter(([k]) => fertig(x.aufgaben[k])).length;
+  return vPlatte(esc(x.firma), x.firma, 'gruen', esc(ohneBetrag(x.titel)), x.beginn ? 'Beginn '+kdDatum(x.beginn) : '', '').replace(/<\/div>$/, '<ul class="v-schritte">'+l.map(([k,t]) => { const a = x.aufgaben[k]; return '<li><span>'+t+'</span>'+(fertig(a) ? '<span class="ok">✓ erledigt</span>' : '<span>'+esc(wer[a.zustaendig]||'')+' '+fristBadge(a.frist)+'</span>')+'</li>'; }).join('')+'</ul><span class="ort">'+n+' von '+l.length+' erledigt</span></div>');
+}
+function vAnfragen(){
+  const w = VF.wahl.anfragen, basis = vFinde(vArt('anfrage')), f = {'':() => true, frist:v => !!v.fr, ohne:v => !v.fr}, l = basis.filter(f[w]||f['']).sort(vNachFrist), aus = VA.ausschreibungen||[];
+  return vKnoepfe([['','Alle',f['']],['frist','Mit Frist',f.frist],['ohne','Ohne Frist',f.ohne]], basis)+vTitel('Angebote zu schreiben', l.length+(l.length === 1 ? ' Anfrage' : ' Anfragen')+', nächste Frist zuerst')+vGitter(l,'Keine offene Anfrage.')
+    + (aus.length && !VF.wort.anfragen && !w ? vTitel('Hinweise zu Ausschreibungen','vom Vertriebsagenten','v-titel')+'<div class="kk-gitter">'+aus.map(x => vPlatte(esc(String(x.titel||'').split(/[:,]/)[0]), x.titel||'?', 'grau', esc(ohneBetrag(String(x.titel||'').replace(/^[^:,]*[:,]\s*/,''))), '', x.frist ? fristBadge(x.frist) : badge('Frist unbekannt','gelb'))).join('')+'</div>' : '');
+}
+function vAngebote(){
+  const basis = vFinde(vArt('angebot')), f = {'':() => true, jetzt:v => !!vNotiz(v), ruf:v => vRuf(v) && !vNotiz(v), kommt:v => !!v.wv && !vRuf(v)}, l = basis.filter(f[VF.wahl.angebote]||f['']).sort(vNachWv);
+  return vKnoepfe([['','Alle',f['']],['jetzt','Jetzt nachfassen',f.jetzt],['ruf','Wiedervorlage fällig',f.ruf],['kommt','Später',f.kommt]], basis)+vTitel('Offene Angebote', l.length+(l.length === 1 ? ' Angebot' : ' Angebote'))+vGitter(l,'Kein offenes Angebot.')
+    + '<p class="gt-hinweis">„Jetzt nachfassen“ hat der Vertriebsagent'+(VA.lauf ? ' am '+kdDatum(VA.lauf.slice(0,10)) : '')+' im Mailverlauf geprüft. „Wiedervorlage fällig“ ist nur der Termin aus AQT, dort kann der Kunde schon geantwortet haben.</p>';
+}
+function vErgebnis(){
+  const basis = vFinde(vArt('gewonnen','verloren')), f = {gewonnen:v => v.s === 'gewonnen', verloren:v => v.s === 'verloren'}, w = VF.wahl.ergebnis, l = basis.filter(f[w]).sort((a,b) => (b.ang||b.neu||'').localeCompare(a.ang||a.neu||'')), ue = vUeberg();
+  const gr = {}; basis.filter(f.verloren).forEach(v => { const g = v.g||'ohne Grund'; gr[g] = (gr[g]||0)+1; });
+  return vKnoepfe([['gewonnen','Gewonnen',f.gewonnen],['verloren','Verloren',f.verloren]], basis)
+    + (w === 'gewonnen' && ue.length && !VF.wort.ergebnis ? vTitel('Werden eingerichtet','Akte, Vertrag, Objekt, Personal, erste Rechnung')+'<div class="kk-gitter" style="margin-bottom:22px">'+ue.map(vUebergabe).join('')+'</div>' : '')
+    + vTitel(w === 'gewonnen' ? 'Gewonnene Aufträge' : 'Verlorene Anfragen', w === 'gewonnen' ? l.length+', neueste zuerst' : Object.entries(gr).sort((a,b) => b[1]-a[1]).map(([g,z]) => z+' × '+esc(g)).join(' · '))+vGitter(l, V ? 'Nichts gefunden.' : 'Diese Liste kommt aus AQT und ist gerade nicht da.');
+}
+function vAkquise(){
+  const je = new Map(); vArt('kalt_kontakt','kalt_neu','kalt_nein').sort((a,b) => (a.s === 'kalt_kontakt' ? 0 : a.s === 'kalt_nein' ? 1 : 2)-(b.s === 'kalt_kontakt' ? 0 : b.s === 'kalt_nein' ? 1 : 2) || (a.wv||'9999').localeCompare(b.wv||'9999')).forEach(v => { if(!je.has(v.fid||v.f)) je.set(v.fid||v.f, v); });
+  const basis = vFinde([...je.values()]), f = {ruf:v => v.s === 'kalt_kontakt' && vRuf(v), spaeter:v => v.s === 'kalt_kontakt' && !vRuf(v), neu:v => v.s === 'kalt_neu', nein:v => v.s === 'kalt_nein'}, l = basis.filter(f[VF.wahl.akquise]).sort((a,b) => (b.wv||'').localeCompare(a.wv||'') || a.f.localeCompare(b.f,'de')), aus = VA.ausbau||[], ak = VA.aktionen||[], frei = !VF.wort.akquise;
+  return (frei && aus.length ? vTitel('Bestandskunden: mehr anbieten','Vorschläge des Vertriebsagenten')+'<div class="kk-gitter" style="margin-bottom:22px">'+aus.map(x => vPlatte((x.nr && !KD.fehler && kNr(String(x.nr)) ? '<a class="lf-name" href="#kunden/'+encodeURIComponent(x.nr)+'">'+esc(x.kunde)+'</a>' : esc(x.kunde)), x.kunde||'?', '', '<b>'+esc(x.vorschlag)+'</b>', esc(ohneBetrag(x.grund||'')), '')).join('')+'</div>' : '')
+    + (frei && ak.length ? '<div class="abschnitt karte liste">'+listeKopf('Aktionen','calendar-days')+ak.map(x => zeile(esc(ohneBetrag(x.was)), esc(ohneBetrag(x.was)), badge(datumAus(x.ab) && !/jeden/i.test(x.ab) ? 'ab '+kdDatum(vIso(x.ab)) : x.ab||'', x.faellig ? 'gelb' : 'grau'))).join('')+'</div>' : '')
+    + vTitel('Kaltakquise', je.size+' Firmen in AQT mit Vorgang')+vKnoepfe([['ruf','Wieder anrufen',f.ruf],['spaeter','Später',f.spaeter],['neu','Noch kein Kontakt',f.neu],['nein','Abgesagt',f.nein]], basis)+vGitter(l, V ? 'Keine Firma in dieser Auswahl.' : 'Diese Liste kommt aus AQT und ist gerade nicht da.', 24);
+}
+function vVertraege(){
+  const l = [...(VA.vertraege||[])].sort((a,b) => (a.kuendigung_bis||'9999').localeCompare(b.kuendigung_bis||'9999'));
+  return vTitel('Verträge mit Fristen','nächste Kündigungsfrist zuerst')+(l.length ? '<div class="kk-gitter">'+l.map(x => { const k = vIso(x.kuendigung_bis), t = k ? vTage(k) : null; return vPlatte(esc(x.kunde), x.kunde||'?', t == null ? 'grau' : t < 0 ? 'rot' : t <= 42 ? 'gelb' : '', esc(x.leistung||''), 'Ende: '+esc(x.ende||'unbekannt')+(x.notiz ? '<br>'+esc(ohneBetrag(x.notiz)) : ''), k ? badge((t < 0 ? 'war kündbar bis ' : 'kündbar bis ')+kdDatum(k), t < 0 ? 'rot' : t <= 42 ? 'gelb' : 'grau')+(t >= 0 && t <= 99 ? '<span class="neben klein">noch '+t+(t === 1 ? ' Tag' : ' Tage')+'</span>' : '') : badge('keine Frist gemeldet','grau')); }).join('')+'</div>' : '<div class="karte leer">Keine Verträge gemeldet.</div>')
+    + '<p class="gt-hinweis">Der Vertriebsagent meldet hier die Verträge, auf die gerade zu achten ist. Das ist nicht die vollständige Vertragsliste.</p>';
+}
+const V_TEILE = {uebersicht:vUebersicht, anfragen:vAnfragen, angebote:vAngebote, ergebnis:vErgebnis, akquise:vAkquise, vertraege:vVertraege}, V_SUCHE = ['anfragen','angebote','ergebnis','akquise'];
+const vNurListe = () => { $('v-liste').innerHTML = V_TEILE[VF.teil](); };
 function renderVertrieb(){
-  const v = A('angebote'); if(!v){ $('s-vertrieb').insertAdjacentHTML('beforeend','<div class="leer">Kein Ergebnis des Vertriebsagenten.</div>'); return; }
-  const z = v.zahlen||{};
-  $('v-stand').textContent = 'Stand Vertriebsagent ' + v.lauf;
-  $('v-kpi').innerHTML = kpi('Angebote zu erstellen', z.angebot_zu_erstellen, `${z.frist_7_tage} mit Frist ≤ 7 Tage`, 'file-pen-line')
-    + kpi('Offene Angebote', z.offene_angebote, 'warten auf Entscheidung', 'send')
-    + kpi('Nachfassen fällig', z.nachfassen_faellig, `${z.antworten_da} Antworten da`, 'repeat')
-    + (() => { const q = A('aqt'), qz = (q||{}).zahlen||{};  
-        return q ? kpi('Automatisch in AQT', (qz.anfragen_eingetragen||0)+(qz.vorschlaege_eingetragen||0), `${qz.zurueckgestellt||0} zurückgestellt · Stand ${esc(q.lauf||'')}`, 'inbox')
-                 : kpi('Nicht in AQT übernommen', z.nicht_uebernommen, 'Anfragen aus Outlook', 'inbox'); })();
-  $('v-anfragen').innerHTML = listeKopf('Offene Anfragen','inbox', badge(n(v.anfragen_offen)+' offen','blau'))
-    + [...(v.anfragen_offen||[])].sort((a,b)=>(tageBis(a)??999)-(tageBis(b)??999))
-      .map(x=>zeile(`${esc(x.firma)} <span class="neben">· ${esc(x.titel)}</span>`,
-        [x.anfrage_am?'Anfrage am '+esc(x.anfrage_am):'', tageBis(x)!=null?'noch '+esc(tageBis(x))+' Tage bis zur Frist':'', esc(x.quelle||'')].filter(Boolean).join(' · '),
-        x.frist?fristBadge(x.frist):badge('ohne Frist','grau'))).join('');
-  $('v-ausschreibungen').innerHTML = listeKopf('Ausschreibungen','landmark')
-    + ((v.ausschreibungen||[]).map(x=>zeile(esc(x.titel), '', x.frist?fristBadge(x.frist):badge('Frist unbekannt','gelb'), x.eintrag?'Eintrag '+esc(x.eintrag):'')).join('')
-       || '<div class="leer">Keine Ausschreibung gemeldet.</div>');
-  $('v-nachfassen').innerHTML = listeKopf('Nachfassen','repeat', '<span class="neben klein">Stufe 1–3, danach „Keine Rückmeldung“</span>')
-    + `<div class="tab-wrap"><table><thead><tr><th>Firma</th><th>Projekt</th><th>Angebot vom</th><th>Stufe</th><th>fällig seit</th><th class="nur-gross">Notiz</th></tr></thead><tbody>`
-    + (v.nachfassen||[]).map(x=>{ const ang = x.angebot_am||x.angebot, st = x.stufe;
-        return `<tr><td><b>${esc(x.firma)}</b></td><td>${esc(x.titel||'–')}</td><td>${esc(datumAus(ang)?.toLocaleDateString('de-DE') || ang || '–')}</td><td>${st||st===0 ? badge('Stufe '+st, st>=3?'orange':'grau') : badge('ohne Stufe','grau')}</td><td>${fristBadge(x.faellig_seit||x.faellig)||'–'}</td><td class="neben nur-gross">${esc(x.notiz||x.hinweis||'')}</td></tr>`; }).join('')
-    + '</tbody></table></div>';
-  $('v-wartet').innerHTML = listeKopf('Wartet auf dich','hand', badge(n(v.wartet_auf_romano),'orange'))
-    + mitMehr((v.wartet_auf_romano||[]).map(x=>zeile(esc(x.titel), esc(x.was), fristBadge(x.frist), x.eintrag?'Eintrag '+esc(x.eintrag):'')), 6);
-  const q = A('aqt');  
-  if(q) $('v-wartet').insertAdjacentHTML('beforeend', listeKopf('Automatisch in AQT eingetragen','inbox', `<span class="neben klein">${esc(q.lauf||'')}</span>`)
-    + (mitMehr((q.eingetragen||[]).map(x=>zeile(`${esc(x.firma||'')} <span class="neben">· ${esc(x.was||'')}</span>`, esc(x.ergebnis||''), badge(x.status==='fehler'?'Fehler':'eingetragen', x.status==='fehler'?'rot':'gruen'))), 6)
-       || '<div class="leer">Im letzten Lauf war nichts einzutragen.</div>'));
+  const alt = V ? (new Date()-new Date(V.stand))/864e5 : 0;
+  $('v-stand').innerHTML = (V ? 'AQT-Stand '+new Date(V.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+(alt > 4 ? ' '+badge('alt: AQT einmal öffnen','rot') : '') : 'AQT-Vorgänge fehlen, es gelten die Listen des Vertriebsagenten')+(VA.lauf ? ' · Vertriebsagent '+esc(kdDatum(vIso(VA.lauf))+', '+String(VA.lauf).slice(11,16)) : ' · Vertriebsagent ohne Ergebnis');
+  $('v-reiter').innerHTML = VT.map(([id,t]) => '<a href="#vertrieb/'+id+'" class="'+(id === VF.teil ? 'an' : '')+'"'+(id === VF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
+  const an = $('v-reiter').querySelector('.an'); if(an && an.offsetParent) $('v-reiter').scrollLeft = an.offsetLeft-40;
+  $('v-inhalt').innerHTML = (V_SUCHE.includes(VF.teil) ? '<div class="kd-leiste"><input type="search" class="lf-suche" id="v-suche" placeholder="Firma, Objekt oder Ansprechpartner" aria-label="Firma, Objekt oder Ansprechpartner" autocomplete="off" value="'+esc(VF.wort[VF.teil]||'')+'"></div>' : '')+'<div id="v-liste"></div>'; vNurListe();
+}
+function vFenster(id){
+  const v = V_ALLE.find(x => x.id === id); if(!v) return;
+  const no = vNotiz(v), [text, farbe] = vStatus(v), z = [['Anfrage vom',kdDatum(v.an)],['Abgabefrist',kdDatum(v.fr)],['Angebot vom',kdDatum(v.ang)],['Wiedervorlage',v.wv ? kdDatum(v.wv)+(v.wa ? ', '+v.wa : '') : ''],['Herkunft',v.h],['Ansprechpartner',v.ap],['Ort',v.ort]].filter(x => x[1] && x[1] !== '–');
+  $('f-ikon').innerHTML = ikon('trending-up'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = v.f; $('f-reiter').innerHTML = '';
+  $('f-inhalt').innerHTML = '<div style="padding:16px"><p style="margin:0 0 10px">'+badge(text,farbe)+'</p>'+(v.t ? '<p style="margin:0 0 12px;font-weight:600;overflow-wrap:anywhere">'+esc(ohneBetrag(v.t))+'</p>' : '')+(no && (no.notiz||no.hinweis) ? '<p style="margin:0 0 12px"><b>Vertriebsagent:</b> '+esc(ohneBetrag(no.notiz||no.hinweis))+'</p>' : '')
+    + '<table>'+z.map(([a,b]) => '<tr><td class="neben">'+a+'</td><td style="overflow-wrap:anywhere">'+esc(ohneBetrag(b))+'</td></tr>').join('')+'</table>'
+    + '<div class="v-tun">'+(v.tel && v.tel.replace(/\D/g,'').length > 5 ? '<a class="btn btn-p" href="tel:'+esc(v.tel.replace(/[^\d+]/g,''))+'">'+esc(v.tel)+' anrufen</a>' : '')+(/^\S+@\S+$/.test(v.mail||'') ? '<a class="btn btn-o" href="mailto:'+esc(v.mail)+'">E-Mail schreiben</a>' : '')+'<a class="btn btn-o" href="'+ZIELE.AQT[1]+'" target="_blank" rel="noopener">AQT öffnen</a></div>'
+    + (v.akt.length ? '<h2>Zuletzt</h2><ul class="v-akt">'+v.akt.map(a => '<li><b>'+(a.d ? kdDatum(a.d.slice(0,10)) : '')+' · '+esc(a.a)+'</b><br>'+esc(ohneBetrag(a.x))+'</li>').join('')+'</ul>' : '')+'</div>';
+  $('schleier').classList.add('an');
+}
+function vertriebSeite(teil){ VF.alle = false; VF.teil = VT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderVertrieb(); }
+function vertriebStarten(){
+  const s = $('s-vertrieb');
+  s.addEventListener('input', e => { if(e.target.id === 'v-suche'){ VF.wort[VF.teil] = e.target.value; VF.alle = false; vNurListe(); } });
+  s.addEventListener('click', e => {
+    const zu = e.target.closest('[data-vzu]'); if(zu){ VF.wahl.angebote = zu.dataset.vzu; VF.wort.angebote = ''; return; }
+    const k = e.target.closest('[data-vid]'); if(k) return vFenster(k.dataset.vid);
+    const w = e.target.closest('[data-vwahl]'); if(w){ const x = w.dataset.vwahl; VF.wahl[VF.teil] = x; VF.alle = false; vNurListe(); const neu = s.querySelector('[data-vwahl="'+x+'"]'); if(neu) neu.focus(); return; }
+    if(e.target.closest('[data-valle]')){ VF.alle = true; vNurListe(); }
+  });
 }
 
 function renderPersonal(){
@@ -1416,12 +1482,19 @@ function kListe(){
     + (l.length ? '<div class="kk-gitter">'+z.map(k => kKachel(k,u)).join('')+'</div>'+(l.length > z.length ? '<div class="karte" style="margin-top:12px;overflow:hidden">'+kMehr(l,z)+'</div>' : '') : '<div class="karte leer">Kein Kunde gefunden.</div>')
     + '<p class="gt-hinweis">Umsatz '+u.j+' netto, '+MON[0]+' bis '+MON[u.m-1]+'. Leistung nach den Rechnungen der letzten 24 Monate. Antippen öffnet das Kundenblatt.</p>';
 }
+const kOLb = o => /^beide$/i.test(kOL(o)) ? 'Beide Leitungen' : kOL(o);
+function kObjektKachel(o){
+  const n = kUnbesetzt(o);
+  return '<div class="kk-kachel ob-kachel'+(n ? ' leer-rev' : '')+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(o.name))+'</span><span class="name" title="'+esc(o.name)+'">'+(MM.adresse ? mmLink('kd',o.id,o.name) : esc(o.name))+'</span></span><span class="ort">'+(esc(o.adresse)||'–')+'</span><span class="kd">'+o.kunden.map(kLink).join('')+'</span><span class="ort">'+(o.ol ? esc(kOLb(o.ol)) : 'ohne Objektleitung')+' · '+o.reviere.length+(o.reviere.length === 1 ? ' Revier' : ' Reviere')+'</span><span class="unten"><b>'+kdStd(o.wstd)+' <span class="neben klein">Std./Woche</span></b>'+(n ? badge(n+' ohne Mitarbeiter','rot') : '')+'</span></div>';
+}
 function kObjektListe(){
-  const w = kWort(), f = KF.wahl.objekte, l = kObjekte().filter(o => (!f || (f === 'leer' ? kUnbesetzt(o) : o.ol === f)) && (!w || lWort([o.name,o.adresse,...o.kunden.map(k => k.name),...o.reviere.flatMap(r => [r.name,r.ma])].join(' '), w))).sort((a,b) => (Number(b.wstd)||0)-(Number(a.wstd)||0)), z = kZeig(l,30);
-  return gKopf(w || f ? 'Gefunden' : 'Alle laufenden Objekte', l.length+(l.length === 1 ? ' Objekt' : ' Objekte')+' · '+kdStd(gSumme(l,o => o.wstd))+' Stunden je Woche')
-    + (l.length ? kTab('<th>Objekt</th><th>Kunde</th><th class="nur-gross">Objektleitung</th><th class="r nur-gross">Reviere</th><th class="r">Std./Woche</th>', z.map(o => { const n = kUnbesetzt(o);
-        return '<tr><td><b>'+(MM.adresse ? mmLink('kd',o.id,o.name) : esc(o.name))+'</b><small>'+esc(o.adresse)+'</small>'+(n ? badge(n+' ohne Mitarbeiter','rot') : '')+'</td><td>'+o.kunden.map(kLink).join('<br>')+'</td><td class="nur-gross">'+(o.ol ? esc(kOL(o.ol)) : '–')+'</td><td class="r nur-gross">'+o.reviere.length+'</td><td class="r"><b>'+kdStd(o.wstd)+'</b></td></tr>'; }))+kMehr(l,z) : '<div class="leer">Kein Objekt gefunden.</div>')
-    + kHinweis('Planstunden aus dem MM'+(KD.mmStand ? ', Stand '+kdDatum(KD.mmStand.slice(0,10)) : '')+'. Objekte ohne Kundennummer im MM fehlen hier. Klick auf das Objekt öffnet das MM.');
+  const w = kWort(), f = KF.wahl.objekte, basis = kObjekte().filter(o => !w || lWort([o.name,o.adresse,...o.kunden.map(k => k.name),...o.reviere.flatMap(r => [r.name,r.ma])].join(' '), w)), passt = (o,x) => !x || (x === 'leer' ? kUnbesetzt(o) > 0 : x === 'keine' ? !o.ol : o.ol === x);
+  const l = basis.filter(o => passt(o,f)).sort((a,b) => (Number(b.wstd)||0)-(Number(a.wstd)||0)), z = kZeig(l,48);
+  const knopf = (x, t) => '<button type="button" data-kob="'+esc(x)+'" aria-pressed="'+(f === x)+'"><span>'+esc(t)+'</span><span>'+basis.filter(o => passt(o,x)).length+'</span></button>';
+  return '<div class="lg-knoepfe" role="group" aria-label="Auswahl">'+knopf('','Alle')+[...new Set(kObjekte().map(o => o.ol).filter(Boolean))].sort().map(o => knopf(o,kOLb(o))).join('')+knopf('keine','Ohne Objektleitung')+knopf('leer','Ohne Mitarbeiter')+'</div>'
+    + '<div class="kk-titel"><h2>'+(w || f ? 'Gefunden' : 'Alle laufenden Objekte')+'</h2><span class="neben klein">'+l.length+(l.length === 1 ? ' Objekt' : ' Objekte')+' · '+kdStd(gSumme(l,o => o.wstd))+' Stunden je Woche</span></div>'
+    + (l.length ? '<div class="kk-gitter">'+z.map(kObjektKachel).join('')+'</div>'+(l.length > z.length ? '<div class="karte" style="margin-top:12px;overflow:hidden">'+kMehr(l,z)+'</div>' : '') : '<div class="karte leer">Kein Objekt gefunden.</div>')
+    + '<p class="gt-hinweis">Planstunden aus dem MM'+(KD.mmStand ? ', Stand '+kdDatum(KD.mmStand.slice(0,10)) : '')+'. Objekte ohne Kundennummer im MM fehlen hier. Antippen öffnet das Objekt im MM, der Kundenname das Kundenblatt.</p>';
 }
 function kZahlListe(){
   const w = kWort(), f = KF.wahl.zahlungen, l = KD.liste.filter(k => (k.status === 'Kunde' || w) && (!w || lWort(k.name+' '+k.nr, w))).map(k => ({k, a:kdAmpel(k)})).filter(x => w || !f || (f === 'mahn' ? x.k.mahn > 0 : x.a.farbe === {spaet:'rot', teils:'gelb', gut:'gruen'}[f]))
@@ -1461,7 +1534,7 @@ function renderKunden(blatt){
   if(blatt) return renderKundenblatt(blatt);
   const mit = (leiste, liste, frei) => '<div class="kd-leiste">'+leiste+'</div><div class="abschnitt'+(frei ? '' : ' karte liste')+'" id="k-tab">'+liste+'</div>';
   $('k-inhalt').innerHTML = KF.teil === 'liste' ? mit(kSuche('Name, Kundennummer, Ort oder Objekt')+kWahl('Auswahl',[['aktiv','Aktive Kunden'],['still','6 Monate ohne Rechnung'],['alle','Alle, auch ehemalige']])+'<select class="lf-wahl" id="k-sort" aria-label="Reihenfolge"><option value="gross">Größte zuerst</option><option value="az"'+(KF.sort === 'az' ? ' selected' : '')+'>A bis Z</option></select>', kListe(), true)
-    : KF.teil === 'objekte' ? mit(kSuche('Objekt, Kunde, Ort oder Mitarbeiter')+kWahl('Auswahl',[['','Alle Objekte'],['leer','Reviere ohne Mitarbeiter'],...[...new Set(kObjekte().map(o => o.ol).filter(Boolean))].sort().map(o => [o,'Objektleitung '+kOL(o)])]), kObjektListe())
+    : KF.teil === 'objekte' ? mit(kSuche('Objekt, Kunde, Ort oder Mitarbeiter'), kObjektListe(), true)
     : KF.teil === 'zahlungen' ? kZahlungen() : KF.teil === 'ansprechpartner' ? mit(kSuche('Name, Firma, Telefon oder E-Mail'), kApListe()) : kUebersicht();
   if(KF.teil === 'ansprechpartner') kApLaden();
 }
@@ -1586,6 +1659,7 @@ function kundenStarten(){
   $('s-kunden').addEventListener('change', e => { if(e.target.id === 'k-wahl'){ KF.wahl[KF.teil] = e.target.value; KF.alle = false; kNurListe(); } else if(e.target.id === 'k-sort'){ KF.sort = e.target.value; KF.alle = false; kNurListe(); } });
   $('s-kunden').addEventListener('click', e => {
     const zu = e.target.closest('[data-kzu]'); if(zu){ const t = zu.dataset.kzu === 'leer' ? 'objekte' : 'liste'; KF.wahl[t] = zu.dataset.kzu === 'gruppe' ? 'aktiv' : zu.dataset.kzu; KF.wort[t] = ''; if(t === 'liste') KF.lg = zu.dataset.lg||''; }
+    const ob = e.target.closest('[data-kob]'); if(ob){ const x = ob.dataset.kob; KF.wahl.objekte = x; KF.alle = false; kNurListe(); const neu = [...document.querySelectorAll('[data-kob]')].find(b => b.dataset.kob === x); if(neu) neu.focus(); }
     const lg = e.target.closest('[data-klg]'); if(lg){ const g = lg.dataset.klg; KF.lg = g; KF.alle = false; kNurListe(); const neu = document.querySelector('[data-klg="'+g+'"]'); if(neu) neu.focus(); }
     if(e.target.closest('[data-kalle]')){ KF.alle = true; kNurListe(); }
     const kk = e.target.closest('[data-kk]'); if(!kk) return;
@@ -1706,6 +1780,7 @@ function seite(){
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('aktiv', a.dataset.seite===s));
   if(!$('s-'+s)) { location.hash = 'uebersicht'; return; }
   if(s==='geld') geldTeil(teil);
+  if(s==='vertrieb') vertriebSeite(teil);
   if(s==='lieferanten') liefSeite(teil, teil2);
   if(s==='winter'){ const r=$('winter-rahmen'); if(!r.src) r.src=r.dataset.src; }
   window.scrollTo(0,0);
@@ -1715,12 +1790,12 @@ function start(){
   $('gruss').textContent = (std<11?'Guten Morgen':std<18?'Guten Tag':'Guten Abend') + ', Romano';
   $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Seite erzeugt um ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   $('fuss').innerHTML = `Erzeugt ${heute.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}`;
-  renderWarnband(); renderBesuch(); renderNeu(); renderAgenten(); arbeitStarten(); renderUebergabe(); renderVertrieb(); renderPersonal(); renderGeld();
+  renderWarnband(); renderBesuch(); renderNeu(); renderAgenten(); arbeitStarten(); renderPersonal(); renderGeld();
   const v=A('angebote'), o=A('objekte'), b=A('buchhaltung');
   $('nz-vertrieb').textContent = v? n(v.wartet_auf_romano) : '';
   $('nz-personal').textContent = o? n(o.wartet_auf_romano) : '';
   $('nz-geld').textContent = b? n(b.wartet_auf_romano) : '';
-  kundenStarten(); geldStarten(); liefStarten();
+  kundenStarten(); geldStarten(); liefStarten(); vertriebStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
 }
