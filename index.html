@@ -179,6 +179,9 @@ td.r,th.r{text-align:right}
 #s-geld .kpi .wert{font-size:26px;letter-spacing:-.02em} #s-geld .g2{align-items:start} #s-geld .g2>.geld-karte{margin-bottom:0}
 #s-geld .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
 .verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
+#g-saeulen,#g-saeulen2{position:relative} [data-gs]{fill:transparent;cursor:pointer;outline:none} [data-gs].an{fill:rgba(15,23,42,.06)}
+.gt-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;background:#fff;border:1px solid var(--rand);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;white-space:nowrap} .gt-tip[hidden]{display:none}
+.gt-tip>div{display:flex;justify-content:space-between;gap:18px;margin-top:5px} .gt-tip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px} .gt-tip small{display:block;margin-top:6px;color:var(--neben)}
 .gt-leg{display:inline-flex;gap:14px;font-size:12.5px;font-weight:400} .gt-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .gt-balken{height:12px;border-radius:6px;background:#fdba74;overflow:hidden;min-width:110px;margin-top:4px} .gt-balken div{height:100%;background:#2563eb;border-right:2px solid var(--card)}
 .gt-anteil{height:10px;min-width:60px;margin-top:5px} .gt-anteil div{height:100%;border-radius:0 5px 5px 0;background:#2563eb}
@@ -1188,9 +1191,20 @@ function gSaeulen(b, h){
   let t = '';
   for(let i=0;i<=4;i++) t += '<line x1="'+L+'" x2="'+b+'" y1="'+y(i*sch)+'" y2="'+y(i*sch)+'" stroke="#e2e8f0"/><text class="gb" x="'+(L-8)+'" y="'+(y(i*sch)+4)+'" text-anchor="end">'+i*sch/1000+'</text>';
   for(let m=1;m<=12;m++){ const x = L+(m-1)*br+(br-2*s-2)/2; w.forEach((j,k) => { const v = u.U(j,m); if(v <= 0) return; const lauf = j === u.lauf.j && m === u.lauf.m, y0 = y(v), xx = x+k*(s+2), hh = h-24-y0, r = Math.min(4,hh);
-      t += '<path d="M'+xx+' '+(h-24)+'v'+(-(hh-r))+'q0 '+(-r)+' '+r+' '+(-r)+'h'+(s-2*r)+'q'+r+' 0 '+r+' '+r+'v'+(hh-r)+'z" fill="'+(k ? '#2563eb' : '#a8b5c7')+'"'+(lauf ? ' opacity=".45"' : '')+'>'+(gVerdeckt ? '' : '<title>'+MON[m-1]+' '+j+': '+eur(v)+(lauf ? ' (läuft noch)' : '')+'</title>')+'</path>'; });
-    t += '<text x="'+(x+s+1)+'" y="'+(h-6)+'" text-anchor="middle">'+MON[m-1].slice(0,3)+'</text>'; }
-  return '<h2>Umsatz je Monat <span class="gt-leg"><span><i style="background:#2563eb"></i>'+a+'</span><span><i style="background:#a8b5c7"></i>'+(a-1)+'</span></span><small>in Tausend Euro, netto</small></h2><svg viewBox="0 0 '+b+' '+h+'" style="width:100%;display:block" font-size="11" fill="#64748b" role="img" aria-label="Umsatz je Monat '+a+' und '+(a-1)+'">'+t+'</svg>'+(u.lauf.j === a && u.lauf.u ? '<p class="gt-hinweis">'+MON[u.lauf.m-1]+' läuft noch (heller Balken).</p>' : '');
+      t += '<path d="M'+xx+' '+(h-24)+'v'+(-(hh-r))+'q0 '+(-r)+' '+r+' '+(-r)+'h'+(s-2*r)+'q'+r+' 0 '+r+' '+r+'v'+(hh-r)+'z" fill="'+(k ? '#2563eb' : '#a8b5c7')+'"'+(lauf ? ' opacity=".45"' : '')+'/>'; });
+    t += '<text x="'+(x+s+1)+'" y="'+(h-6)+'" text-anchor="middle">'+MON[m-1].slice(0,3)+'</text>'
+      + '<rect data-gs="'+m+'" x="'+(L+(m-1)*br)+'" y="0" width="'+br+'" height="'+h+'" rx="4" tabindex="0" role="button" aria-label="'+MON[m-1]+', genaue Umsätze zeigen"/>'; }
+  return '<h2>Umsatz je Monat <span class="gt-leg"><span><i style="background:#2563eb"></i>'+a+'</span><span><i style="background:#a8b5c7"></i>'+(a-1)+'</span></span><small>in Tausend Euro, netto</small></h2><svg viewBox="0 0 '+b+' '+h+'" style="width:100%;display:block" font-size="11" fill="#64748b" role="group" aria-label="Umsatz je Monat '+a+' und '+(a-1)+'">'+t+'</svg><div class="gt-tip" role="status" hidden></div>'+(u.lauf.j === a && u.lauf.u ? '<p class="gt-hinweis">'+MON[u.lauf.m-1]+' läuft noch (heller Balken).</p>' : '');
+}
+function gTip(el){
+  document.querySelectorAll('[data-gs].an').forEach(x => x.classList.remove('an')); document.querySelectorAll('.gt-tip').forEach(x => { x.hidden = true; });
+  if(!el) return;
+  const k = el.closest('.geld-karte'), tip = k.querySelector('.gt-tip'), u = gUmsatz(), m = +el.dataset.gs, lauf = m === u.lauf.m && u.j === u.lauf.j, v = u.U(u.j,m), alt = u.U(u.j-1,m);
+  const z = (farbe, j, x) => '<div><span><i style="background:'+farbe+'"></i>'+j+'</span><b>'+(x ? geur(x) : '–')+'</b></div>';
+  tip.innerHTML = '<b>'+MON[m-1]+'</b>'+z('#2563eb',u.j,v)+z('#a8b5c7',u.j-1,alt)+'<small>'+(lauf ? u.j+' läuft noch, Stand '+gKurz(G.umsatzStand) : v && alt ? gProz(v,alt)+' zum Vorjahr' : 'netto')+'</small>';
+  el.classList.add('an'); tip.hidden = false;
+  const r = el.getBoundingClientRect(), c = k.getBoundingClientRect(), b = tip.offsetWidth, rechts = r.right-c.left+6, links = r.left-c.left-b-6;
+  tip.style.left = Math.max(8, Math.min(c.width-b-8, rechts+b <= c.width-8 ? rechts : links))+'px'; tip.style.top = (r.top-c.top+4)+'px';
 }
 function renderGUmsatz(){
   const u = gUmsatz(), n = u.m, bisN = 'Januar bis '+MON[n-1];
@@ -1262,6 +1276,10 @@ function renderGeld(){
 const summeB = l => (l||[]).reduce((s,x)=>s+(Number(x.brutto)||0),0);
 function geldStarten(){
   $('g-auge').addEventListener('click', () => { gVerdeckt = !gVerdeckt; $('s-geld').classList.toggle('verdeckt', gVerdeckt); $('g-auge').textContent = gVerdeckt ? 'Beträge zeigen' : 'Beträge verbergen'; $('g-auge').setAttribute('aria-pressed', gVerdeckt); if(G) renderGUmsatz(); });
+  $('s-geld').addEventListener('pointerover', e => { if(e.pointerType === 'mouse') gTip(e.target.closest('[data-gs]')); });
+  $('s-geld').addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') gTip(null); });
+  $('s-geld').addEventListener('focusin', e => { const s = e.target.closest('[data-gs]'); if(s) gTip(s); });
+  document.addEventListener('click', e => gTip(e.target.closest('[data-gs]')));
   $('s-geld').addEventListener('click', e => {
     const m = e.target.closest('[data-gmonat]'), f = e.target.closest('[data-gfrei],[data-gklaer]');
     if(m){ gMonat = m.dataset.gmonat; gAlle = !!gMonat; renderGPosten(); if(gTeil !== 'posten') location.hash = 'geld/posten'; else $('g-posten').scrollIntoView({block:'start'}); }
