@@ -1145,20 +1145,21 @@ function gMahn(p){
 }
 const gUeber = () => G.posten.filter(p => p.offen > 0 && gTage(p.f) > 0);
 const gMahnListe = () => gUeber().map(p => ({...p, s:gMahn(p)})).sort((a,b) => (b.s.jetzt-a.s.jetzt) || (a.s.ruht-b.s.ruht) || (a.s.jetzt ? b.s.schritt-a.s.schritt || a.f.localeCompare(b.f) : a.s.ab.localeCompare(b.s.ab)) || b.offen-a.offen);
+const gNr = p => p.lex ? '<a class="mm-link" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.nr)+'</a> · Lexware' : esc(p.nr)+(G.posten.some(x => x.lex) ? ' · Sky' : '');
 function gMahnZeile(p){
   const s = p.s, feld = (nr, raus, vorher) => raus ? '<span class="gt-st raus">✓ raus am '+gKurz(raus)+'</span>' : s.ruht ? '–'
     : s.schritt === nr ? (s.jetzt ? '<span class="gt-st jetzt">fällig seit '+gKurz(s.ab)+'</span>' : '<span class="gt-st">fällig am '+gKurz(s.ab)+'</span>') : s.schritt > nr ? '<span class="gt-st">übersprungen</span>' : '<span class="gt-st">'+vorher+' Tage danach</span>';
   const name = ['', 'Erinnerung', '2. Mahnung', 'Letzte Mahnung', 'Mahnbescheid'][s.schritt];
-  return '<tr><td><b>'+esc(p.name)+'</b><small>'+esc(p.nr)+'</small></td><td class="r" data-l="Betrag"><b>'+geur(p.offen)+'</b></td><td data-l="Fällig"><span>'+gKurz(p.f)+'<small>'+gTage(p.f)+(gTage(p.f)===1?' Tag':' Tage')+' über</small></span></td>'
+  return '<tr><td><b>'+esc(p.name)+'</b><small>'+gNr(p)+'</small></td><td class="r" data-l="Betrag"><b>'+geur(p.offen)+'</b></td><td data-l="Fällig"><span>'+gKurz(p.f)+'<small>'+gTage(p.f)+(gTage(p.f)===1?' Tag':' Tage')+' über</small></span></td>'
     + '<td data-l="Erinnerung">'+feld(1,s.e,MAHN_TAGE[0])+'</td><td data-l="2. Mahnung">'+feld(2,s.z,MAHN_TAGE[1])+'</td><td data-l="Letzte Mahnung">'+feld(3,s.l,MAHN_TAGE[2])+'</td>'
-    + '<td class="gt-kn">'+(s.ruht ? '<span class="gt-st ruht">'+esc(p.klaerung.text)+'</span>' : s.jetzt ? '<a class="btn aktion" href="'+esc(G.links.mahnen)+'" target="_blank" rel="noopener" title="Öffnet das Mahnwesen in Sky">'+name+'</a>' : '<span class="neben klein">'+name+' ab '+gKurz(s.ab)+'</span>')+'</td></tr>';
+    + '<td class="gt-kn">'+(s.ruht ? '<span class="gt-st ruht">'+esc(p.klaerung.text)+'</span>' : s.jetzt ? '<a class="btn aktion" href="'+esc(p.lex ? p.link : G.links.mahnen)+'" target="_blank" rel="noopener" title="'+(p.lex ? 'Öffnet die Rechnung in Lexware' : 'Öffnet das Mahnwesen in Sky')+'">'+name+'</a>' : '<span class="neben klein">'+name+' ab '+gKurz(s.ab)+'</span>')+'</td></tr>';
 }
 function renderGMahn(){
   const l = gMahnListe(), jetzt = l.filter(p => p.s.jetzt), kurz = gTeil === 'uebersicht', zeig = kurz ? jetzt.slice(0,3) : l, z = n => jetzt.filter(p => p.s.schritt === n).length;
   $('g-mahnkpi').innerHTML = gKpi('Erinnerung fällig', z(1), 'noch keine rausgegangen') + gKpi('2. Mahnung fällig', z(2), 'Erinnerung ist raus') + gKpi('Letzte Mahnung fällig', z(3) + (z(4) ? ' + '+z(4) : ''), z(4) ? z(4)+'-mal danach nicht bezahlt: Mahnbescheid prüfen' : 'zwei Mahnungen sind raus') + gKpi('Angehalten', l.filter(p => p.s.ruht).length, 'in Klärung mit dem Kunden');
-  $('g-mahn').innerHTML = gKopf(kurz ? 'Jetzt mahnen' : 'Alle überfälligen Rechnungen', kurz ? (jetzt.length > 3 ? 'die dringendsten 3 von '+jetzt.length+' · ' : '')+'<a class="mm-link" href="#geld/mahnwesen">alle ansehen</a>' : 'Der Knopf öffnet Sky, dort geht die Mahnung raus')
+  $('g-mahn').innerHTML = gKopf(kurz ? 'Jetzt mahnen' : 'Alle überfälligen Rechnungen', kurz ? (jetzt.length > 3 ? 'die dringendsten 3 von '+jetzt.length+' · ' : '')+'<a class="mm-link" href="#geld/mahnwesen">alle ansehen</a>' : 'Der Knopf öffnet '+(l.some(p => p.lex) ? 'Sky oder Lexware' : 'Sky')+', dort geht die Mahnung raus')
     + (zeig.length ? '<div class="tab-wrap"><table class="gt-t gt-breit"><thead><tr><th>Kunde</th><th class="r">Betrag</th><th>Fällig</th><th>Erinnerung</th><th>2. Mahnung</th><th>Letzte Mahnung</th><th>Nächster Schritt</th></tr></thead><tbody>'+zeig.map(gMahnZeile).join('')+'</tbody></table></div>' : '<div class="leer">Zurzeit ist nichts zu mahnen.</div>')
-    + (kurz ? '' : '<p class="gt-hinweis" style="padding:0 14px 12px">Fristen: Erinnerung '+MAHN_TAGE[0]+' Tage nach Fälligkeit, 2. Mahnung '+MAHN_TAGE[1]+' Tage danach, letzte Mahnung weitere '+MAHN_TAGE[2]+' Tage danach. Vor dem Mahnen in Sky prüfen, ob inzwischen bezahlt ist.</p>');
+    + (kurz ? '' : '<p class="gt-hinweis" style="padding:0 14px 12px">Fristen: Erinnerung '+MAHN_TAGE[0]+' Tage nach Fälligkeit, 2. Mahnung '+MAHN_TAGE[1]+' Tage danach, letzte Mahnung weitere '+MAHN_TAGE[2]+' Tage danach. Vor dem Mahnen dort prüfen, ob inzwischen bezahlt ist.'+(l.some(p => p.lex) ? ' Bei Lexware-Rechnungen auch nachsehen, ob schon eine Mahnung raus ist: Lexware gibt das eventuell nicht weiter.' : '')+'</p>');
 }
 function renderGPosten(){
   const je = {}; G.posten.forEach(p => { const m = p.d.slice(0,7); je[m] = (je[m]||0) + p.offen; });
@@ -1171,11 +1172,11 @@ function renderGPosten(){
   const l = G.posten.filter(p => p.offen !== 0 && (!gMonat || p.d.startsWith(gMonat))).sort((a,b) => a.f.localeCompare(b.f) || b.offen-a.offen), zeig = gAlle ? l : l.slice(0,15);
   $('g-posten').innerHTML = gKopf(gMonat ? 'Offene Rechnungen '+name(gMonat) : 'Alle offenen Rechnungen', gMonat ? '<button type="button" class="gt-monat" data-gmonat="">alle Monate zeigen</button>' : l.length+' Rechnungen, älteste Fälligkeit zuerst')
     + '<div class="tab-wrap"><table class="gt-t"><thead><tr><th>Kunde</th><th class="nur-gross">Rechnung vom</th><th>Fällig</th><th class="r">Offen</th></tr></thead><tbody>'
-    + zeig.map(p => { const t = gTage(p.f); return '<tr><td><b>'+esc(p.name)+'</b><small>'+esc(p.nr)+'</small></td><td class="nur-gross">'+kdDatum(p.d)+'</td><td>'+gKurz(p.f)+' '+(p.offen > 0 && t > 0 ? badge(t+' T. über','rot') : '')+'</td><td class="r"><b>'+geur(p.offen)+'</b></td></tr>'; }).join('')
+    + zeig.map(p => { const t = gTage(p.f); return '<tr><td><b>'+esc(p.name)+'</b><small>'+gNr(p)+'</small></td><td class="nur-gross">'+kdDatum(p.d)+'</td><td>'+gKurz(p.f)+' '+(p.offen > 0 && t > 0 ? badge(t+' T. über','rot') : '')+'</td><td class="r"><b>'+geur(p.offen)+'</b></td></tr>'; }).join('')
     + '</tbody></table></div>' + (l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-galle="1">Alle '+l.length+' anzeigen</button>' : '');
 }
 function gUmsatz(){
-  const j = +G.stand.slice(0,4), m = +G.stand.slice(5,7), voll = m > 1 ? {j, m:m-1} : {j:j-1, m:12}, U = (a,b) => ((G.umsatz[a]||[])[b-1]) || 0;
+  const j = +G.umsatzStand.slice(0,4), m = +G.umsatzStand.slice(5,7), voll = m > 1 ? {j, m:m-1} : {j:j-1, m:12}, U = (a,b) => ((G.umsatz[a]||[])[b-1]) || 0;
   const vor = voll.m > 1 ? U(voll.j,voll.m-1) : U(voll.j-1,12), bis = a => (G.umsatz[a]||[]).slice(0,voll.m).reduce((s,x)=>s+x,0);
   return {...voll, U, vor, vorName:MON[(voll.m+10)%12], jetzt:U(voll.j,voll.m), vj:U(voll.j-1,voll.m), sum:bis(voll.j), sumVj:bis(voll.j-1), lauf:{j, m, u:U(j,m)}};
 }
@@ -1192,12 +1193,12 @@ function renderGUmsatz(){
   const u = gUmsatz(), n = u.m, bisN = 'Januar bis '+MON[n-1];
   $('g-saeulen').innerHTML = gSaeulen(560,235); $('g-saeulen2').innerHTML = gSaeulen(1100,300);
   $('g-umsatzkpi').innerHTML = gKpi('Umsatz '+MON[n-1]+' '+u.j, g0(u.jetzt), gProz(u.jetzt,u.vor)+' zum '+u.vorName+' · '+gProz(u.jetzt,u.vj)+' zum Vorjahr') + gKpi(bisN+' '+u.j, g0(u.sum), gProz(u.sum,u.sumVj)+' zum Vorjahr')
-    + gKpi(MON[u.lauf.m-1]+' '+u.lauf.j+' bisher', g0(u.lauf.u), 'Stand '+gKurz(G.stand)+', läuft noch') + gKpi('Schnitt je Monat '+u.j, g0(u.sum/n), 'Vorjahr '+g0(u.sumVj/n));
+    + gKpi(MON[u.lauf.m-1]+' '+u.lauf.j+' bisher', g0(u.lauf.u), 'Stand '+gKurz(G.umsatzStand)+', läuft noch') + gKpi('Schnitt je Monat '+u.j, g0(u.sum/n), 'Vorjahr '+g0(u.sumVj/n));
   $('g-bwa').innerHTML = '<h2>Kleine BWA: Umsatz <small>netto</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th><th class="r">'+u.j+'</th><th class="r">'+(u.j-1)+'</th><th class="r">Unterschied</th></tr></thead><tbody>'
     + Array.from({length:n},(_,i)=>i+1).map(m => '<tr><td>'+MON[m-1]+'</td><td class="r">'+g0(u.U(u.j,m))+'</td><td class="r">'+g0(u.U(u.j-1,m))+'</td><td class="r">'+gProz(u.U(u.j,m),u.U(u.j-1,m))+'</td></tr>').join('')
     + '<tr class="summe"><td>'+bisN+'</td><td class="r">'+g0(u.sum)+'</td><td class="r">'+g0(u.sumVj)+'</td><td class="r">'+gProz(u.sum,u.sumVj)+'</td></tr></tbody></table></div><p class="gt-hinweis">Hier steht nur der Umsatz. Löhne, Material und Gewinn fehlen, sie liegen in DATEV.</p>';
   const max = Math.max(1, ...G.kunden.map(k => k.u));
-  $('g-kunden').innerHTML = '<h2>Größte Kunden '+esc(G.kundenJahr)+' <small>netto, bis '+gKurz(G.stand)+'</small></h2><div class="tab-wrap"><table class="gt-t"><tbody>'+G.kunden.map(k => '<tr><td>'+(k.kd ? '<a class="mm-link" href="#kunden/'+encodeURIComponent(k.kd)+'">'+esc(k.name)+'</a>' : esc(k.name))+'</td><td class="nur-gross" style="width:32%"><div class="gt-anteil"><div style="width:'+k.u/max*100+'%"></div></div></td><td class="r"><b>'+g0(k.u)+'</b></td></tr>').join('')+'</tbody></table></div>';
+  $('g-kunden').innerHTML = '<h2>Größte Kunden '+esc(G.kundenJahr)+' <small>netto, bis '+gKurz(G.kundenStand)+'</small></h2><div class="tab-wrap"><table class="gt-t"><tbody>'+G.kunden.map(k => '<tr><td>'+(k.kd ? '<a class="mm-link" href="#kunden/'+encodeURIComponent(k.kd)+'">'+esc(k.name)+'</a>' : esc(k.name))+'</td><td class="nur-gross" style="width:32%"><div class="gt-anteil"><div style="width:'+k.u/max*100+'%"></div></div></td><td class="r"><b>'+g0(k.u)+'</b></td></tr>').join('')+'</tbody></table></div>';
 }
 const gFreiKey = x => 'freigabe:'+normT((x.lieferant||'')+' '+(x.nr||(x.betrag??'')+' '+(x.faellig||'')));
 const gFreiAufgabe = x => DB.rows.find(r => r.bezug === gFreiKey(x) && r.status !== 'verworfen');
@@ -1224,13 +1225,13 @@ function renderGeldKopf(){
   if(!G){ $('g-kpi').innerHTML = gKpi('Offene Posten','–','Keine Daten aus Sky') + gKpi('Zur Freigabe', geur(summe(frei)), frei.length+' Rechnung(en)'); return; }
   const ue = gUeber(), offen = gSumme(G.posten, p => p.offen), us = gSumme(ue, p => p.offen);
   $('g-kpi').innerHTML = gKpi('Offene Posten gesamt', g0(offen), G.posten.filter(p => p.offen > 0).length+' Kundenrechnungen, brutto') + gKpi('Davon überfällig', '<span class="gt-ab">'+g0(us)+'</span>', ue.length+' Rechnungen, '+g0(offen-us)+' noch nicht fällig')
-    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')) + gKpi('Bankkonto', g0(G.bank), 'Stand '+gKurz(G.stand)+' '+G.stand.slice(11,16)+' Uhr');
+    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')) + gKpi('Bankkonto', g0(G.bank), 'laut Sky, '+gKurz(G.bankStand)+' '+G.bankStand.slice(11,16)+' Uhr');
 }
 function geldTeil(teil){ gTeil = GT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderGeldKopf(); if(G) renderGMahn(); renderGFrei(); }
 function renderGeld(){
   const b = A('buchhaltung') || {};
-  const alt = G ? gTage(G.stand.slice(0,10)) : 0;
-  $('g-stand').innerHTML = (G ? 'Offene Posten, Mahnungen und Umsatz aus Sky, Stand '+kdDatum(G.stand)+', '+G.stand.slice(11,16)+' Uhr'+(alt >= 4 ? ' '+badge(alt+' Tage alt, Zahlungen seitdem fehlen','rot') : '') : 'Keine Daten aus Sky in diesem Stand')+' · Eingangsrechnungen vom '+esc(b.lauf ? kdDatum(b.lauf)+' '+b.lauf.slice(11,16)+' Uhr' : '–');
+  const gStand = (name, s) => name+' '+kdDatum(s)+', '+s.slice(11,16)+' Uhr'+(gTage(s.slice(0,10)) >= 4 ? ' '+badge(gTage(s.slice(0,10))+' Tage alt, Zahlungen seitdem fehlen','rot') : '');
+  $('g-stand').innerHTML = (G ? 'Stand: '+gStand('Sky', G.skyStand)+' · '+(G.lexStand ? gStand('Lexware', G.lexStand) : 'Lexware fehlt')+(G.lexFehler ? ' '+badge('Lexware zuletzt nicht erreicht','rot') : '') : 'Keine Daten aus Sky in diesem Stand')+' · Eingangsrechnungen vom '+esc(b.lauf ? kdDatum(b.lauf)+' '+b.lauf.slice(11,16)+' Uhr' : '–');
   if(G){ renderGPosten(); renderGUmsatz(); }
   else ['g-monate','g-monate2','g-saeulen','g-saeulen2','g-bwa','g-kunden','g-posten','g-mahn'].forEach(id => { $(id).innerHTML = '<div class="leer">Keine Daten aus Sky in diesem Stand.</div>'; });
   geldTeil(gTeil);
