@@ -175,9 +175,9 @@ td.r,th.r{text-align:right}
 .gt-reiter a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--neben);font-weight:600;text-decoration:none;white-space:nowrap}
 .gt-reiter a:hover{color:var(--text)} .gt-reiter a.an{color:var(--text);border-bottom-color:var(--firma)}
 .gt-reiter .zahl{font-size:12px;background:var(--orange-h);color:var(--orange);border-radius:999px;padding:1px 8px}
-:is(#s-geld,#s-lieferanten) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
-:is(#s-geld,#s-lieferanten) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten) .g2{align-items:start} :is(#s-geld,#s-lieferanten) .g2>.geld-karte{margin-bottom:0}
-:is(#s-geld,#s-lieferanten) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
+:is(#s-geld,#s-lieferanten,#s-kunden) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
+:is(#s-geld,#s-lieferanten,#s-kunden) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden) .g2>.geld-karte{margin-bottom:0}
+:is(#s-geld,#s-lieferanten,#s-kunden) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
 .verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
 #g-saeulen,#g-saeulen2{position:relative} [data-gs]{fill:transparent;cursor:pointer;outline:none} [data-gs].an{fill:rgba(15,23,42,.06)}
 .gt-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;background:#fff;border:1px solid var(--rand);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;white-space:nowrap} .gt-tip[hidden]{display:none}
@@ -205,7 +205,7 @@ td.r,th.r{text-align:right}
   .gt-breit td.gt-kn{justify-content:stretch} .gt-breit td.gt-kn::before{content:none} .gt-breit td.gt-kn .aktion,.gt-breit td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
 }
 @media (max-width:767px){ .gt-t:not(.gt-karten):not(.gt-breit) :is(th,td){padding-left:5px;padding-right:5px} }
-@media (max-width:1279px){ :is(#s-geld,#s-lieferanten) .g2{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden) .g2{grid-template-columns:minmax(0,1fr)} }
 
 .wo-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px} .wo-nav .btn{min-height:34px;min-width:36px;justify-content:center}
 .wo-summe{padding:10px 14px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--neben);border-bottom:1px solid var(--rand)}
@@ -234,11 +234,8 @@ td.r,th.r{text-align:right}
 .leer{padding:24px 14px;color:var(--neben);text-align:center;font-size:13px}
 
 .kd-leiste{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-#k-suche,.lf-suche{flex:1 1 280px;min-width:0;font:inherit;font-size:15px;color:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;min-height:42px}
-#k-suche:focus-visible,.lf-suche:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
-#k-tabelle td a{color:inherit;font-weight:600;text-decoration:none;display:block}
-#k-tabelle td a:hover,#k-tabelle td a:focus-visible{text-decoration:underline}
-#k-tabelle tbody tr:hover{background:#fbfcfd}
+.lf-suche{flex:1 1 280px;min-width:0;font:inherit;font-size:15px;color:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;min-height:42px}
+.lf-suche:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
 .kd-kopf{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
 .lf-wahl{font:inherit;font-size:15px;min-height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;background:#fff;color:inherit;max-width:100%}
 .gt-ein td{overflow-wrap:anywhere} .gt-ein td:first-child,.gt-ein td.r{overflow-wrap:normal}
@@ -302,6 +299,8 @@ td.r,th.r{text-align:right}
   .oben-leiste:not([hidden]){display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--rand);padding:6px 12px}
   .oben-leiste .ab-knopf{min-height:40px;padding:8px 14px}
   .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
+  .kd-leiste .lf-wahl{flex:1 1 100%}
+  .gt-ein .badge{white-space:normal}
   .nav.acht a{padding:6px 2px;font-size:10.5px}
   .nav a .zahl{position:absolute;top:2px;left:50%;margin-left:8px;font-size:10px;padding:0 5px;line-height:15px}
   .nav a{position:relative}
@@ -438,15 +437,11 @@ td.r,th.r{text-align:right}
   </section>
 
   <!-- KUNDEN (22.12.2026): Liste mit Suche, Klick öffnet das Kundenblatt. Daten: vorschau\kunden_daten.js, Grenzen: KUNDENANSICHT.md. Beträge stehen nur hier. -->
-  <section class="seite" id="s-kunden">
-    <div id="k-liste">
-      <div class="kopf"><div><h1>Kunden</h1><p id="k-stand"></p></div></div>
-      <div class="kd-leiste">
-        <input type="search" id="k-suche" placeholder="Name, Kundennummer, Ort oder Objekt" aria-label="Kunden suchen" autocomplete="off">
-        <div class="reiter" id="k-filter" role="tablist" style="padding:0;border:0"></div>
-      </div>
-      <div class="karte liste" id="k-tabelle"></div>
-    </div>
+  <section class="seite verdeckt" id="s-kunden">
+    <div class="kopf"><div><h1>Kunden</h1><p id="k-stand"></p></div>
+      <div class="knopfleiste"><button type="button" class="btn btn-o verdeckt-knopf" data-auge aria-pressed="true">Beträge zeigen</button></div></div>
+    <nav class="gt-reiter" id="k-reiter" aria-label="Bereiche der Seite Kunden"></nav>
+    <div id="k-inhalt"></div>
     <div id="k-blatt" hidden></div>
   </section>
 
@@ -1328,7 +1323,7 @@ function renderGeld(){
 }
 const summeB = l => (l||[]).reduce((s,x)=>s+(Number(x.brutto)||0),0);
 function geldStarten(){
-  document.querySelectorAll('[data-auge]').forEach(k => k.addEventListener('click', () => { gVerdeckt = !gVerdeckt; ['s-geld','s-lieferanten'].forEach(id => $(id).classList.toggle('verdeckt', gVerdeckt));
+  document.querySelectorAll('[data-auge]').forEach(k => k.addEventListener('click', () => { gVerdeckt = !gVerdeckt; ['s-geld','s-lieferanten','s-kunden'].forEach(id => $(id).classList.toggle('verdeckt', gVerdeckt));
     document.querySelectorAll('[data-auge]').forEach(x => { x.textContent = gVerdeckt ? 'Beträge zeigen' : 'Beträge verbergen'; x.setAttribute('aria-pressed', gVerdeckt); }); if(G) renderGUmsatz(); }));
   $('s-geld').addEventListener('pointerover', e => { if(e.pointerType === 'mouse') gTip(e.target.closest('[data-gs]')); });
   $('s-geld').addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') gTip(null); });
@@ -1355,23 +1350,93 @@ function kdAmpel(k){
   const q = sp/n;
   return {farbe: q < 0.1 ? 'gruen' : q < 0.5 ? 'gelb' : 'rot', text: q < 0.1 ? 'zahlt pünktlich' : q < 0.5 ? 'zahlt teils spät' : 'zahlt meist spät', n, sp, tage, zeit: neu ? 'letzte 12 Monate' : 'seit 2022'};
 }
-let kdFilter = 'aktiv', kdAlle = false;
-function renderKundenListe(){
-  if(KD.fehler){ $('k-tabelle').innerHTML = `<div class="leer">Keine Kundendaten: ${esc(KD.fehler)}</div>`; $('k-filter').innerHTML = ''; $('k-stand').textContent = ''; return; }
-  const aktiv = KD.liste.filter(k => k.status === 'Kunde'), wort = $('k-suche').value.trim().toLowerCase();
-  $('k-stand').textContent = `Umsatz und Zahlung aus Sky bis ${KD.skyStand} · Objekte aus dem MM · Dokumente aus der Kundenakte`;
-  $('k-filter').innerHTML = [['aktiv','Aktive',aktiv.length],['alle','Alle',KD.liste.length]].map(([f,t,n]) =>
-    `<button role="tab" aria-selected="${f===kdFilter}" class="${f===kdFilter?'aktiv':''}" data-kf="${f}">${t}<span class="zahl">${n}</span></button>`).join('');
-  const basis = wort ? KD.liste : kdFilter === 'aktiv' ? aktiv : KD.liste;
-  const l = wort ? basis.filter(k => [k.name, k.nr, k.ort, k.strasse, ...k.objekte.map(o => o.name)].join(' ').toLowerCase().includes(wort)) : basis;
-  const zeig = kdAlle ? l : l.slice(0, 40);
-  $('k-tabelle').innerHTML = l.length ? `<div class="tab-wrap"><table><thead><tr><th>Kunde</th><th class="nur-gross">Nr.</th><th class="r">Umsatz 12 Monate</th><th>Zahlung</th><th class="r nur-gross">Mahnungen</th><th class="r nur-gross">Offen</th></tr></thead><tbody>`
-    + zeig.map(k => { const a = kdAmpel(k);
-      return `<tr><td><a href="#kunden/${encodeURIComponent(k.nr)}">${esc(k.name)}</a><span class="neben klein">${esc(k.ort)}${k.status!=='Kunde'?' · '+esc(k.status):''}</span></td>
-        <td class="nur-gross neben">${esc(k.nr)}</td><td class="r zahl-r">${k.u12 ? eur(k.u12) : '–'}</td><td>${badge(a.text, a.farbe)}</td>
-        <td class="r nur-gross zahl-r">${k.mahn || '–'}</td><td class="r nur-gross zahl-r">${k.offen.length ? k.offen.length + (k.ueberfaellig ? ' '+badge(k.ueberfaellig+' überfällig','rot') : '') : '–'}</td></tr>`; }).join('')
-    + '</tbody></table></div>' + (l.length > zeig.length ? `<button class="mehr-knopf" data-kalle="1">Alle ${l.length} anzeigen</button>` : '')
-    : `<div class="leer">Kein Kunde gefunden${wort ? ' für „'+esc(wort)+'“' : ''}.</div>`;
+const KT = [['uebersicht','Übersicht'],['liste','Alle Kunden'],['objekte','Objekte'],['zahlungen','Zahlungen'],['ansprechpartner','Ansprechpartner']];
+const KF = {teil:'uebersicht', wort:{}, wahl:{liste:'aktiv', objekte:'', zahlungen:'spaet'}, alle:false, ap:null};
+const kLink = k => '<a class="lf-name" href="#kunden/'+encodeURIComponent(k.nr)+'">'+esc(k.name)+'</a>';
+const kSum = (k, j, bis) => gSumme(Array.from({length:bis}, (_,i) => (k.m||{})[gM(j,i+1)]||0), x => x);
+const kZeit = () => { if(G) return gUmsatz(); const [,m,j] = KD.skyStand.split('.').map(Number); return m > 1 ? {j, m:m-1} : {j:j-1, m:12}; };
+const kOffen = k => G ? G.posten.filter(p => p.kd === k.nr).map(p => ({nr:p.nr, d:p.d, f:p.f, b:p.offen})).sort((a,b) => a.f.localeCompare(b.f)) : k.offen;
+const kSpaet = l => l.filter(p => gTage(p.f) > 0);  
+const kStill = k => k.status === 'Kunde' && k.letzte < gPlus(isoTag(jetztTag()), -183);
+const kOL = o => (KD.ol||{})[o] || o;
+const kUnbesetzt = o => o.reviere.filter(r => !r.ma).length;  
+const kObjekte = () => { const je = new Map(); KD.liste.forEach(k => k.objekte.forEach(o => { if(o.status !== 'aktiv') return; const x = je.get(o.id) || je.set(o.id, {...o, kunden:[]}).get(o.id); x.kunden.push(k); })); return [...je.values()]; };
+const kSuche = platz => '<input type="search" class="lf-suche" id="k-suche" placeholder="'+platz+'" aria-label="'+platz+'" autocomplete="off" value="'+esc(KF.wort[KF.teil]||'')+'">';
+const kWahl = (name, l) => '<select class="lf-wahl" id="k-wahl" aria-label="'+name+'">'+l.map(([w,t]) => '<option value="'+esc(w)+'"'+(w === KF.wahl[KF.teil] ? ' selected' : '')+'>'+esc(t)+'</option>').join('')+'</select>';
+const kMehr = (l, z) => l.length > z.length ? '<button type="button" class="mehr-knopf" data-kalle="1">Alle '+l.length+' anzeigen</button>' : '';
+const kWort = () => (KF.wort[KF.teil]||'').trim(), kZeig = (l, n) => KF.alle ? l : l.slice(0, n);
+const kTab = (kopf, zeilen) => '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr>'+kopf+'</tr></thead><tbody>'+zeilen.join('')+'</tbody></table></div>';
+const kHinweis = t => '<p class="gt-hinweis" style="padding:0 14px 12px">'+t+'</p>';
+function kUebersicht(){
+  const u = kZeit(), aktiv = KD.liste.filter(k => k.status === 'Kunde'), a = k => kSum(k,u.j,u.m), b = k => kSum(k,u.j-1,u.m), sum = gSumme(KD.liste,a), sumV = gSumme(KD.liste,b), top = [...KD.liste].sort((x,y) => a(y)-a(x)).slice(0,10), max = Math.max(1,a(top[0]));
+  const posten = G ? G.posten : KD.liste.flatMap(k => k.offen.map(o => ({f:o.f, offen:o.b}))), spaet = kSpaet(posten), still = aktiv.filter(kStill), obj = kObjekte(), leer = gSumme(obj,kUnbesetzt), zeit = MON[0]+' bis '+MON[u.m-1]+' '+u.j;
+  const diff = KD.liste.map(k => ({k, d:a(k)-b(k)})), mehr = diff.filter(x => x.d >= 1).sort((x,y) => y.d-x.d).slice(0,5), weniger = diff.filter(x => x.d <= -1).sort((x,y) => x.d-y.d).slice(0,5);
+  const dz = x => '<tr><td>'+kLink(x.k)+'<small>'+(b(x.k) <= 0 ? 'im Vorjahr kein Umsatz' : a(x.k) <= 0 ? 'dieses Jahr kein Umsatz' : 'Vorjahr '+g0(b(x.k)))+'</small></td><td class="r"><b class="'+(x.d > 0 ? 'gt-auf' : 'gt-ab')+'" style="white-space:nowrap">'+(x.d > 0 ? '▲ ' : '▼ ')+g0(Math.abs(x.d))+'</b></td></tr>';
+  return '<div class="gitter g4 abschnitt">'+gKpi('Aktive Kunden', aktiv.length, still.length ? '<a class="mm-link" href="#kunden/liste" data-kzu="still">'+still.length+' seit 6 Monaten ohne Rechnung</a>' : 'alle mit Rechnung in den letzten 6 Monaten')
+    + gKpi('Umsatz '+u.j, g0(sum), MON[0]+' bis '+MON[u.m-1]+', netto · '+gProz(sum,sumV)+' zum Vorjahr')
+    + gKpi('Überfällig', g0(gSumme(spaet,p => p.offen)), '<a class="mm-link" href="#kunden/zahlungen">'+spaet.length+(spaet.length === 1 ? ' Rechnung' : ' Rechnungen')+' ansehen</a>')
+    + gKpi('Objekte', obj.length, '<a class="mm-link" href="#kunden/objekte"'+(leer ? ' data-kzu="leer"' : '')+'>'+(leer ? leer+(leer === 1 ? ' Revier' : ' Reviere')+' ohne Mitarbeiter' : 'alle Reviere besetzt')+'</a>')+'</div>'
+    + '<div class="gitter g2 abschnitt"><div class="karte geld-karte"><h2>Die 10 größten <small>netto, '+zeit+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'
+    + top.map(k => '<tr><td>'+kLink(k)+'<small>'+(b(k) <= 0 ? 'im Vorjahr kein Umsatz' : a(k) > 3*b(k) ? 'Vorjahr '+g0(b(k)) : gProz(a(k),b(k))+' zum Vorjahr')+'</small></td><td class="nur-gross" style="width:30%">'+lBalken(a(k),max)+'</td><td class="r"><b>'+g0(a(k))+'</b></td></tr>').join('')
+    + '</tbody></table></div><p class="gt-hinweis">Zusammen '+gb(Math.round(gSumme(top,a)/(sum||1)*100)+' %')+' vom Umsatz. Rechnungen, die nach dem '+esc(KD.skyStand)+' geschrieben wurden, fehlen noch.</p></div><div>'
+    + '<div class="karte geld-karte"><h2>Mehr Umsatz <small>zum gleichen Zeitraum '+(u.j-1)+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'+(mehr.map(dz).join('') || '<tr><td>Kein Kunde</td></tr>')+'</tbody></table></div></div>'
+    + '<div class="karte geld-karte" style="margin-bottom:0"><h2>Weniger Umsatz <small>zum gleichen Zeitraum '+(u.j-1)+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'+(weniger.map(dz).join('') || '<tr><td>Kein Kunde</td></tr>')+'</tbody></table></div></div></div></div>';
+}
+function kListe(){
+  const w = kWort(), f = KF.wahl.liste, u = kZeit(), l = KD.liste.filter(k => w ? lWort([k.name,k.nr,k.ort,k.strasse,...k.objekte.map(o => o.name)].join(' '), w) : f === 'alle' || (f === 'still' ? kStill(k) : k.status === 'Kunde')), z = kZeig(l,40);
+  return gKopf(w ? 'Gefunden' : f === 'still' ? 'Aktive Kunden seit 6 Monaten ohne Rechnung' : f === 'alle' ? 'Alle Kunden, auch ehemalige' : 'Aktive Kunden', l.length+(w ? ', auch ehemalige' : ''))
+    + (l.length ? kTab('<th>Kunde</th><th class="r">'+u.j+'</th><th class="r nur-gross">'+(u.j-1)+'</th><th class="nur-gross">Letzte Rechnung</th><th>Zahlung</th>', z.map(k => { const a = kdAmpel(k), x = kSum(k,u.j,u.m), y = kSum(k,u.j-1,u.m);
+        return '<tr><td>'+kLink(k)+'<small>'+esc([k.nr,k.ort].filter(Boolean).join(' · '))+(k.status !== 'Kunde' ? ' · '+esc(k.status) : '')+'</small></td><td class="r"><b>'+(x ? g0(x) : '–')+'</b></td><td class="r nur-gross">'+(y ? g0(y) : '–')+'</td><td class="nur-gross">'+kdDatum(k.letzte)+'</td><td>'+badge(a.text,a.farbe)+'</td></tr>'; }))+kMehr(l,z) : '<div class="leer">Kein Kunde gefunden.</div>')
+    + kHinweis('Umsatz netto, '+MON[0]+' bis '+MON[u.m-1]+'. Rechnungen und Zahlungen aus Sky bis '+esc(KD.skyStand)+'.');
+}
+function kObjektListe(){
+  const w = kWort(), f = KF.wahl.objekte, l = kObjekte().filter(o => (!f || (f === 'leer' ? kUnbesetzt(o) : o.ol === f)) && (!w || lWort([o.name,o.adresse,...o.kunden.map(k => k.name),...o.reviere.flatMap(r => [r.name,r.ma])].join(' '), w))).sort((a,b) => (Number(b.wstd)||0)-(Number(a.wstd)||0)), z = kZeig(l,30);
+  return gKopf(w || f ? 'Gefunden' : 'Alle laufenden Objekte', l.length+(l.length === 1 ? ' Objekt' : ' Objekte')+' · '+kdStd(gSumme(l,o => o.wstd))+' Stunden je Woche')
+    + (l.length ? kTab('<th>Objekt</th><th>Kunde</th><th class="nur-gross">Objektleitung</th><th class="r nur-gross">Reviere</th><th class="r">Std./Woche</th>', z.map(o => { const n = kUnbesetzt(o);
+        return '<tr><td><b>'+(MM.adresse ? mmLink('kd',o.id,o.name) : esc(o.name))+'</b><small>'+esc(o.adresse)+'</small>'+(n ? badge(n+' ohne Mitarbeiter','rot') : '')+'</td><td>'+o.kunden.map(kLink).join('<br>')+'</td><td class="nur-gross">'+(o.ol ? esc(kOL(o.ol)) : '–')+'</td><td class="r nur-gross">'+o.reviere.length+'</td><td class="r"><b>'+kdStd(o.wstd)+'</b></td></tr>'; }))+kMehr(l,z) : '<div class="leer">Kein Objekt gefunden.</div>')
+    + kHinweis('Planstunden aus dem MM'+(KD.mmStand ? ', Stand '+kdDatum(KD.mmStand.slice(0,10)) : '')+'. Objekte ohne Kundennummer im MM fehlen hier. Klick auf das Objekt öffnet das MM.');
+}
+function kZahlListe(){
+  const w = kWort(), f = KF.wahl.zahlungen, l = KD.liste.filter(k => (k.status === 'Kunde' || w) && (!w || lWort(k.name+' '+k.nr, w))).map(k => ({k, a:kdAmpel(k)})).filter(x => w || !f || (f === 'mahn' ? x.k.mahn > 0 : x.a.farbe === {spaet:'rot', teils:'gelb', gut:'gruen'}[f]))
+    .sort((x,y) => f === 'mahn' ? y.k.mahn-x.k.mahn : (y.a.tage||0)-(x.a.tage||0)), z = kZeig(l,25);
+  return gKopf(w ? 'Gefunden' : 'So zahlen die Kunden', l.length+(l.length === 1 ? ' Kunde' : ' Kunden'))
+    + (l.length ? kTab('<th>Kunde</th><th class="r">Zahlt nach</th><th class="r nur-gross">Zu spät</th><th class="r nur-gross">Mahnungen</th><th>Zahlung</th>', z.map(({k,a}) => '<tr><td>'+kLink(k)+'<small>Frist meist '+k.zahlung.ziel+' Tage</small></td><td class="r"><b>'+(a.tage != null ? a.tage+' Tagen' : '–')+'</b></td><td class="r nur-gross">'+(a.n ? a.sp+' von '+a.n : '–')+'</td><td class="r nur-gross">'+(k.mahn||'–')+'</td><td>'+badge(a.text,a.farbe)+'</td></tr>'))+kMehr(l,z) : '<div class="leer">Kein Kunde gefunden.</div>')
+    + kHinweis('Zahlungen aus Sky bis '+esc(KD.skyStand)+', letzte 12 Monate, bei weniger als 3 Zahlungen seit 2022. „Zu spät“ heißt nach der Frist auf der Rechnung, ohne Frist gelten 21 Tage. Mahnungen zählen seit 2019.');
+}
+function kZahlungen(){
+  const je = {}; (G ? G.posten : KD.liste.flatMap(k => k.offen.map(o => ({kd:k.nr, name:k.name, f:o.f, offen:o.b})))).forEach(p => { const x = je[p.kd||p.name] = je[p.kd||p.name] || {name:p.name, k:KD.liste.find(k => k.nr === p.kd), l:[]}; x.l.push(p); });
+  const l = Object.values(je).map(x => ({...x, offen:gSumme(x.l,p => p.offen), sp:kSpaet(x.l)})).map(x => ({...x, spS:gSumme(x.sp,p => p.offen)})).sort((a,b) => b.spS-a.spS || b.offen-a.offen), spaet = l.filter(x => x.sp.length), meist = KD.liste.filter(k => k.status === 'Kunde' && kdAmpel(k).farbe === 'rot').length;
+  const alt = x => x.sp.map(p => p.f).sort()[0];
+  return '<div class="gitter g3 abschnitt">'+gKpi('Offen', g0(gSumme(l,x => x.offen)), gSumme(l,x => x.l.length)+' Rechnungen bei '+l.length+' Kunden, brutto')+gKpi('Davon überfällig', g0(gSumme(l,x => x.spS)), gSumme(l,x => x.sp.length)+' Rechnungen bei '+spaet.length+' Kunden')+gKpi('Zahlen meist zu spät', meist, 'aktive Kunden')+'</div>'
+    + '<div class="abschnitt karte liste">'+gKopf('Überfällig je Kunde', G ? '<a class="mm-link" href="#geld/mahnwesen">Zum Mahnwesen</a>' : 'Stand '+esc(KD.skyStand))
+    + (spaet.length ? kTab('<th>Kunde</th><th class="r nur-gross">Rechnungen</th><th class="r">Überfällig</th><th class="r nur-gross">Offen gesamt</th><th>Älteste fällig seit</th>', spaet.map(x => '<tr><td>'+(x.k ? kLink(x.k) : '<b>'+esc(x.name)+'</b>')+'</td><td class="r nur-gross">'+x.sp.length+'</td><td class="r"><b>'+g0(x.spS)+'</b></td><td class="r nur-gross">'+g0(x.offen)+'</td><td>'+kdDatum(alt(x))+'<small>'+gTage(alt(x))+(gTage(alt(x)) === 1 ? ' Tag' : ' Tage')+'</small></td></tr>')) : '<div class="leer">Nichts überfällig.</div>')+'</div>'
+    + '<div class="kd-leiste">'+kSuche('Kunde suchen')+kWahl('Zahlungsverhalten',[['spaet','Zahlt meist spät'],['teils','Zahlt teils spät'],['gut','Zahlt pünktlich'],['mahn','Mit Mahnungen'],['','Alle aktiven']])+'</div><div class="abschnitt karte liste" id="k-tab">'+kZahlListe()+'</div>';
+}
+const kNr = nr => KD.liste.find(k => k.nr === nr);
+function kApListe(){
+  const w = kWort(), alle = (KF.ap || KD.liste.flatMap(k => (k.kontakte||[]).map(a => ({...a, kunden_nr:k.nr})))).map(a => ({a, k:kNr(a.kunden_nr)})).filter(x => x.k), l = alle.filter(({a,k}) => w ? lWort([kkName(a),a.funktion,a.mail,a.tel,a.mobil,k.name,k.nr].join(' '), w) : k.status === 'Kunde').sort((x,y) => (x.a.nachname||'').localeCompare(y.a.nachname||'','de') || (x.a.vorname||'').localeCompare(y.a.vorname||'','de')), z = kZeig(l,40);
+  return gKopf(w ? 'Gefunden' : 'Ansprechpartner der aktiven Kunden', l.length+(w ? ', auch ehemalige Kunden' : ''))
+    + (l.length ? kTab('<th>Name</th><th>Telefon</th><th class="nur-gross">E-Mail</th>', z.map(({a,k}) => '<tr><td><b>'+esc(kkName(a))+'</b><small>'+(a.funktion && kkName(a) !== a.funktion ? esc(a.funktion)+' · ' : '')+'</small>'+kLink(k)+'</td><td>'+([a.tel, a.mobil !== a.tel && a.mobil].filter(Boolean).map(kkTel).join('<br>') || '–')+'</td><td class="nur-gross">'+(a.mail ? kkMail(a.mail) : '–')+'</td></tr>'))+kMehr(l,z) : '<div class="leer">Kein Ansprechpartner gefunden.</div>')
+    + kHinweis((KF.ap ? 'Im Dashboard gepflegt.' : 'Stand Sky '+esc(KD.skyStand)+'.')+' Ändern, Löschen und Anlegen geht im Blatt des Kunden.');
+}
+async function kApLaden(){
+  try { const p = JSON.parse(atob((await DB.token()).split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); if(p.aal !== 'aal2') return;
+    const alle = []; for(let ab = 0; ; ab += 500){ const r = await DB.api('GET', '/rest/v1/kunden_kontakte?select=id,kunden_nr,anrede,vorname,nachname,funktion,mail,tel,mobil&geloescht=is.false&order=id&limit=500&offset='+ab); alle.push(...r); if(r.length < 500) break; }
+    KF.ap = alle; if(KF.teil === 'ansprechpartner' && $('k-tab') && !$('k-inhalt').hidden) $('k-tab').innerHTML = kApListe(); } catch(e){ }
+}
+const kNurListe = () => { $('k-tab').innerHTML = {liste:kListe, objekte:kObjektListe, zahlungen:kZahlListe, ansprechpartner:kApListe}[KF.teil](); };
+function renderKunden(blatt){
+  $('k-inhalt').hidden = !!blatt; $('k-blatt').hidden = !blatt;
+  if(KD.fehler){ $('k-stand').textContent = ''; $('k-reiter').innerHTML = ''; $('k-inhalt').hidden = false; $('k-blatt').hidden = true; $('k-inhalt').innerHTML = '<div class="karte leer">Keine Kundendaten: '+esc(KD.fehler)+'</div>'; return; }
+  $('k-stand').textContent = 'Umsatz aus Sky bis '+KD.skyStand+(G ? ' · offene Rechnungen vom '+kdDatum(G.stand) : '')+' · Objekte aus dem MM';
+  $('k-reiter').innerHTML = KT.map(([id,t]) => '<a href="#kunden/'+id+'" class="'+(id === KF.teil ? 'an' : '')+'"'+(id === KF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
+  const an = $('k-reiter').querySelector('.an'); if(an && an.offsetParent) $('k-reiter').scrollLeft = an.offsetLeft-40;
+  if(blatt) return renderKundenblatt(blatt);
+  const mit = (leiste, liste) => '<div class="kd-leiste">'+leiste+'</div><div class="abschnitt karte liste" id="k-tab">'+liste+'</div>';
+  $('k-inhalt').innerHTML = KF.teil === 'liste' ? mit(kSuche('Name, Kundennummer, Ort oder Objekt')+kWahl('Auswahl',[['aktiv','Aktive Kunden'],['still','6 Monate ohne Rechnung'],['alle','Alle, auch ehemalige']]), kListe())
+    : KF.teil === 'objekte' ? mit(kSuche('Objekt, Kunde, Ort oder Mitarbeiter')+kWahl('Auswahl',[['','Alle Objekte'],['leer','Reviere ohne Mitarbeiter'],...[...new Set(kObjekte().map(o => o.ol).filter(Boolean))].sort().map(o => [o,'Objektleitung '+kOL(o)])]), kObjektListe())
+    : KF.teil === 'zahlungen' ? kZahlungen() : KF.teil === 'ansprechpartner' ? mit(kSuche('Name, Firma, Telefon oder E-Mail'), kApListe()) : kUebersicht();
+  if(KF.teil === 'ansprechpartner') kApLaden();
 }
 const KK = {nr:null, rows:null, offen:null, fehler:''};  
 const KK_FELDER = ['anrede','vorname','nachname','funktion','mail','tel','mobil'];
@@ -1428,7 +1493,7 @@ async function kkLoeschen(id){
 }
 function renderKundenblatt(nr){
   const k = KD.fehler ? null : KD.liste.find(x => x.nr === nr), b = $('k-blatt');
-  const zurueck = `<a class="btn btn-o" href="#kunden">${ikon('chevron-right').replace('<svg','<svg style="transform:rotate(180deg)"')}Alle Kunden</a>`;
+  const zurueck = `<a class="btn btn-o" href="#kunden/liste">${ikon('chevron-right').replace('<svg','<svg style="transform:rotate(180deg)"')}Alle Kunden</a>`;
   if(!k){ b.innerHTML = `<div class="kd-kopf">${zurueck}</div><div class="karte leer">Kunde ${esc(nr)} gibt es in diesem Stand nicht.</div>`; return; }
   const a = kdAmpel(k), z = k.zahlung, jahre = Object.keys(k.umsatz).sort().reverse(), max = Math.max(1, ...jahre.map(j => k.umsatz[j]));
   const vorjahr = jahre.find(j => j < KD.skyStand.slice(6)) , gesamt = jahre.reduce((s,j) => s + k.umsatz[j], 0);
@@ -1439,7 +1504,7 @@ function renderKundenblatt(nr){
   const tel = t => `<a class="mm-link" href="tel:${esc(t.replace(/[^\d+]/g,''))}">${esc(t)}</a>`, mail = m => `<a class="mm-link" href="mailto:${esc(m)}">${esc(m)}</a>`;
   const zl = (ic, inhalt) => inhalt ? `<div class="kd-zeile">${ikon(ic)}<div>${inhalt}</div></div>` : '';
   const web = k.web ? (/^https?:\/\//i.test(k.web) ? k.web : 'https://' + k.web) : '', anschrift = [k.strasse, k.ort].filter(Boolean).join(', ');
-  const aktivObj = k.objekte.filter(o => o.status === 'aktiv'), reviere = aktivObj.flatMap(o => o.reviere), unbesetzt = reviere.filter(r => !r.ma && r.wstd > 0).length;
+  const aktivObj = k.objekte.filter(o => o.status === 'aktiv'), reviere = aktivObj.flatMap(o => o.reviere), unbesetzt = reviere.filter(r => !r.ma).length;
   const leitung = [...new Set(aktivObj.map(o => o.ol).filter(Boolean))].map(o => (KD.ol||{})[o] || o).join(', ');
   const dl = [['Kundennummer', esc(k.nr)], ['Status', statusMarke], k.seit && ['Kunde seit', kdDatum(k.seit)], leitung && ['Objektleitung', esc(leitung)],
     aktivObj.length && ['Objekte / Reviere', `${aktivObj.length} / ${reviere.length}`], aktivObj.length && ['Stunden je Woche', kdStd(aktivObj.reduce((s,o) => s + (Number(o.wstd)||0), 0))],
@@ -1453,18 +1518,18 @@ function renderKundenblatt(nr){
   if(KK.nr !== k.nr){ KK.nr = k.nr; KK.rows = null; KK.offen = null; KK.fehler = ''; kkLaden(k.nr); }
   const kontakte = `<div class="karte liste" id="k-ap">${kontakteKarte(k)}</div>`;
   const kpis = `<div class="gitter g4 abschnitt">`
-    + kpi('Umsatz letzte 12 Monate', k.u12 ? eur(k.u12) : '—', vorjahr ? `${vorjahr}: ${eur(k.umsatz[vorjahr])} · gesamt ${eur(gesamt)}` : `gesamt ${eur(gesamt)}`, 'bar-chart-3')
+    + kpi('Umsatz letzte 12 Monate', k.u12 ? geur(k.u12) : '—', vorjahr ? `${vorjahr}: ${geur(k.umsatz[vorjahr])} · gesamt ${geur(gesamt)}` : `gesamt ${geur(gesamt)}`, 'bar-chart-3')
     + kpi('Zahlt nach', a.tage != null ? a.tage + ' Tagen' : '—', a.n ? `${a.zeit}, ${a.n} Zahlungen · Frist meist ${z.ziel} Tage` : 'keine auswertbare Zahlung seit 2022', 'alarm-clock')
     + kpi('Verspätet', a.n ? `${a.sp} von ${a.n}` : '—', a.n ? badge(a.text, a.farbe) : 'zu wenig Zahlungen', 'repeat')
     + kpi('Mahnungen', k.mahn || 0, 'insgesamt seit 2019, ohne Datum', 'mail') + '</div>';
   const umsatz = `<div class="karte liste">${listeKopf('Umsatz je Jahr (netto)','bar-chart-3')}`
-    + (jahre.map(j => `<div class="balkenzeile"><b>${j}</b><div class="balken"><i style="width:${Math.max(0, Math.round(100*k.umsatz[j]/max))}%"></i></div><span class="zahl-r">${eur(k.umsatz[j])}</span></div>`).join('') || '<div class="leer">Keine Rechnung in Sky.</div>')
+    + (jahre.map(j => `<div class="balkenzeile"><b>${j}</b><div class="balken"><i style="width:${Math.max(0, Math.round(100*k.umsatz[j]/max))}%"></i></div><span class="zahl-r">${geur(k.umsatz[j])}</span></div>`).join('') || '<div class="leer">Keine Rechnung in Sky.</div>')
     + `<div class="quelle" style="padding:6px 14px 10px">${k.rechnungen} Rechnungen · letzte am ${kdDatum(k.letzte)} · Stand Sky ${esc(KD.skyStand)}</div></div>`;
-  const wie = r => r.offen ? badge('offen','orange') : r.tage == null ? '<span class="neben">bezahlt</span>' : `${r.tage} Tage ${r.spaet ? badge('spät','rot') : ''}`;
-  const rechnungen = `<div class="karte liste">${listeKopf('Letzte Rechnungen','receipt', k.offen.length ? badge(`${k.offen.length} offen · ${eur(k.offenSumme)}`, k.ueberfaellig ? 'rot' : 'orange') : badge('nichts offen','gruen'))}
+  const offen = kOffen(k), wie = r => r.offen && !offen.some(o => o.nr === r.nr) ? '<span class="neben">bezahlt</span>' : r.offen ? badge('offen','orange') : r.tage == null ? '<span class="neben">bezahlt</span>' : `${r.tage} Tage ${r.spaet ? badge('spät','rot') : ''}`;
+  const rechnungen = `<div class="karte liste">${listeKopf('Letzte Rechnungen','receipt', offen.length ? badge(`${offen.length} offen`, kSpaet(offen).length ? 'rot' : 'orange') + ` <span class="klein">${geur(gSumme(offen, o => o.b))}</span>` : badge('nichts offen','gruen'))}
     <div class="tab-wrap"><table><thead><tr><th>Rechnung</th><th>vom</th><th class="r">Netto</th><th>bezahlt nach</th></tr></thead><tbody>`
-    + k.letzteRechnungen.map(r => `<tr><td><b>${esc(r.nr)}</b></td><td>${kdDatum(r.d)}</td><td class="r zahl-r">${eur(r.n)}</td><td>${wie(r)}</td></tr>`).join('') + '</tbody></table></div>'
-    + (k.offen.length ? `<div class="gruppe-titel"><span>Offene Rechnungen am ${esc(KD.skyStand)}</span></div>` + mitMehr(k.offen.map(o => `<div class="kd-datei" style="padding:4px 14px"><span><b>${esc(o.nr)}</b> vom ${kdDatum(o.d)}, fällig ${kdDatum(o.f)}</span><span class="zahl-r">${eur(o.b)}</span></div>`), 5) : '') + '</div>';
+    + k.letzteRechnungen.map(r => `<tr><td><b>${esc(r.nr)}</b></td><td>${kdDatum(r.d)}</td><td class="r zahl-r">${geur(r.n)}</td><td>${wie(r)}</td></tr>`).join('') + '</tbody></table></div>'
+    + (offen.length ? `<div class="gruppe-titel"><span>Offene Rechnungen am ${G ? kdDatum(G.stand) : esc(KD.skyStand)}</span></div>` + mitMehr(offen.map(o => `<div class="kd-datei" style="padding:4px 14px"><span><b>${esc(o.nr)}</b> vom ${kdDatum(o.d)}, fällig ${kdDatum(o.f)}</span><span class="zahl-r">${geur(o.b)}</span></div>`), 5) : '') + '</div>';
   const objekte = `<div class="karte liste">${listeKopf('Objekte und Reviere','building-2', k.objekte.length ? `<span class="neben klein">${reviere.length} ${reviere.length===1?'Revier':'Reviere'} · ${kdStd(aktivObj.reduce((s,o) => s + (Number(o.wstd)||0), 0))} Std./Woche</span>${unbesetzt ? ' '+badge(unbesetzt+' unbesetzt','rot') : ''}` : '')}`
     + (k.objekte.length ? k.objekte.map(o => `<div class="kd-obj"><b>${MM.adresse ? mmLink('kd', o.id, o.name) : esc(o.name)}</b> ${o.status==='aktiv' ? '' : badge('ehemalig'+(o.bis?' bis '+kdDatum(o.bis):''),'grau')}
         <span class="neben klein">· ${kdStd(o.wstd)} Std./Woche${o.ol ? ' · Objektleitung '+esc((KD.ol||{})[o.ol]||o.ol) : ''}</span>
@@ -1478,21 +1543,23 @@ function renderKundenblatt(nr){
         + `<div class="quelle" style="padding:8px 14px 10px">Öffnen am Büro-PC: ${esc(k.akte.pfad)}</div>`
       : `<div class="leer">${KD.aktenFehler && !Object.keys(KD.liste.find(x => x.akte)||{}).length ? esc(KD.aktenFehler) : 'Keine Akte mit dieser Kundennummer unter den aktiven Kunden auf Y:.'}</div>`) + '</div>';
   const angebote = `<div class="karte liste">${listeKopf('Angebote aus Sky','file-pen-line', badge(k.angeboteAnzahl+' insgesamt','grau'))}`
-    + (k.angebote.length ? `<div class="tab-wrap"><table><thead><tr><th>Angebot</th><th>vom</th><th class="r">Brutto</th></tr></thead><tbody>${k.angebote.map(o => `<tr><td><b>${esc(o.nr)}</b></td><td>${kdDatum(o.d)}</td><td class="r zahl-r">${o.b != null ? eur(o.b) : '–'}</td></tr>`).join('')}</tbody></table></div>`
+    + (k.angebote.length ? `<div class="tab-wrap"><table><thead><tr><th>Angebot</th><th>vom</th><th class="r">Brutto</th></tr></thead><tbody>${k.angebote.map(o => `<tr><td><b>${esc(o.nr)}</b></td><td>${kdDatum(o.d)}</td><td class="r zahl-r">${o.b != null ? geur(o.b) : '–'}</td></tr>`).join('')}</tbody></table></div>`
       : '<div class="leer">Kein Angebot in Sky.</div>') + '</div>';
   b.innerHTML = kopf + `<div class="kd-zwei"><div class="kd-haupt">${kpis}${objekte}<div class="gitter g2">${umsatz}${rechnungen}</div>${akte}${angebote}</div><aside class="kd-seite">${stamm}${kontakte}</aside></div>
     <p class="neben klein">Zahlungsdauer ist erst ab 2022 auswertbar (davor wurden Rechnungen gesammelt als bezahlt markiert). „Spät“ heißt: nach der Frist auf der Rechnung bezahlt; steht dort keine, gelten 21 Tage.
     Der Tag der Zahlung ist der Tag der Zuordnung in Sky, meist ein Tag nach dem Geldeingang.</p>`;
 }
-function kundenSeite(nr){
-  $('k-liste').hidden = !!nr; $('k-blatt').hidden = !nr; if(!nr) KK.nr = null;  
-  if(nr) renderKundenblatt(nr); else renderKundenListe();
+function kundenSeite(teil){
+  KF.alle = false; const reiter = !teil || KT.some(([id]) => id === teil);
+  KF.teil = !teil ? 'uebersicht' : reiter ? teil : 'liste'; if(reiter) KK.nr = null;  
+  renderKunden(reiter ? '' : teil);
 }
 function kundenStarten(){
-  $('k-suche').addEventListener('input', () => { kdAlle = false; renderKundenListe(); });
+  $('s-kunden').addEventListener('input', e => { if(e.target.id === 'k-suche'){ KF.wort[KF.teil] = e.target.value; KF.alle = false; kNurListe(); } });
+  $('s-kunden').addEventListener('change', e => { if(e.target.id === 'k-wahl'){ KF.wahl[KF.teil] = e.target.value; KF.alle = false; kNurListe(); } });
   $('s-kunden').addEventListener('click', e => {
-    const f = e.target.closest('[data-kf]'); if(f){ kdFilter = f.dataset.kf; kdAlle = false; return renderKundenListe(); }
-    if(e.target.closest('[data-kalle]')){ kdAlle = true; renderKundenListe(); }
+    const zu = e.target.closest('[data-kzu]'); if(zu){ const t = zu.dataset.kzu === 'still' ? 'liste' : 'objekte'; KF.wahl[t] = zu.dataset.kzu; KF.wort[t] = ''; }
+    if(e.target.closest('[data-kalle]')){ KF.alle = true; kNurListe(); }
     const kk = e.target.closest('[data-kk]'); if(!kk) return;
     if(kk.dataset.kk === 'weg') return kkLoeschen(kk.closest('form').dataset.id);
     KK.offen = kk.dataset.kk === 'neu' ? 'neu' : kk.dataset.kk === 'auf' ? kk.dataset.id : null; kkZeigen();
