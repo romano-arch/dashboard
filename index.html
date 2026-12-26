@@ -175,9 +175,9 @@ td.r,th.r{text-align:right}
 .gt-reiter a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--neben);font-weight:600;text-decoration:none;white-space:nowrap}
 .gt-reiter a:hover{color:var(--text)} .gt-reiter a.an{color:var(--text);border-bottom-color:var(--firma)}
 .gt-reiter .zahl{font-size:12px;background:var(--orange-h);color:var(--orange);border-radius:999px;padding:1px 8px}
-:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
-:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .g2>.geld-karte{margin-bottom:0}
-:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .g2>.geld-karte{margin-bottom:0}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
 .verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
 #g-saeulen,#g-saeulen2{position:relative} [data-gs]{fill:transparent;cursor:pointer;outline:none} [data-gs].an{fill:rgba(15,23,42,.06)}
 .gt-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;background:#fff;border:1px solid var(--rand);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;white-space:nowrap} .gt-tip[hidden]{display:none}
@@ -205,7 +205,7 @@ td.r,th.r{text-align:right}
   .gt-breit td.gt-kn{justify-content:stretch} .gt-breit td.gt-kn::before{content:none} .gt-breit td.gt-kn .aktion,.gt-breit td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
 }
 @media (max-width:767px){ .gt-t:not(.gt-karten):not(.gt-breit) :is(th,td){padding-left:5px;padding-right:5px} }
-@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb) .g2{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .g2{grid-template-columns:minmax(0,1fr)} }
 
 .wo-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px} .wo-nav .btn{min-height:34px;min-width:36px;justify-content:center}
 .wo-summe{padding:10px 14px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--neben);border-bottom:1px solid var(--rand)}
@@ -259,6 +259,7 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
 .v-kachel .was{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere} .v-kachel .unten{justify-content:flex-start} .v-kachel .ort.ganz{white-space:normal}
 .v-kachel .name a{color:inherit;text-decoration:none} .v-kachel .name a:hover{text-decoration:underline} div.v-kachel:hover{border-color:var(--rand);box-shadow:none} .v-kachel .badge{white-space:normal;text-align:left;max-width:100%} .v-titel{margin-top:22px} .v-schritte{list-style:none;margin:0;padding:0;font-size:12.5px;display:grid;gap:5px} .v-schritte li{display:flex;gap:8px;justify-content:space-between} .v-schritte .ok{color:#15803d;font-weight:600}
 .v-knopf{font:inherit;font-weight:500;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .v-knopf:hover{text-decoration:underline} .lg-karte li>span:last-child{flex:none}
+.v-tage{margin:0;font-size:12.5px;line-height:1.5} .v-tage b{display:block;font-weight:600}
 .v-tun{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0} .v-akt{margin:0;padding:0;list-style:none} .v-akt li{padding:8px 0;border-top:1px solid var(--rand);overflow-wrap:anywhere}
 .ob-kachel{position:relative} .ob-kachel .bild{background:var(--firma)} .ob-kachel.leer-rev .bild{background:#b91c1c}
 .ob-kachel .name a{color:inherit;text-decoration:none} .ob-kachel .name a::after{content:'';position:absolute;inset:0;border-radius:12px} .ob-kachel .name a:focus-visible{outline:none} .ob-kachel:focus-within{outline:2px solid var(--firma);outline-offset:2px}
@@ -423,10 +424,8 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
   <section class="seite" id="s-personal">
     <div class="kopf"><div><h1>Personal & Objekte</h1><p id="p-stand"></p></div>
       <div class="knopfleiste"><a class="btn btn-p" href="https://romano-arch.github.io/mitarbeiter-manager/" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Im MM bearbeiten</a></div></div>
-    <div class="gitter g4 abschnitt" id="p-kpi"></div>
-    <div class="abschnitt karte liste" id="p-ohne"></div>
-    <div class="abschnitt karte liste" id="p-nu"></div>
-    <div class="abschnitt karte liste" id="p-hinweise"></div>
+    <nav class="gt-reiter" id="p-reiter" aria-label="Bereiche der Seite Personal und Objekte"></nav>
+    <div id="p-inhalt"></div>
   </section>
 
   <!-- GELD (26.12.2026): Reiter über #geld/<reiter>; jede Karte nennt in data-gt, auf welchen Reitern sie steht. Beträge starten verdeckt. -->
@@ -1201,26 +1200,114 @@ function vertriebStarten(){
   });
 }
 
+const P = D.personal || null, PA = D.agenten.objekte || {}, PT = [['uebersicht','Übersicht'],['vertretung','Vertretung'],['mitarbeiter','Mitarbeiter'],['objekte','Objekte'],['nachunternehmer','Nachunternehmer']];
+const PF = {teil:'uebersicht', wort:{}, wahl:{vertretung:'', mitarbeiter:'', objekte:'', nachunternehmer:''}, alle:false};
+const pMA = new Map((P ? P.ma : []).map(m => [m.id, {...m, l:[], std:0}]));
+(P ? P.ob : []).forEach(o => o.rev.forEach(r => { const m = pMA.get(r.ma); if(m){ m.l.push({o, r}); m.std += r.std; } }));
+const pLeute = [...pMA.values()], pObj = P ? P.ob : [], pLeer = o => o.rev.filter(r => !r.ma).length;
+const pOL = k => !k ? 'ohne Objektleitung' : /^beide$/i.test((P && P.ol[k])||'') ? 'Beide Leitungen' : (P && P.ol[k]) || (KD.ol||{})[k] || k;
+const pLeiter = () => Object.keys(P ? P.ol : {}).filter(k => pLeute.some(m => m.ol === k));
+const pNeu = m => !!m.ein && m.ein >= gPlus(vHeute(),-60), pWeg = m => !!m.aus && m.aus < vHeute();
+const pKnoepfe = (l, basis) => '<div class="lg-knoepfe" role="group" aria-label="Auswahl">'+l.map(([id,t,f]) => '<button type="button" data-pwahl="'+esc(id)+'" aria-pressed="'+(PF.wahl[PF.teil] === id)+'"><span>'+esc(t)+'</span><span>'+basis.filter(f).length+'</span></button>').join('')+'</div>';
+const pFinde = (l, text) => { const w = (PF.wort[PF.teil]||'').trim(); return w ? l.filter(x => lWort(text(x), w)) : l; };
+const pGitter = (l, f, leer) => { const z = PF.alle ? l : l.slice(0,48); return l.length ? '<div class="kk-gitter">'+z.map(f).join('')+'</div>'+(l.length > z.length ? '<div class="karte" style="margin-top:12px;overflow:hidden"><button type="button" class="mehr-knopf" data-palle="1">Alle '+l.length+' anzeigen</button></div>' : '') : '<div class="karte leer">'+leer+'</div>'; };
+const pName = m => m.n.split(',').map(x => x.trim()).reverse().join(' ');
+const pOhneDaten = '<div class="karte leer">Diese Liste kommt aus dem MM und ist gerade nicht da.</div>';
+
+function pVertKachel(x){
+  return '<div class="kk-kachel v-kachel '+(x.nur_hinweis ? 'gelb' : 'rot')+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(x.name||'?'))+'</span><span class="name">'+mmMA(x.name)+'</span></span><span class="was">'+mmKD(x.objekt)+'</span><p class="v-tage"><b>Ohne Vertretung</b>'+esc(x.tage||'–')+(x.geplant ? '<b style="margin-top:6px">Kommt noch</b>'+esc(x.geplant) : '')+'</p><span class="unten">'+badge(x.nur_hinweis ? 'nur Hinweis' : 'prüfen', x.nur_hinweis ? 'gelb' : 'rot')+'<span class="neben klein">'+esc(pOL(x.ol))+'</span></span></div>';
+}
+function pVertretung(){
+  const basis = ohneVertretung(PA), ols = Object.keys(P ? P.ol : KD.ol||{}).filter(k => basis.some(x => x.ol === k)), w = PF.wahl.vertretung, l = basis.filter(x => !w || x.ol === w);
+  return pKnoepfe([['','Alle',() => true], ...ols.map(k => [k, pOL(k), x => x.ol === k])], basis)+vTitel('Abwesend ohne Vertretung', l.length+' Mitarbeiter in diesem Monat')+pGitter(l, pVertKachel, 'Alle Abwesenheiten haben eine Vertretung.')
+    + '<p class="gt-hinweis">Rot: prüfen, ob das Objekt gereinigt wurde. Gelb: Dort läuft die Vertretung oft auf Papier, im MM fehlt nur der Eintrag. Die Objektleitung trägt im MM nach.</p>';
+}
+function pMaKachel(m){
+  const o = [...new Set(m.l.map(x => x.o.n))], farbe = pWeg(m) ? 'rot' : !o.length ? 'grau' : '';
+  return '<button type="button" class="kk-kachel v-kachel '+farbe+'" data-pma="'+esc(m.id)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(pName(m)))+'</span><span class="name">'+esc(pName(m))+'</span></span><span class="was">'+(o.length ? esc(o.slice(0,3).join(', '))+(o.length > 3 ? ' und '+(o.length-3)+' weitere' : '') : 'keinem Objekt zugeteilt')+'</span><span class="ort">'+esc(pOL(m.ol))+'</span><span class="unten" style="justify-content:space-between"><b>'+(m.std ? kdStd(m.std)+' <span class="neben klein">Std./Woche</span>' : '')+'</b>'+(pWeg(m) ? badge('Austritt '+kdDatum(m.aus),'rot') : pNeu(m) ? badge('neu','gruen') : '')+'</span></button>';
+}
+function pMitarbeiter(){
+  if(!P) return pOhneDaten;
+  const basis = pFinde(pLeute, m => [m.n, pName(m), ...m.l.map(x => x.o.n+' '+x.o.adr)].join(' ')), w = PF.wahl.mitarbeiter, f = {neu:pNeu, ohne:m => !m.l.length, weg:pWeg}, l = basis.filter(m => !w || (f[w] ? f[w](m) : m.ol === w)).sort((a,b) => a.n.localeCompare(b.n,'de'));
+  return pKnoepfe([['','Alle',() => true], ...pLeiter().map(k => [k, pOL(k), m => m.ol === k]), ['neu','Neu seit 60 Tagen',pNeu], ['ohne','Ohne Objekt',f.ohne], ...(pLeute.some(pWeg) ? [['weg','Austritt prüfen',pWeg]] : [])], basis)+vTitel(w || PF.wort.mitarbeiter ? 'Gefunden' : 'Alle Mitarbeiter', l.length+' · '+kdStd(gSumme(l,m => m.std))+' Std. je Woche')+pGitter(l, pMaKachel, 'Kein Mitarbeiter gefunden.')
+    + '<p class="gt-hinweis">Planstunden aus dem MM, nur laufende Objekte. „Austritt prüfen“: Das Austrittsdatum ist vorbei, der Mitarbeiter steht aber noch als aktiv im MM.</p>';
+}
+function pObKachel(o){
+  const n = pLeer(o), wer = [...new Set(o.rev.map(r => pMA.get(r.ma)).filter(Boolean).map(m => m.n.split(',')[0]))];
+  return '<div class="kk-kachel ob-kachel'+(n || !o.rev.length ? ' leer-rev' : '')+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(o.n))+'</span><span class="name" title="'+esc(o.n)+'">'+(MM.adresse ? mmLink('kd',o.id,o.n) : esc(o.n))+'</span></span><span class="ort">'+(esc(o.adr)||'–')+'</span><span class="ort">'+(wer.length ? esc(wer.slice(0,3).join(', '))+(wer.length > 3 ? ' +'+(wer.length-3) : '') : 'niemand eingeteilt')+'</span><span class="ort">'+esc(pOL(o.ol))+(o.olAus ? ' *' : '')+' · '+o.rev.length+(o.rev.length === 1 ? ' Revier' : ' Reviere')+'</span><span class="unten"><b>'+kdStd(o.std)+' <span class="neben klein">Std./Woche</span></b>'+(n ? badge(n+' ohne Mitarbeiter','rot') : !o.rev.length ? badge('kein Revier','rot') : '')+'</span></div>';
+}
+function pObjekte(){
+  if(!P) return pOhneDaten;
+  const basis = pFinde(pObj, o => [o.n, o.adr, o.kd, ...o.rev.flatMap(r => [r.n, (pMA.get(r.ma)||{}).n])].join(' ')), w = PF.wahl.objekte, f = {leer:o => pLeer(o) > 0, kein:o => !o.rev.length, keine:o => !o.ol}, l = basis.filter(o => !w || (f[w] ? f[w](o) : o.ol === w)).sort((a,b) => b.std-a.std || a.n.localeCompare(b.n,'de'));
+  return pKnoepfe([['','Alle',() => true], ...Object.keys(P.ol).map(k => [k, pOL(k), o => o.ol === k]), ['keine','Ohne Objektleitung',f.keine], ['leer','Ohne Mitarbeiter',f.leer], ['kein','Ohne Revier',f.kein]], basis)+vTitel(w || PF.wort.objekte ? 'Gefunden' : 'Alle laufenden Objekte', l.length+(l.length === 1 ? ' Objekt' : ' Objekte')+' · '+kdStd(gSumme(l,o => o.std))+' Std. je Woche')+pGitter(l, pObKachel, 'Kein Objekt gefunden.')
+    + '<p class="gt-hinweis">* Die Objektleitung ist beim Objekt im MM leer. Angezeigt wird die Leitung der eingeteilten Mitarbeiter. Antippen öffnet das Objekt im MM.</p>';
+}
+const pGlatt = s => String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function pEinsaetze(){
+  const ag = nuTermine(PA).map(x => ({...x, iso:vIso(x.datum)})).filter(x => !x.iso || x.iso >= vHeute()), da = new Set();
+  const l = ((D.auftraege||{}).woche||[]).map((w,i) => ({...w, i})).filter(w => (w.bis||w.d) >= vHeute()).map(w => { const z = ag.find(x => !da.has(x) && x.iso === w.d && x.nu === w.nu && (pGlatt(x.titel).includes(pGlatt(w.titel)) || pGlatt(w.titel).includes(pGlatt(x.titel)))); if(z) da.add(z); return {...w, z:z ? z.zusage||'offen' : null}; });
+  ag.filter(x => !da.has(x)).forEach(x => l.push({d:x.iso, bis:x.iso, nu:x.nu, titel:x.titel, kunde:'', was:x.art||'', z:x.zusage||'offen', i:-1}));
+  return l.sort((a,b) => (a.d||'').localeCompare(b.d||''));
+}
+const pZusage = z => z === 'accepted' ? badge('zugesagt','gruen') : z === 'declined' ? badge('abgesagt','rot') : z ? badge('Zusage fehlt','rot') : '';
+function pNuKachel(w){
+  const fehlt = w.z && w.z !== 'accepted', t = w.d ? vTage(w.d) : null, inhalt = '<span class="oben"><span class="bild" aria-hidden="true">'+esc(w.d ? String(+w.d.slice(8,10))+'.' : '?')+'</span><span class="name">'+esc((w.kunde ? w.kunde+' · ' : '')+ohneBetrag(w.titel))+'</span></span>'+(w.was ? '<span class="was">'+esc(ohneBetrag(w.was))+'</span>' : '')+'<span class="ort">'+(w.d ? vTagKurz(w.d)+(w.bis && w.bis !== w.d ? ' bis '+vTagKurz(w.bis) : '') : 'ohne Datum')+(t != null && t >= 0 && t <= 14 ? ' · '+(t === 0 ? 'heute' : t === 1 ? 'morgen' : 'in '+t+' Tagen') : '')+'</span><span class="unten">'+badge(w.nu||'?','blau')+pZusage(w.z)+'</span>';
+  return w.i >= 0 ? '<button type="button" class="kk-kachel v-kachel '+(fehlt ? 'rot' : '')+'" data-pnu="'+w.i+'">'+inhalt+'</button>' : '<div class="kk-kachel v-kachel '+(fehlt ? 'rot' : '')+'">'+inhalt+'</div>';
+}
+function pNachunternehmer(){
+  const basis = pFinde(pEinsaetze(), w => [w.titel,w.kunde,w.was,w.nu].join(' ')), namen = [...new Set(basis.map(w => w.nu).filter(Boolean))].sort(), w0 = PF.wahl.nachunternehmer, bald = gPlus(vHeute(),7), f = {bald:w => w.d && w.d <= bald, offen:w => !!w.z && w.z !== 'accepted'}, l = basis.filter(w => !w0 || (f[w0] ? f[w0](w) : w.nu === w0));
+  return pKnoepfe([['','Alle',() => true], ['bald','Nächste 7 Tage',f.bald], ['offen','Zusage fehlt',f.offen], ...namen.map(n => [n, n, w => w.nu === n])], basis)+vTitel('Geplante Einsätze', l.length+(l.length === 1 ? ' Termin' : ' Termine')+', nächster zuerst')+pGitter(l, pNuKachel, 'Kein Termin in dieser Auswahl.')
+    + '<p class="gt-hinweis">Termine aus dem Google-Kalender. Ob zugesagt ist, prüft der Agent nur für die nächsten 7 Tage.</p>';
+}
+function pUebersicht(){
+  const ov = ohneVertretung(PA), rot = ov.filter(x => !x.nur_hinweis), z = PA.zahlen||{}, leer = pObj.filter(pLeer), nLeer = gSumme(leer,pLeer), ein = pEinsaetze(), offen = ein.filter(w => w.z && w.z !== 'accepted'), std = gSumme(pObj,o => o.std), weg = pLeute.filter(pWeg), oh = pLeute.filter(m => !m.l.length).length;
+  const farbe = ['#0b2a5b','#0369a1','#b45309'], wa = PA.wartet_auf_romano||[], hi = PA.hinweise||[];
+  const leit = (k,i) => { const m = pLeute.filter(x => x.ol === k), o = pObj.filter(x => x.ol === k), v = ov.filter(x => x.ol === k), lr = gSumme(o,pLeer);
+    return '<div class="karte lg-karte" style="--lg:'+farbe[i%3]+'"><h2>'+esc(pOL(k))+'</h2><span class="neben klein">Objektleitung</span><div class="zahlen"><b>'+m.length+'</b><span>Mitarbeiter</span></div><ul>'
+      + '<li><a href="#personal/objekte" data-pzu="objekte|'+esc(k)+'">Objekte</a><span>'+o.length+'</span></li><li><span>Std. je Woche, ihre Mitarbeiter</span><span>'+kdStd(gSumme(m,x => x.std))+'</span></li><li><a href="#personal/vertretung" data-pzu="vertretung|'+esc(k)+'">Ohne Vertretung</a><span>'+(v.length ? badge(v.length, v.some(x => !x.nur_hinweis) ? 'rot' : 'gelb') : '0')+'</span></li><li><span>Reviere ohne Mitarbeiter</span><span>'+(lr ? badge(lr,'rot') : '0')+'</span></li></ul><div class="fussz"><a class="mm-link" href="#personal/mitarbeiter" data-pzu="mitarbeiter|'+esc(k)+'">Mitarbeiter ansehen</a></div></div>'; };
+  return '<div class="gitter g4 abschnitt">'+gKpi('Mitarbeiter', P ? pLeute.length : z.mitarbeiter_aktiv ?? '–', P ? '<a class="mm-link" href="#personal/mitarbeiter" data-pzu="mitarbeiter|ohne">'+oh+' ohne Objekt</a>' : 'laut MM') + gKpi('Laufende Objekte', P ? pObj.length : z.objekte_aktiv ?? '–', P ? kdStd(std)+' Std. je Woche' : 'laut MM')
+    + gKpi('Ohne Vertretung', PA.lauf ? ov.length : '–', '<a class="mm-link" href="#personal/vertretung" data-pzu="vertretung|">'+rot.length+' davon prüfen</a>') + gKpi('Reviere ohne Mitarbeiter', P ? nLeer : '–', P ? '<a class="mm-link" href="#personal/objekte" data-pzu="objekte|leer">in '+leer.length+' Objekten</a>' : 'laut MM')+'</div>'
+    + (weg.length ? '<div class="abschnitt karte" style="padding:12px 14px">'+badge('prüfen','rot')+' <a class="mm-link" href="#personal/mitarbeiter" data-pzu="mitarbeiter|weg">'+weg.length+' Mitarbeiter mit abgelaufenem Austrittsdatum, im MM noch als aktiv geführt</a></div>' : '')
+    + '<div class="abschnitt lg-karten">'+pLeiter().map(leit).join('')+'<div class="karte lg-karte" style="--lg:#0f766e"><h2>Nachunternehmer</h2><span class="neben klein">nächste Einsätze</span><div class="zahlen"><b>'+ein.length+'</b><span>'+(offen.length ? badge(offen.length+(offen.length === 1 ? ' Zusage fehlt' : ' Zusagen fehlen'),'rot') : 'geplant')+'</span></div><ul>'+ein.slice(0,4).map(w => '<li><a href="#personal/nachunternehmer" data-pzu="nachunternehmer|">'+esc(w.nu+': '+ohneBetrag(w.titel))+'</a><span>'+(w.d ? vTagKurz(w.d) : '')+'</span></li>').join('')+'</ul><div class="fussz"><a class="mm-link" href="#personal/nachunternehmer" data-pzu="nachunternehmer|">Alle '+ein.length+' ansehen</a></div></div></div>'
+    + '<div class="abschnitt karte liste">'+listeKopf('Wartet auf dich','hand',badge(wa.length,'orange'))+(mitMehr(wa.map(x => zeile(mmText(ohneBetrag(x.titel)), mmText(ohneBetrag(x.was)), fristBadge(x.frist)||badge('prüfen','orange'))),6) || '<div class="leer">Nichts offen.</div>')+'</div>'
+    + '<div class="abschnitt karte liste">'+listeKopf('Hinweise','info',badge(hi.length,'grau'))+(mitMehr(hi.map(x => zeile(mmText(ohneBetrag(x.titel)), mmText(ohneBetrag(x.was)), badge(x.art,'grau'))),4) || '<div class="leer">Keine Hinweise.</div>')+'</div>';
+}
+function pMaFenster(id){
+  const m = pMA.get(id); if(!m) return;
+  const v = ohneVertretung(PA).filter(x => x.name === m.n), z = [['Objektleitung',pOL(m.ol)],['Eintritt',kdDatum(m.ein)],['Austritt',kdDatum(m.aus)],['Planstunden',m.std ? kdStd(m.std)+' je Woche' : '']].filter(x => x[1] && x[1] !== '–');
+  $('f-ikon').innerHTML = ikon('users'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = pName(m); $('f-reiter').innerHTML = '';
+  $('f-inhalt').innerHTML = '<div style="padding:16px">'+(pWeg(m) ? '<p style="margin:0 0 12px">'+badge('Austritt vorbei, im MM noch aktiv','rot')+'</p>' : '')+'<table>'+z.map(([a,b]) => '<tr><td class="neben">'+a+'</td><td>'+esc(b)+'</td></tr>').join('')+'</table>'
+    + v.map(x => '<p style="margin:12px 0 0"><b>Ohne Vertretung:</b> '+esc(x.objekt)+', '+esc(x.tage)+(x.geplant ? '. Kommt noch: '+esc(x.geplant) : '')+'</p>').join('')
+    + '<div class="v-tun"><a class="btn btn-p" href="'+esc(MM.adresse||ZIELE.MM[1])+'?ma='+encodeURIComponent(m.id)+'" target="_blank" rel="noopener">Im MM öffnen</a></div>'
+    + '<h2>Objekte</h2>'+(m.l.length ? '<ul class="v-akt">'+[...m.l].sort((a,b) => b.r.std-a.r.std).map(({o,r}) => '<li><b>'+(MM.adresse ? mmLink('kd',o.id,o.n) : esc(o.n))+'</b>'+(r.n ? ' · '+esc(r.n) : '')+'<br><span class="neben">'+(o.adr ? esc(o.adr)+' · ' : '')+kdStd(r.std)+' Std. je Woche</span></li>').join('')+'</ul>' : '<p class="neben">Keinem laufenden Objekt zugeteilt.</p>')+'</div>';
+  $('schleier').classList.add('an');
+}
+function pNuFenster(i){
+  const w = pEinsaetze().find(x => x.i === i); if(!w) return;
+  $('f-ikon').innerHTML = ikon('calendar-days'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = ohneBetrag(w.titel); $('f-reiter').innerHTML = '';
+  $('f-inhalt').innerHTML = '<div style="padding:16px"><p style="margin:0 0 12px">'+badge(w.nu,'blau')+' '+pZusage(w.z)+' '+vTagKurz(w.d)+(w.bis !== w.d ? ' bis '+vTagKurz(w.bis) : '')+'</p>'+(w.hinweis ? '<p>'+esc(ohneBetrag(w.hinweis))+'</p>' : '')+'<p style="margin:0;overflow-wrap:anywhere">'+String(w.text||w.was||'').split('<br>').map(x => esc(ohneBetrag(x))).join('<br>')+'</p><div class="v-tun"><a class="btn btn-o" href="'+ZIELE.Kalender[1]+'" target="_blank" rel="noopener">Kalender öffnen</a></div></div>';
+  $('schleier').classList.add('an');
+}
+const P_TEILE = {uebersicht:pUebersicht, vertretung:pVertretung, mitarbeiter:pMitarbeiter, objekte:pObjekte, nachunternehmer:pNachunternehmer}, P_SUCHE = {mitarbeiter:'Name oder Objekt', objekte:'Objekt, Ort oder Mitarbeiter', nachunternehmer:'Objekt, Straße oder Nachunternehmer'};
+const pNurListe = () => { $('p-liste').innerHTML = P_TEILE[PF.teil](); };
 function renderPersonal(){
-  const o = A('objekte'); if(!o){ $('s-personal').insertAdjacentHTML('beforeend','<div class="leer">Kein Ergebnis des Objekte-Agenten.</div>'); return; }
-  const z = o.zahlen||{}, p = o.personal||{};
-  $('p-stand').textContent = 'Stand Objekte-Agent ' + o.lauf + (p.quelle?' · '+p.quelle:'');
-  $('p-kpi').innerHTML = kpi('Objekte aktiv', z.objekte_aktiv, 'laut MM', 'building-2')
-    + kpi('Mitarbeiter aktiv', z.mitarbeiter_aktiv, 'eigenes Personal (MM)', 'users')
-    + kpi('Abwesend ohne Vertretung', z.abwesend_ohne_vertretung, 'prüfen, ob gereinigt wurde', 'user-x')
-    + kpi('Nachunternehmer-Termine', z.nu_termine_7_tage, `${z.nu_ohne_zusage} noch ohne Zusage`, 'truck');
-  $('p-ohne').innerHTML = listeKopf('Abwesend ohne Vertretung','user-x', '<span class="neben klein">Objektleitung trägt im MM nach · Name oder Objekt anklicken öffnet den Eintrag im MM</span>')
-    + `<div class="tab-wrap"><table><thead><tr><th>Mitarbeiter</th><th>OL</th><th>Objekt</th><th>Tage ohne Vertretung</th><th class="nur-gross">noch geplant</th></tr></thead><tbody>`
-    + ohneVertretung(o).map(x=>`<tr><td><b>${mmMA(x.name)}</b>${x.nur_hinweis?' '+badge('nur Hinweis','grau'):''}</td><td>${esc(x.ol)}</td><td>${mmKD(x.objekt)}</td><td>${esc(x.tage)}</td><td class="neben nur-gross">${esc(x.geplant||'–')}</td></tr>`).join('')
-    + '</tbody></table></div>';
-  const zus = s => s==='accepted'?badge('zugesagt','gruen'):s==='declined'?badge('abgesagt','rot'):badge('offen','gelb');
-  $('p-nu').innerHTML = listeKopf('Nachunternehmer · nächste Tage','truck', '<span class="neben klein">aus dem Google-Kalender</span>')
-    + `<div class="tab-wrap"><table><thead><tr><th>Datum</th><th>NU</th><th>Auftrag</th><th class="nur-gross">Art</th><th>Zusage</th></tr></thead><tbody>`
-    + nuTermine(o).map(x=>`<tr><td style="white-space:nowrap">${esc(x.datum)}</td><td>${esc(x.nu)}</td><td>${esc(x.titel)}</td><td class="neben nur-gross">${esc(x.art)}</td><td>${zus(x.zusage)}</td></tr>`).join('')
-    + '</tbody></table></div>';
-  $('p-hinweise').innerHTML = listeKopf('Hinweise','info')
-    + mitMehr([...(o.wartet_auf_romano||[]).map(x=>zeile(mmText(x.titel), mmText(x.was), fristBadge(x.frist)||badge('prüfen','orange'))),
-               ...(o.hinweise||[]).map(x=>zeile(mmText(x.titel), mmText(x.was), badge(x.art,'grau')))], 6);
+  const alt = P && P.stand ? (new Date()-new Date(P.stand))/864e5 : 0;
+  $('p-stand').innerHTML = (P ? 'MM-Stand '+new Date(P.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+(alt > 4 ? ' '+badge('alt: MM einmal öffnen','rot') : '') : 'Mitarbeiterliste fehlt, es gelten die Listen des Objekte-Agenten')+(PA.lauf ? ' · Objekte-Agent '+esc(kdDatum(vIso(PA.lauf))+', '+String(PA.lauf).slice(11,16)) : ' · Objekte-Agent ohne Ergebnis');
+  $('p-reiter').innerHTML = PT.map(([id,t]) => '<a href="#personal/'+id+'" class="'+(id === PF.teil ? 'an' : '')+'"'+(id === PF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
+  const an = $('p-reiter').querySelector('.an'); if(an && an.offsetParent) $('p-reiter').scrollLeft = an.offsetLeft-40;
+  const su = P_SUCHE[PF.teil]; $('p-inhalt').innerHTML = (su ? '<div class="kd-leiste"><input type="search" class="lf-suche" id="p-suche" placeholder="'+su+'" aria-label="'+su+'" autocomplete="off" value="'+esc(PF.wort[PF.teil]||'')+'"></div>' : '')+'<div id="p-liste"></div>'; pNurListe();
+}
+function personalSeite(teil){ PF.alle = false; PF.teil = PT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderPersonal(); }
+function personalStarten(){
+  const s = $('s-personal');
+  s.addEventListener('input', e => { if(e.target.id === 'p-suche'){ PF.wort[PF.teil] = e.target.value; PF.alle = false; pNurListe(); } });
+  s.addEventListener('click', e => {
+    const zu = e.target.closest('[data-pzu]'); if(zu){ const [t,w] = zu.dataset.pzu.split('|'); PF.wahl[t] = w; PF.wort[t] = ''; return; }
+    const m = e.target.closest('[data-pma]'); if(m) return pMaFenster(m.dataset.pma);
+    const u = e.target.closest('[data-pnu]'); if(u) return pNuFenster(+u.dataset.pnu);
+    const w = e.target.closest('[data-pwahl]'); if(w){ const x = w.dataset.pwahl; PF.wahl[PF.teil] = x; PF.alle = false; pNurListe(); const neu = [...s.querySelectorAll('[data-pwahl]')].find(b => b.dataset.pwahl === x); if(neu) neu.focus(); return; }
+    if(e.target.closest('[data-palle]')){ PF.alle = true; pNurListe(); }
+  });
 }
 
 const G = D.geld || null, GT = [['uebersicht','Übersicht'],['posten','Offene Posten'],['mahnwesen','Mahnwesen'],['freigaben','Freigaben'],['bank','Bank'],['umsatz','Umsatz und BWA'],['einsaetze','Einsätze']];
@@ -1781,6 +1868,7 @@ function seite(){
   if(!$('s-'+s)) { location.hash = 'uebersicht'; return; }
   if(s==='geld') geldTeil(teil);
   if(s==='vertrieb') vertriebSeite(teil);
+  if(s==='personal') personalSeite(teil);
   if(s==='lieferanten') liefSeite(teil, teil2);
   if(s==='winter'){ const r=$('winter-rahmen'); if(!r.src) r.src=r.dataset.src; }
   window.scrollTo(0,0);
@@ -1790,12 +1878,12 @@ function start(){
   $('gruss').textContent = (std<11?'Guten Morgen':std<18?'Guten Tag':'Guten Abend') + ', Romano';
   $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Seite erzeugt um ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   $('fuss').innerHTML = `Erzeugt ${heute.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}`;
-  renderWarnband(); renderBesuch(); renderNeu(); renderAgenten(); arbeitStarten(); renderPersonal(); renderGeld();
+  renderWarnband(); renderBesuch(); renderNeu(); renderAgenten(); arbeitStarten(); renderGeld();
   const v=A('angebote'), o=A('objekte'), b=A('buchhaltung');
   $('nz-vertrieb').textContent = v? n(v.wartet_auf_romano) : '';
   $('nz-personal').textContent = o? n(o.wartet_auf_romano) : '';
   $('nz-geld').textContent = b? n(b.wartet_auf_romano) : '';
-  kundenStarten(); geldStarten(); liefStarten(); vertriebStarten();
+  kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
 }
