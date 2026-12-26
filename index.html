@@ -188,6 +188,7 @@ td.r,th.r{text-align:right}
 .gt-st{display:inline-block;border:1px solid var(--rand);border-radius:7px;padding:4px 9px;font-size:12.5px;white-space:nowrap;color:var(--neben)}
 .gt-st.raus{background:var(--gruen-h);border-color:#a7f3d0;color:#065f46} .gt-st.jetzt{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600} .gt-st.ruht{background:var(--gelb-h);border-color:#fde68a;color:#854d0e;white-space:normal}
 .gt-t td small{white-space:nowrap}
+.gt-bank td{overflow-wrap:anywhere} .gt-bank td:first-child,.gt-bank td.r{white-space:nowrap;overflow-wrap:normal}
 .gt-hinweis{margin:10px 0 0;font-size:12.5px;color:var(--neben)} .gt-knoepfe{display:flex;gap:8px;justify-content:flex-end}
 @media (max-width:767px){
   .gt-karten thead{display:none} .gt-karten tr{display:block;padding:12px 0;border-bottom:1px solid var(--rand)} .gt-karten tr:last-child{border-bottom:0}
@@ -416,6 +417,8 @@ td.r,th.r{text-align:right}
     <div class="abschnitt karte liste" id="g-frei" data-gt="freigaben"></div>
     <div class="abschnitt karte liste" id="g-eingang" data-gt="freigaben"></div>
     <div class="abschnitt karte liste" id="g-fristen" data-gt="freigaben"></div>
+    <div class="gitter g3 abschnitt" id="g-bankkpi" data-gt="bank"></div>
+    <div class="abschnitt karte liste" id="g-bank" data-gt="bank"></div>
     <div class="gitter g4 abschnitt" id="g-umsatzkpi" data-gt="umsatz"></div>
     <div class="abschnitt karte geld-karte" id="g-saeulen2" data-gt="umsatz"></div>
     <div class="gitter g2 abschnitt" data-gt="umsatz"><div class="karte geld-karte" id="g-bwa"></div><div class="karte geld-karte" id="g-kunden"></div></div>
@@ -1123,9 +1126,9 @@ function renderPersonal(){
                ...(o.hinweise||[]).map(x=>zeile(mmText(x.titel), mmText(x.was), badge(x.art,'grau')))], 6);
 }
 
-const G = D.geld || null, GT = [['uebersicht','Übersicht'],['posten','Offene Posten'],['mahnwesen','Mahnwesen'],['freigaben','Freigaben'],['umsatz','Umsatz und BWA'],['einsaetze','Einsätze']];
+const G = D.geld || null, GT = [['uebersicht','Übersicht'],['posten','Offene Posten'],['mahnwesen','Mahnwesen'],['freigaben','Freigaben'],['bank','Bank'],['umsatz','Umsatz und BWA'],['einsaetze','Einsätze']];
 const MAHN_TAGE = [7, 14, 14], MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-let gTeil = 'uebersicht', gVerdeckt = true, gMonat = '', gAlle = false;
+let gBankAlle = false, gTeil = 'uebersicht', gVerdeckt = true, gMonat = '', gAlle = false;
 const gb = t => '<span class="gb">'+t+'</span>', geur = n => gb(eur(n)), g0 = n => gb((Number(n)||0).toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}));
 const gText = s => esc(s).replace(/\d[\d.]*(?:,\d{1,2})?\s?(?:€|EUR|Euro)/g, x => gb(x));
 const gPlus = (iso, n) => { const [j,m,t] = iso.split('-').map(Number); return isoTag(new Date(j, m-1, t+n)); };
@@ -1200,6 +1203,16 @@ function renderGUmsatz(){
   const max = Math.max(1, ...G.kunden.map(k => k.u));
   $('g-kunden').innerHTML = '<h2>Größte Kunden '+esc(G.kundenJahr)+' <small>netto, bis '+gKurz(G.kundenStand)+'</small></h2><div class="tab-wrap"><table class="gt-t"><tbody>'+G.kunden.map(k => '<tr><td>'+(k.kd ? '<a class="mm-link" href="#kunden/'+encodeURIComponent(k.kd)+'">'+esc(k.name)+'</a>' : esc(k.name))+'</td><td class="nur-gross" style="width:32%"><div class="gt-anteil"><div style="width:'+k.u/max*100+'%"></div></div></td><td class="r"><b>'+g0(k.u)+'</b></td></tr>').join('')+'</tbody></table></div>';
 }
+function renderGBank(){
+  const l = G.bankUmsaetze||[], zeig = gBankAlle ? l : l.slice(0,20), t = G.bankUmsatzStand ? gTage(G.bankUmsatzStand.slice(0,10)) : 0;
+  const ein = l.filter(u => u.betrag > 0), aus = l.filter(u => u.betrag < 0), zeit = l.length ? gKurz(l[l.length-1].d)+' bis '+gKurz(l[0].d) : '';
+  $('g-bankkpi').innerHTML = gKpi('Kontostand', geur(G.bank), 'laut '+(G.bankQuelle||'Sky')+', '+gKurz(G.bankStand)+' '+G.bankStand.slice(11,16)+' Uhr') + gKpi('Eingänge', geur(gSumme(ein, u => u.betrag)), ein.length+' Buchungen, '+zeit) + gKpi('Ausgänge', geur(gSumme(aus, u => u.betrag)), aus.length+' Buchungen, '+zeit);
+  $('g-bank').innerHTML = gKopf('Letzte Kontobewegungen', G.bankUmsatzStand ? 'abgelesen am '+kdDatum(G.bankUmsatzStand)+(t >= 4 ? ' '+badge(t+' Tage alt','rot') : '') : '')
+    + (l.length ? '<div class="tab-wrap"><table class="gt-t gt-bank"><thead><tr><th>Datum</th><th>Von / an</th><th class="nur-gross">Zweck</th><th class="r">Betrag</th></tr></thead><tbody>'
+      + zeig.map(u => '<tr><td>'+gKurz(u.d)+'</td><td>'+(u.name ? '<b>'+esc(u.name)+'</b>' : '<span class="neben">'+(u.betrag < 0 ? 'Lohn, Privat oder Sammelzahlung' : 'Eingang ohne Angabe')+'</span>')+'</td><td class="nur-gross neben">'+esc(u.zweck||'').replace(/\d[\d.]*,\d{1,3}(?!\d)(?:\s?(?:€|EUR))?/g, gb)+'</td><td class="r">'+(u.betrag > 0 ? '<b class="gt-auf">'+gb('+'+eur(u.betrag))+'</b>' : '<b>'+geur(u.betrag)+'</b>')+'</td></tr>').join('')
+      + '</tbody></table></div>' + (l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-gbank="1">Alle '+l.length+' anzeigen</button>' : '')
+    : '<div class="leer">Noch keine Kontobewegungen abgelesen.</div>') + '<p class="gt-hinweis" style="padding:0 14px 12px">Kommt nicht von selbst: Die Umsätze werden auf Zuruf in Lexware abgelesen. Lohn und Privates stehen ohne Namen.</p>';
+}
 const gFreiKey = x => 'freigabe:'+normT((x.lieferant||'')+' '+(x.nr||(x.betrag??'')+' '+(x.faellig||'')));
 const gFreiAufgabe = x => DB.rows.find(r => r.bezug === gFreiKey(x) && r.status !== 'verworfen');
 function renderGFrei(){
@@ -1225,15 +1238,15 @@ function renderGeldKopf(){
   if(!G){ $('g-kpi').innerHTML = gKpi('Offene Posten','–','Keine Daten aus Sky') + gKpi('Zur Freigabe', geur(summe(frei)), frei.length+' Rechnung(en)'); return; }
   const ue = gUeber(), offen = gSumme(G.posten, p => p.offen), us = gSumme(ue, p => p.offen);
   $('g-kpi').innerHTML = gKpi('Offene Posten gesamt', g0(offen), G.posten.filter(p => p.offen > 0).length+' Kundenrechnungen, brutto') + gKpi('Davon überfällig', '<span class="gt-ab">'+g0(us)+'</span>', ue.length+' Rechnungen, '+g0(offen-us)+' noch nicht fällig')
-    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')) + gKpi('Bankkonto', g0(G.bank), 'laut Sky, '+gKurz(G.bankStand)+' '+G.bankStand.slice(11,16)+' Uhr');
+    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')) + gKpi('Bankkonto', g0(G.bank), 'laut '+(G.bankQuelle||'Sky')+', '+gKurz(G.bankStand)+' '+G.bankStand.slice(11,16)+' Uhr'+((G.bankUmsaetze||[]).length ? ' · <a class="mm-link" href="#geld/bank">Umsätze</a>' : ''));
 }
 function geldTeil(teil){ gTeil = GT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderGeldKopf(); if(G) renderGMahn(); renderGFrei(); }
 function renderGeld(){
   const b = A('buchhaltung') || {};
   const gStand = (name, s) => name+' '+kdDatum(s)+', '+s.slice(11,16)+' Uhr'+(gTage(s.slice(0,10)) >= 4 ? ' '+badge(gTage(s.slice(0,10))+' Tage alt, Zahlungen seitdem fehlen','rot') : '');
   $('g-stand').innerHTML = (G ? 'Stand: '+gStand('Sky', G.skyStand)+' · '+(G.lexStand ? gStand('Lexware', G.lexStand) : 'Lexware fehlt')+(G.lexFehler ? ' '+badge('Lexware zuletzt nicht erreicht','rot') : '') : 'Keine Daten aus Sky in diesem Stand')+' · Eingangsrechnungen vom '+esc(b.lauf ? kdDatum(b.lauf)+' '+b.lauf.slice(11,16)+' Uhr' : '–');
-  if(G){ renderGPosten(); renderGUmsatz(); }
-  else ['g-monate','g-monate2','g-saeulen','g-saeulen2','g-bwa','g-kunden','g-posten','g-mahn'].forEach(id => { $(id).innerHTML = '<div class="leer">Keine Daten aus Sky in diesem Stand.</div>'; });
+  if(G){ renderGPosten(); renderGUmsatz(); renderGBank(); }
+  else ['g-monate','g-monate2','g-saeulen','g-saeulen2','g-bwa','g-kunden','g-posten','g-mahn','g-bank'].forEach(id => { $(id).innerHTML = '<div class="leer">Keine Daten aus Sky in diesem Stand.</div>'; });
   geldTeil(gTeil);
   const nrTeil = x => x.nr ? ' <span class="neben">· '+esc(x.nr)+'</span>' : '';
   const belege = (b.belege_fehlen||[]).map(x=>zeile(esc(x.lieferant)+nrTeil(x), [gText(x.was||''), x.konto?'eingegangen in '+esc(x.konto):'', esc(x.datum||'')].filter(Boolean).join(' · '), (x.betrag != null ? '<b style="margin-right:8px">'+geur(x.betrag)+'</b>' : '')+badge('Beleg fehlt','gelb')));
@@ -1252,6 +1265,7 @@ function geldStarten(){
   $('s-geld').addEventListener('click', e => {
     const m = e.target.closest('[data-gmonat]'), f = e.target.closest('[data-gfrei],[data-gklaer]');
     if(m){ gMonat = m.dataset.gmonat; gAlle = !!gMonat; renderGPosten(); if(gTeil !== 'posten') location.hash = 'geld/posten'; else $('g-posten').scrollIntoView({block:'start'}); }
+    else if(e.target.closest('[data-gbank]')){ gBankAlle = true; renderGBank(); }
     else if(e.target.closest('[data-galle]')){ gAlle = true; renderGPosten(); }
     else if(f){ const kl = 'gklaer' in f.dataset; f.disabled = true; gFreigeben(+(kl ? f.dataset.gklaer : f.dataset.gfrei), kl).finally(() => { f.disabled = false; }); }
   });
