@@ -241,6 +241,21 @@ td.r,th.r{text-align:right}
 .gt-ein td{overflow-wrap:anywhere} .gt-ein td:first-child,.gt-ein td.r{overflow-wrap:normal}
 .gt-ein td:nth-child(2) small{word-break:break-word}
 .gt-bal{height:10px;min-width:2px;border-radius:0 5px 5px 0;background:#2563eb} .gt-t td a.lf-name{font-weight:600;color:var(--firma);text-underline-offset:3px}
+.kk-titel{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin:4px 2px 12px} .kk-titel h2{margin:0}
+.kk-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kk-kachel{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;background:var(--card);border:1px solid var(--rand);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .12s,box-shadow .12s}
+.kk-kachel:hover{border-color:var(--firma);box-shadow:0 2px 10px rgba(15,23,42,.08)} .kk-kachel:focus-visible{outline:2px solid var(--firma);outline-offset:2px} .kk-kachel:active{background:#f8fafc}
+.kk-kachel .oben{display:flex;gap:10px;align-items:center;min-width:0} .kk-kachel .bild{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.kk-kachel.ehem .bild{background:#94a3b8} .kk-kachel .name{min-width:0;font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.lg-U{--lg:#0b2a5b} .lg-G{--lg:#0369a1} .lg-B{--lg:#b45309} .lg-W{--lg:#0f766e} .lg-S{--lg:#64748b} .kk-kachel .bild,.lg-punkt{background:var(--lg,#64748b)}
+.lg-punkt{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.lg-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px} .lg-knoepfe button{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rand);border-radius:10px;background:var(--card);font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer} .lg-knoepfe button span:last-child{font-weight:400;color:var(--neben)}
+.lg-knoepfe button[aria-pressed=true]{border-color:var(--firma);background:var(--firma);color:#fff} .lg-knoepfe button[aria-pressed=true] span:last-child{color:#dbe4f3} .lg-knoepfe button:focus-visible{outline:2px solid var(--firma);outline-offset:2px}
+.lg-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} .lg-karte{padding:16px;border-top:3px solid var(--lg);display:flex;flex-direction:column;gap:4px;min-width:0} .lg-karte h2{font-size:15px;margin:0} .lg-karte .zahlen{display:flex;gap:10px;align-items:baseline;justify-content:space-between} .lg-karte .zahlen b{font-size:26px;letter-spacing:-.02em}
+.lg-karte ul{list-style:none;margin:8px 0 6px;padding:0;font-size:13.5px} .lg-karte li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--rand)} .lg-karte li a:hover{text-decoration:underline} .lg-karte li a{color:inherit;text-decoration:none;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .lg-karte .fussz{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 14px}
+.lg-klein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:1023px){ .lg-karten{grid-template-columns:repeat(2,minmax(0,1fr))} } @media (max-width:639px){ .lg-karten,.lg-klein{grid-template-columns:minmax(0,1fr)} }
+.kk-kachel .ort{font-size:12.5px;color:var(--neben);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .kk-kachel .unten{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:auto} .kk-kachel .unten b{font-size:15px}
 .kd-kopf p{margin:4px 0 0;color:var(--neben)}
 .balkenzeile{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:6px 14px;font-size:13px}
 .balken{height:10px;border-radius:5px;background:var(--grau-h);overflow:hidden}
@@ -301,6 +316,7 @@ td.r,th.r{text-align:right}
   .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
   .kd-leiste .lf-wahl{flex:1 1 100%}
   .gt-ein .badge{white-space:normal}
+  .kk-gitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .kk-kachel{padding:11px;gap:8px} .kk-kachel .oben{flex-direction:column;align-items:flex-start;gap:8px} .kk-kachel .name{font-size:13.5px}
   .nav.acht a{padding:6px 2px;font-size:10.5px}
   .nav a .zahl{position:absolute;top:2px;left:50%;margin-left:8px;font-size:10px;padding:0 5px;line-height:15px}
   .nav a{position:relative}
@@ -1351,12 +1367,14 @@ function kdAmpel(k){
   return {farbe: q < 0.1 ? 'gruen' : q < 0.5 ? 'gelb' : 'rot', text: q < 0.1 ? 'zahlt pünktlich' : q < 0.5 ? 'zahlt teils spät' : 'zahlt meist spät', n, sp, tage, zeit: neu ? 'letzte 12 Monate' : 'seit 2022'};
 }
 const KT = [['uebersicht','Übersicht'],['liste','Alle Kunden'],['objekte','Objekte'],['zahlungen','Zahlungen'],['ansprechpartner','Ansprechpartner']];
-const KF = {teil:'uebersicht', wort:{}, wahl:{liste:'aktiv', objekte:'', zahlungen:'spaet'}, alle:false, ap:null};
+const KF = {teil:'uebersicht', wort:{}, sort:'gross', lg:'', wahl:{liste:'aktiv', objekte:'', zahlungen:'spaet'}, alle:false, ap:null};
 const kLink = k => '<a class="lf-name" href="#kunden/'+encodeURIComponent(k.nr)+'">'+esc(k.name)+'</a>';
 const kSum = (k, j, bis) => gSumme(Array.from({length:bis}, (_,i) => (k.m||{})[gM(j,i+1)]||0), x => x);
 const kZeit = () => { if(G) return gUmsatz(); const [,m,j] = KD.skyStand.split('.').map(Number); return m > 1 ? {j, m:m-1} : {j:j-1, m:12}; };
 const kOffen = k => G ? G.posten.filter(p => p.kd === k.nr).map(p => ({nr:p.nr, d:p.d, f:p.f, b:p.offen})).sort((a,b) => a.f.localeCompare(b.f)) : k.offen;
 const kSpaet = l => l.filter(p => gTage(p.f) > 0);  
+const LG = [['U','Unterhaltsreinigung','wiederkehrend'],['G','Nur Glasreinigung','kommen von Zeit zu Zeit'],['B','Bauendreinigung','einzelne Bauvorhaben'],['W','Winterdienst und Außenflächen','nach Saison'],['S','Sonderreinigung und Sonstiges','einzelne Aufträge']], LG_KURZ = {U:'Unterhalt', G:'Glas', B:'Bauend', W:'Winterdienst/Außen', S:'Sonstiges'};
+const kLG = k => k.lg || 'S';
 const kStill = k => k.status === 'Kunde' && k.letzte < gPlus(isoTag(jetztTag()), -183);
 const kOL = o => (KD.ol||{})[o] || o;
 const kUnbesetzt = o => o.reviere.filter(r => !r.ma).length;  
@@ -1369,25 +1387,34 @@ const kTab = (kopf, zeilen) => '<div class="tab-wrap"><table class="gt-t gt-ein"
 const kHinweis = t => '<p class="gt-hinweis" style="padding:0 14px 12px">'+t+'</p>';
 function kUebersicht(){
   const u = kZeit(), aktiv = KD.liste.filter(k => k.status === 'Kunde'), a = k => kSum(k,u.j,u.m), b = k => kSum(k,u.j-1,u.m), sum = gSumme(KD.liste,a), sumV = gSumme(KD.liste,b), top = [...KD.liste].sort((x,y) => a(y)-a(x)).slice(0,10), max = Math.max(1,a(top[0]));
-  const posten = G ? G.posten : KD.liste.flatMap(k => k.offen.map(o => ({f:o.f, offen:o.b}))), spaet = kSpaet(posten), still = aktiv.filter(kStill), obj = kObjekte(), leer = gSumme(obj,kUnbesetzt), zeit = MON[0]+' bis '+MON[u.m-1]+' '+u.j;
-  const diff = KD.liste.map(k => ({k, d:a(k)-b(k)})), mehr = diff.filter(x => x.d >= 1).sort((x,y) => y.d-x.d).slice(0,5), weniger = diff.filter(x => x.d <= -1).sort((x,y) => x.d-y.d).slice(0,5);
+  const posten = G ? G.posten : KD.liste.flatMap(k => k.offen.map(o => ({f:o.f, offen:o.b}))), spaet = kSpaet(posten), obj = kObjekte(), leer = gSumme(obj,kUnbesetzt), zeit = MON[0]+' bis '+MON[u.m-1]+' '+u.j;
+  const diff = KD.liste.filter(k => kLG(k) === 'U').map(k => ({k, d:a(k)-b(k)})), mehr = diff.filter(x => x.d >= 1).sort((x,y) => y.d-x.d).slice(0,5), weniger = diff.filter(x => x.d <= -1).sort((x,y) => x.d-y.d).slice(0,5);
   const dz = x => '<tr><td>'+kLink(x.k)+'<small>'+(b(x.k) <= 0 ? 'im Vorjahr kein Umsatz' : a(x.k) <= 0 ? 'dieses Jahr kein Umsatz' : 'Vorjahr '+g0(b(x.k)))+'</small></td><td class="r"><b class="'+(x.d > 0 ? 'gt-auf' : 'gt-ab')+'" style="white-space:nowrap">'+(x.d > 0 ? '▲ ' : '▼ ')+g0(Math.abs(x.d))+'</b></td></tr>';
-  return '<div class="gitter g4 abschnitt">'+gKpi('Aktive Kunden', aktiv.length, still.length ? '<a class="mm-link" href="#kunden/liste" data-kzu="still">'+still.length+' seit 6 Monaten ohne Rechnung</a>' : 'alle mit Rechnung in den letzten 6 Monaten')
+  const karte = ([g, t, sub], voll) => { const l = KD.liste.filter(k => kLG(k) === g), n = l.filter(k => k.status === 'Kunde'), s = gSumme(l,a), v = gSumme(l,b), st = n.filter(kStill).length, best = [...l].sort((x,y) => a(y)-a(x)).filter(k => a(k) > 0).slice(0, voll ? 5 : 3);
+    return '<div class="karte lg-karte lg-'+g+'"><h2>'+t+'</h2><span class="neben klein">'+sub+'</span><div class="zahlen"><b>'+n.length+'</b><span>'+g0(s)+(v > 0 ? ' · '+gProz(s,v) : '')+'</span></div><ul>'+best.map(k => '<li>'+kLink(k)+'<span>'+g0(a(k))+'</span></li>').join('')+'</ul><div class="fussz"><a class="mm-link" href="#kunden/liste" data-kzu="gruppe" data-lg="'+g+'">Alle '+n.length+' ansehen</a>'+(st && (g === 'U' || g === 'G') ? '<a class="mm-link neben" href="#kunden/liste" data-kzu="still" data-lg="'+g+'">'+st+' seit 6 Monaten ohne Rechnung</a>' : '')+'</div></div>'; };
+  return '<div class="gitter g4 abschnitt">'+gKpi('Aktive Kunden', aktiv.length, 'davon '+aktiv.filter(k => kLG(k) === 'U').length+' mit Unterhaltsreinigung')
     + gKpi('Umsatz '+u.j, g0(sum), MON[0]+' bis '+MON[u.m-1]+', netto · '+gProz(sum,sumV)+' zum Vorjahr')
     + gKpi('Überfällig', g0(gSumme(spaet,p => p.offen)), '<a class="mm-link" href="#kunden/zahlungen">'+spaet.length+(spaet.length === 1 ? ' Rechnung' : ' Rechnungen')+' ansehen</a>')
     + gKpi('Objekte', obj.length, '<a class="mm-link" href="#kunden/objekte"'+(leer ? ' data-kzu="leer"' : '')+'>'+(leer ? leer+(leer === 1 ? ' Revier' : ' Reviere')+' ohne Mitarbeiter' : 'alle Reviere besetzt')+'</a>')+'</div>'
+    + '<div class="abschnitt"><div class="lg-karten">'+LG.slice(0,3).map(x => karte(x,true)).join('')+'</div><div class="lg-klein">'+LG.slice(3).map(x => karte(x)).join('')+'</div></div>'
     + '<div class="gitter g2 abschnitt"><div class="karte geld-karte"><h2>Die 10 größten <small>netto, '+zeit+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'
-    + top.map(k => '<tr><td>'+kLink(k)+'<small>'+(b(k) <= 0 ? 'im Vorjahr kein Umsatz' : a(k) > 3*b(k) ? 'Vorjahr '+g0(b(k)) : gProz(a(k),b(k))+' zum Vorjahr')+'</small></td><td class="nur-gross" style="width:30%">'+lBalken(a(k),max)+'</td><td class="r"><b>'+g0(a(k))+'</b></td></tr>').join('')
+    + top.map(k => '<tr><td>'+kLink(k)+'<small>'+LG_KURZ[kLG(k)]+' · '+(b(k) <= 0 ? 'im Vorjahr kein Umsatz' : a(k) > 3*b(k) ? 'Vorjahr '+g0(b(k)) : gProz(a(k),b(k))+' zum Vorjahr')+'</small></td><td class="nur-gross" style="width:30%">'+lBalken(a(k),max)+'</td><td class="r"><b>'+g0(a(k))+'</b></td></tr>').join('')
     + '</tbody></table></div><p class="gt-hinweis">Zusammen '+gb(Math.round(gSumme(top,a)/(sum||1)*100)+' %')+' vom Umsatz. Rechnungen, die nach dem '+esc(KD.skyStand)+' geschrieben wurden, fehlen noch.</p></div><div>'
-    + '<div class="karte geld-karte"><h2>Mehr Umsatz <small>zum gleichen Zeitraum '+(u.j-1)+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'+(mehr.map(dz).join('') || '<tr><td>Kein Kunde</td></tr>')+'</tbody></table></div></div>'
-    + '<div class="karte geld-karte" style="margin-bottom:0"><h2>Weniger Umsatz <small>zum gleichen Zeitraum '+(u.j-1)+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'+(weniger.map(dz).join('') || '<tr><td>Kein Kunde</td></tr>')+'</tbody></table></div></div></div></div>';
+    + '<div class="karte geld-karte"><h2>Unterhaltsreinigung: mehr Umsatz <small>zum Vorjahr '+(u.j-1)+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'+(mehr.map(dz).join('') || '<tr><td>Kein Kunde</td></tr>')+'</tbody></table></div></div>'
+    + '<div class="karte geld-karte" style="margin-bottom:0"><h2>Unterhaltsreinigung: weniger Umsatz <small>zum Vorjahr '+(u.j-1)+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'+(weniger.map(dz).join('') || '<tr><td>Kein Kunde</td></tr>')+'</tbody></table></div></div></div></div>';
+}
+const kKuerzel = n => { const w = n.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(x => x && !/^(gmbh|ag|kg|co|se|mbh|gbr|ohg|ev|der|die|das|und|dr|med|dres)$/i.test(x)); return ((w[0]||n||'?')[0]+((w[1]||'')[0]||'')).toUpperCase(); };
+function kKachel(k, u){
+  const a = kdAmpel(k), x = kSum(k,u.j,u.m), sp = kSpaet(kOffen(k)).length;
+  return '<a class="kk-kachel'+' lg-'+kLG(k)+(k.status === 'Kunde' ? '' : ' ehem')+'" href="#kunden/'+encodeURIComponent(k.nr)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(k.name))+'</span><span class="name" title="'+esc(k.name)+'">'+esc(k.name)+'</span></span><span class="ort">'+(esc(k.ort)||'–')+'</span><span class="ort">'+esc(LG_KURZ[kLG(k)]+((k.auch||[]).includes('G') ? ' und Glas' : ''))+'</span><span class="unten"><b>'+(x ? g0(x) : '<span class="neben klein">kein Umsatz '+u.j+'</span>')+'</b>'
+    + (sp ? badge(sp+' überfällig','rot') : k.status !== 'Kunde' ? badge(k.status === 'gelöscht' ? 'gelöscht' : 'ehemalig','grau') : a.farbe === 'grau' ? '' : badge({gruen:'pünktlich', gelb:'teils spät', rot:'meist spät'}[a.farbe], a.farbe))+'</span></a>';
 }
 function kListe(){
-  const w = kWort(), f = KF.wahl.liste, u = kZeit(), l = KD.liste.filter(k => w ? lWort([k.name,k.nr,k.ort,k.strasse,...k.objekte.map(o => o.name)].join(' '), w) : f === 'alle' || (f === 'still' ? kStill(k) : k.status === 'Kunde')), z = kZeig(l,40);
-  return gKopf(w ? 'Gefunden' : f === 'still' ? 'Aktive Kunden seit 6 Monaten ohne Rechnung' : f === 'alle' ? 'Alle Kunden, auch ehemalige' : 'Aktive Kunden', l.length+(w ? ', auch ehemalige' : ''))
-    + (l.length ? kTab('<th>Kunde</th><th class="r">'+u.j+'</th><th class="r nur-gross">'+(u.j-1)+'</th><th class="nur-gross">Letzte Rechnung</th><th>Zahlung</th>', z.map(k => { const a = kdAmpel(k), x = kSum(k,u.j,u.m), y = kSum(k,u.j-1,u.m);
-        return '<tr><td>'+kLink(k)+'<small>'+esc([k.nr,k.ort].filter(Boolean).join(' · '))+(k.status !== 'Kunde' ? ' · '+esc(k.status) : '')+'</small></td><td class="r"><b>'+(x ? g0(x) : '–')+'</b></td><td class="r nur-gross">'+(y ? g0(y) : '–')+'</td><td class="nur-gross">'+kdDatum(k.letzte)+'</td><td>'+badge(a.text,a.farbe)+'</td></tr>'; }))+kMehr(l,z) : '<div class="leer">Kein Kunde gefunden.</div>')
-    + kHinweis('Umsatz netto, '+MON[0]+' bis '+MON[u.m-1]+'. Rechnungen und Zahlungen aus Sky bis '+esc(KD.skyStand)+'.');
+  const w = kWort(), f = KF.wahl.liste, u = kZeit(), basis = KD.liste.filter(k => w ? lWort([k.name,k.nr,k.ort,k.strasse,...k.objekte.map(o => o.name)].join(' '), w) : f === 'alle' || (f === 'still' ? kStill(k) : k.status === 'Kunde')), l = basis.filter(k => !KF.lg || kLG(k) === KF.lg).sort((a,b) => (KF.sort === 'az' ? 0 : kSum(b,u.j,u.m)-kSum(a,u.j,u.m)) || a.name.localeCompare(b.name,'de')), z = kZeig(l,48);
+  const knopf = (g, t) => '<button type="button" data-klg="'+g+'" aria-pressed="'+(KF.lg === g)+'" class="lg-'+(g||'0')+'">'+(g ? '<span class="lg-punkt"></span>' : '')+'<span>'+t+'</span><span>'+basis.filter(k => !g || kLG(k) === g).length+'</span></button>';
+  return '<div class="lg-knoepfe" role="group" aria-label="Nach Leistung">'+knopf('','Alle')+LG.map(([g]) => knopf(g,LG_KURZ[g])).join('')+'</div><div class="kk-titel"><h2>'+(w ? 'Gefunden' : f === 'still' ? 'Seit 6 Monaten ohne Rechnung' : f === 'alle' ? 'Alle, auch ehemalige' : 'Aktive Kunden')+'</h2><span class="neben klein">'+l.length+(w ? ', auch ehemalige' : '')+'</span></div>'
+    + (l.length ? '<div class="kk-gitter">'+z.map(k => kKachel(k,u)).join('')+'</div>'+(l.length > z.length ? '<div class="karte" style="margin-top:12px;overflow:hidden">'+kMehr(l,z)+'</div>' : '') : '<div class="karte leer">Kein Kunde gefunden.</div>')
+    + '<p class="gt-hinweis">Umsatz '+u.j+' netto, '+MON[0]+' bis '+MON[u.m-1]+'. Leistung nach den Rechnungen der letzten 24 Monate. Antippen öffnet das Kundenblatt.</p>';
 }
 function kObjektListe(){
   const w = kWort(), f = KF.wahl.objekte, l = kObjekte().filter(o => (!f || (f === 'leer' ? kUnbesetzt(o) : o.ol === f)) && (!w || lWort([o.name,o.adresse,...o.kunden.map(k => k.name),...o.reviere.flatMap(r => [r.name,r.ma])].join(' '), w))).sort((a,b) => (Number(b.wstd)||0)-(Number(a.wstd)||0)), z = kZeig(l,30);
@@ -1432,8 +1459,8 @@ function renderKunden(blatt){
   $('k-reiter').innerHTML = KT.map(([id,t]) => '<a href="#kunden/'+id+'" class="'+(id === KF.teil ? 'an' : '')+'"'+(id === KF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
   const an = $('k-reiter').querySelector('.an'); if(an && an.offsetParent) $('k-reiter').scrollLeft = an.offsetLeft-40;
   if(blatt) return renderKundenblatt(blatt);
-  const mit = (leiste, liste) => '<div class="kd-leiste">'+leiste+'</div><div class="abschnitt karte liste" id="k-tab">'+liste+'</div>';
-  $('k-inhalt').innerHTML = KF.teil === 'liste' ? mit(kSuche('Name, Kundennummer, Ort oder Objekt')+kWahl('Auswahl',[['aktiv','Aktive Kunden'],['still','6 Monate ohne Rechnung'],['alle','Alle, auch ehemalige']]), kListe())
+  const mit = (leiste, liste, frei) => '<div class="kd-leiste">'+leiste+'</div><div class="abschnitt'+(frei ? '' : ' karte liste')+'" id="k-tab">'+liste+'</div>';
+  $('k-inhalt').innerHTML = KF.teil === 'liste' ? mit(kSuche('Name, Kundennummer, Ort oder Objekt')+kWahl('Auswahl',[['aktiv','Aktive Kunden'],['still','6 Monate ohne Rechnung'],['alle','Alle, auch ehemalige']])+'<select class="lf-wahl" id="k-sort" aria-label="Reihenfolge"><option value="gross">Größte zuerst</option><option value="az"'+(KF.sort === 'az' ? ' selected' : '')+'>A bis Z</option></select>', kListe(), true)
     : KF.teil === 'objekte' ? mit(kSuche('Objekt, Kunde, Ort oder Mitarbeiter')+kWahl('Auswahl',[['','Alle Objekte'],['leer','Reviere ohne Mitarbeiter'],...[...new Set(kObjekte().map(o => o.ol).filter(Boolean))].sort().map(o => [o,'Objektleitung '+kOL(o)])]), kObjektListe())
     : KF.teil === 'zahlungen' ? kZahlungen() : KF.teil === 'ansprechpartner' ? mit(kSuche('Name, Firma, Telefon oder E-Mail'), kApListe()) : kUebersicht();
   if(KF.teil === 'ansprechpartner') kApLaden();
@@ -1556,9 +1583,10 @@ function kundenSeite(teil){
 }
 function kundenStarten(){
   $('s-kunden').addEventListener('input', e => { if(e.target.id === 'k-suche'){ KF.wort[KF.teil] = e.target.value; KF.alle = false; kNurListe(); } });
-  $('s-kunden').addEventListener('change', e => { if(e.target.id === 'k-wahl'){ KF.wahl[KF.teil] = e.target.value; KF.alle = false; kNurListe(); } });
+  $('s-kunden').addEventListener('change', e => { if(e.target.id === 'k-wahl'){ KF.wahl[KF.teil] = e.target.value; KF.alle = false; kNurListe(); } else if(e.target.id === 'k-sort'){ KF.sort = e.target.value; KF.alle = false; kNurListe(); } });
   $('s-kunden').addEventListener('click', e => {
-    const zu = e.target.closest('[data-kzu]'); if(zu){ const t = zu.dataset.kzu === 'still' ? 'liste' : 'objekte'; KF.wahl[t] = zu.dataset.kzu; KF.wort[t] = ''; }
+    const zu = e.target.closest('[data-kzu]'); if(zu){ const t = zu.dataset.kzu === 'leer' ? 'objekte' : 'liste'; KF.wahl[t] = zu.dataset.kzu === 'gruppe' ? 'aktiv' : zu.dataset.kzu; KF.wort[t] = ''; if(t === 'liste') KF.lg = zu.dataset.lg||''; }
+    const lg = e.target.closest('[data-klg]'); if(lg){ const g = lg.dataset.klg; KF.lg = g; KF.alle = false; kNurListe(); const neu = document.querySelector('[data-klg="'+g+'"]'); if(neu) neu.focus(); }
     if(e.target.closest('[data-kalle]')){ KF.alle = true; kNurListe(); }
     const kk = e.target.closest('[data-kk]'); if(!kk) return;
     if(kk.dataset.kk === 'weg') return kkLoeschen(kk.closest('form').dataset.id);
