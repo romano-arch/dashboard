@@ -192,6 +192,7 @@ td.r,th.r{text-align:right}
 .gt-st.raus{background:var(--gruen-h);border-color:#a7f3d0;color:#065f46} .gt-st.jetzt{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600} .gt-st.ruht{background:var(--gelb-h);border-color:#fde68a;color:#854d0e;white-space:normal}
 .gt-t td small{white-space:nowrap}
 .gt-bank td{overflow-wrap:anywhere} .gt-bank td:first-child,.gt-bank td.r{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:1279px){ #g-bwa :is(th,td){padding-left:6px;padding-right:6px} } .gt-monat[aria-current]{color:var(--text);text-decoration-thickness:3px} .gt-ein td small{white-space:normal;overflow-wrap:anywhere} #g-bwam,#g-ein{scroll-margin-top:16px}
 .gt-hinweis{margin:10px 0 0;font-size:12.5px;color:var(--neben)} .gt-knoepfe{display:flex;gap:8px;justify-content:flex-end}
 @media (max-width:767px){
   .gt-karten thead{display:none} .gt-karten tr{display:block;padding:12px 0;border-bottom:1px solid var(--rand)} .gt-karten tr:last-child{border-bottom:0}
@@ -424,7 +425,9 @@ td.r,th.r{text-align:right}
     <div class="abschnitt karte liste" id="g-bank" data-gt="bank"></div>
     <div class="gitter g4 abschnitt" id="g-umsatzkpi" data-gt="umsatz"></div>
     <div class="abschnitt karte geld-karte" id="g-saeulen2" data-gt="umsatz"></div>
-    <div class="gitter g2 abschnitt" data-gt="umsatz"><div class="karte geld-karte" id="g-bwa"></div><div class="karte geld-karte" id="g-kunden"></div></div>
+    <div class="abschnitt karte geld-karte" id="g-bwa" data-gt="umsatz"></div>
+    <div class="gitter g2 abschnitt" data-gt="umsatz"><div class="karte geld-karte" id="g-bwam"></div><div class="karte geld-karte" id="g-kunden"></div></div>
+    <div class="abschnitt karte liste" id="g-ein" data-gt="umsatz"></div>
     <div class="abschnitt karte liste" id="g-woche" data-gt="uebersicht einsaetze"></div>
   </section>
 
@@ -1211,11 +1214,46 @@ function renderGUmsatz(){
   $('g-saeulen').innerHTML = gSaeulen(560,235); $('g-saeulen2').innerHTML = gSaeulen(1100,300);
   $('g-umsatzkpi').innerHTML = gKpi('Umsatz '+MON[n-1]+' '+u.j, g0(u.jetzt), gProz(u.jetzt,u.vor)+' zum '+u.vorName+' · '+gProz(u.jetzt,u.vj)+' zum Vorjahr') + gKpi(bisN+' '+u.j, g0(u.sum), gProz(u.sum,u.sumVj)+' zum Vorjahr')
     + gKpi(MON[u.lauf.m-1]+' '+u.lauf.j+' bisher', g0(u.lauf.u), 'Stand '+gKurz(G.umsatzStand)+', läuft noch') + gKpi('Schnitt je Monat '+u.j, g0(u.sum/n), 'Vorjahr '+g0(u.sumVj/n));
+  if(G.eingang) renderGKosten();
+  else { $('g-bwam').hidden = true; $('g-ein').innerHTML = '<div class="leer">Eingangsrechnungen sind in diesem Stand noch nicht dabei.</div>';
   $('g-bwa').innerHTML = '<h2>Kleine BWA: Umsatz <small>netto</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th><th class="r">'+u.j+'</th><th class="r">'+(u.j-1)+'</th><th class="r">Unterschied</th></tr></thead><tbody>'
     + Array.from({length:n},(_,i)=>i+1).map(m => '<tr><td>'+MON[m-1]+'</td><td class="r">'+g0(u.U(u.j,m))+'</td><td class="r">'+g0(u.U(u.j-1,m))+'</td><td class="r">'+gProz(u.U(u.j,m),u.U(u.j-1,m))+'</td></tr>').join('')
-    + '<tr class="summe"><td>'+bisN+'</td><td class="r">'+g0(u.sum)+'</td><td class="r">'+g0(u.sumVj)+'</td><td class="r">'+gProz(u.sum,u.sumVj)+'</td></tr></tbody></table></div><p class="gt-hinweis">Hier steht nur der Umsatz. Löhne, Material und Gewinn fehlen, sie liegen in DATEV.</p>';
+    + '<tr class="summe"><td>'+bisN+'</td><td class="r">'+g0(u.sum)+'</td><td class="r">'+g0(u.sumVj)+'</td><td class="r">'+gProz(u.sum,u.sumVj)+'</td></tr></tbody></table></div><p class="gt-hinweis">Hier steht nur der Umsatz. Löhne, Material und Gewinn fehlen, sie liegen in DATEV.</p>'; }
   const max = Math.max(1, ...G.kunden.map(k => k.u));
   $('g-kunden').innerHTML = '<h2>Größte Kunden '+esc(G.kundenJahr)+' <small>netto, bis '+gKurz(G.kundenStand)+'</small></h2><div class="tab-wrap"><table class="gt-t"><tbody>'+G.kunden.map(k => '<tr><td>'+(k.kd ? '<a class="mm-link" href="#kunden/'+encodeURIComponent(k.kd)+'">'+esc(k.name)+'</a>' : esc(k.name))+'</td><td class="nur-gross" style="width:32%"><div class="gt-anteil"><div style="width:'+k.u/max*100+'%"></div></div></td><td class="r"><b>'+g0(k.u)+'</b></td></tr>').join('')+'</tbody></table></div>';
+}
+let gKoMonat = '', gKoAlle = false, gKoGruppe = '';
+const gM = (j, m) => j+'-'+String(m).padStart(2,'0'), gANSCH = 'Anschaffungen';
+const gKo = (j, m) => (G.eingang.monate||{})[gM(j,m)] || null;
+const gKoSumme = (j, m) => { const k = gKo(j,m); return k ? gSumme(Object.keys(k).filter(g => g !== gANSCH), g => k[g]) : null; };
+function renderGKosten(){
+  const E = G.eingang, u = gUmsatz(), n = u.m, monate = Array.from({length:n},(_,i)=>i+1), geld = v => v == null ? '–' : g0(v), minus = v => v < 0 ? '<span class="gt-ab">'+g0(v)+'</span>' : g0(v);
+  if(!gKoMonat) gKoMonat = gM(u.j, n);
+  const zelle = (j,m) => { const k = gKo(j,m), ges = gKoSumme(j,m), um = u.U(j,m), nu = k ? k['Nachunternehmer']||0 : null, ma = k ? k['Material']||0 : null; return {um, nu, ma, ueb: k ? ges-nu-ma : null, ges, rest: k ? um-ges : null}; };
+  const reihe = (name, z, vj, kl, offen) => '<tr'+(kl ? ' class="'+kl+'"' : '')+'><td>'+name+'</td><td class="r">'+g0(z.um)+'</td><td class="r nur-gross">'+geld(z.nu)+'</td><td class="r nur-gross">'+geld(z.ma)+'</td><td class="r nur-gross">'+geld(z.ueb)+'</td><td class="r">'+geld(z.ges)+'</td><td class="r"><b>'+(offen || z.rest == null ? '–' : minus(z.rest))+'</b></td><td class="r nur-gross neben">'+(offen || !vj || vj.rest == null ? '–' : g0(vj.rest))+'</td></tr>';
+  const summe = j => { const l = monate.map(m => zelle(j,m)), voll = l.every(z => z.ges != null), f = k => voll ? gSumme(l, z => z[k]) : null; return {um:gSumme(l, z => z.um), nu:f('nu'), ma:f('ma'), ueb:f('ueb'), ges:f('ges'), rest:f('rest')}; };
+  const knopf = m => '<button type="button" class="gt-monat" data-gkm="'+gM(u.j,m)+'"'+(gKoMonat === gM(u.j,m) ? ' aria-current="true"' : '')+'>'+MON[m-1]+'</button>', laeuft = u.lauf.j === u.j;
+  $('g-bwa').innerHTML = '<h2>Kleine BWA '+u.j+' <small>netto, vorläufig</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th><th class="r">Umsatz</th><th class="r nur-gross">Nachunternehmer</th><th class="r nur-gross">Material</th><th class="r nur-gross">Übrige Kosten</th><th class="r">Kosten gesamt</th><th class="r">Bleibt vor Löhnen</th><th class="r nur-gross">Bleibt '+(u.j-1)+'</th></tr></thead><tbody>'
+    + monate.map(m => reihe(knopf(m), zelle(u.j,m), zelle(u.j-1,m))).join('') + reihe(MON[0].slice(0,3)+' bis '+MON[n-1].slice(0,3), summe(u.j), summe(u.j-1), 'summe')
+    + (laeuft ? reihe(knopf(u.lauf.m)+'<small>läuft noch</small>', zelle(u.j,u.lauf.m), null, 'neben', true) : '')
+    + '</tbody></table></div><p class="gt-hinweis"><b>Das ist noch nicht der Gewinn.</b> Es fehlen Löhne, Kredite, Steuern und Abschreibung. Autos und große Geräte stehen beim Monat unter „Anschaffungen“ und sind hier nicht abgezogen. Rechnungen zählen in dem Monat, der auf der Rechnung steht. Klick auf einen Monat zeigt seine Rechnungen.</p>';
+  renderGKoMonat();
+}
+function renderGKoMonat(){
+  const E = G.eingang, u = gUmsatz(), j = +gKoMonat.slice(0,4), m = +gKoMonat.slice(5), name = MON[m-1]+' '+j, a = gKo(j,m)||{}, b = gKo(j-1,m), lauf = j === u.lauf.j && m === u.lauf.m, da = !!gKo(j,m);
+  const diff = (x,y) => b ? (Math.abs(x-y) < .5 ? '–' : gb((x > y ? '+' : '')+(x-y).toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}))) : '–';
+  const z = (t, x, y, kl) => '<tr'+(kl ? ' class="'+kl+'"' : '')+'><td>'+t+'</td><td class="r">'+g0(x)+'</td><td class="r">'+(y == null ? '–' : g0(y))+'</td><td class="r nur-gross">'+(y == null ? '–' : diff(x,y))+'</td></tr>', gr = E.gruppen.filter(g => g !== gANSCH && (a[g] || (b||{})[g]));
+  const s = gKoSumme(j,m)||0, sv = b ? gKoSumme(j-1,m) : null, U = u.U(j,m), Uv = u.U(j-1,m);
+  $('g-bwam').innerHTML = '<h2>'+name+' im Einzelnen <small>netto'+(lauf ? ', läuft noch' : '')+'</small></h2>' + (da ? '<div class="tab-wrap"><table class="gt-t"><thead><tr><th></th><th class="r">'+j+'</th><th class="r">'+(j-1)+'</th><th class="r nur-gross">Unterschied</th></tr></thead><tbody>'
+    + z('<b>Umsatz</b>', U, Uv) + gr.map(g => z('<button type="button" class="gt-monat" data-gkg="'+esc(g)+'">'+esc(g)+'</button>', a[g]||0, b ? b[g]||0 : null)).join('') + z('Kosten gesamt', s, sv, 'summe') + (lauf ? '' : z('Bleibt vor Löhnen', U-s, sv == null ? null : Uv-sv, 'summe'))
+    + (a[gANSCH] || (b||{})[gANSCH] ? z('<button type="button" class="gt-monat" data-gkg="'+gANSCH+'">'+gANSCH+'</button><small>nicht abgezogen</small>', a[gANSCH]||0, b ? b[gANSCH]||0 : null) : '')+'</tbody></table></div>' : '<div class="leer">Für diesen Monat sind noch keine Eingangsrechnungen eingelesen.</div>');
+  const alle = E.rechnungen.filter(x => x.d.startsWith(gKoMonat)), l = alle.filter(x => !gKoGruppe || x.g === gKoGruppe), zeig = gKoAlle ? l : l.slice(0,15), bez = alle.filter(x => x.wie);
+  const stand = x => x.wie ? badge((x.wie === 'Karte' ? 'mit Karte bezahlt' : x.wie+' '+gKurz(x.bez)),'gruen') : x.d > gPlus(E.auszug||'2000-01-01',-14) ? badge('noch nicht zu sehen','grau') : badge('keine Zahlung gefunden','gelb');
+  $('g-ein').innerHTML = gKopf('Eingangsrechnungen '+name+(gKoGruppe ? ': '+esc(gKoGruppe) : ''), gKoGruppe ? '<button type="button" class="gt-monat" data-gkg="">alle Kostenarten zeigen</button>' : alle.length+' Rechnungen, bei '+bez.length+' ist die Zahlung nachgewiesen')
+    + (l.length ? '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Datum</th><th>Lieferant</th><th class="nur-gross">Kostenart</th><th class="r nur-gross">Netto</th><th class="r">Brutto</th><th>Zahlung</th></tr></thead><tbody>'
+      + zeig.map(x => { const div = x.lief === 'Diverse Lieferanten'; return '<tr><td>'+gKurz(x.d)+'</td><td><b>'+gText(div ? x.text : x.lief)+'</b><small>'+esc(x.nr)+(div || x.text === x.lief ? '' : ' · '+gText(x.text))+'</small></td><td class="nur-gross neben">'+esc(x.art)+(x.gebucht ? '' : '<small>noch nicht gebucht</small>')+'</td><td class="r nur-gross">'+geur(x.netto)+'</td><td class="r"><b>'+geur(x.brutto)+'</b></td><td>'+stand(x)+'</td></tr>'; }).join('')
+      + '</tbody></table></div>'+(l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-gkalle="1">Alle '+l.length+' anzeigen</button>' : '') : '<div class="leer">Keine Rechnungen.</div>')
+    + '<p class="gt-hinweis" style="padding:0 14px 12px">Rechnungen aus Sky, Stand '+kdDatum(E.stand)+'. Überweisungen laut Sky, Abbuchungen laut Kontoauszug bis '+(E.auszug ? kdDatum(E.auszug) : '–')+'. „Keine Zahlung gefunden“ heißt nicht, dass sie offen ist, zum Beispiel bei Sammelzahlungen.</p>';
 }
 function renderGBank(){
   const l = G.bankUmsaetze||[], zeig = gBankAlle ? l : l.slice(0,20), t = G.bankUmsatzStand ? gTage(G.bankUmsatzStand.slice(0,10)) : 0;
@@ -1260,7 +1298,7 @@ function renderGeld(){
   const gStand = (name, s) => name+' '+kdDatum(s)+', '+s.slice(11,16)+' Uhr'+(gTage(s.slice(0,10)) >= 4 ? ' '+badge(gTage(s.slice(0,10))+' Tage alt, Zahlungen seitdem fehlen','rot') : '');
   $('g-stand').innerHTML = (G ? 'Stand: '+gStand('Sky', G.skyStand)+' · '+(G.lexStand ? gStand('Lexware', G.lexStand) : 'Lexware fehlt')+(G.lexFehler ? ' '+badge('Lexware zuletzt nicht erreicht','rot') : '') : 'Keine Daten aus Sky in diesem Stand')+' · Eingangsrechnungen vom '+esc(b.lauf ? kdDatum(b.lauf)+' '+b.lauf.slice(11,16)+' Uhr' : '–');
   if(G){ renderGPosten(); renderGUmsatz(); renderGBank(); }
-  else ['g-monate','g-monate2','g-saeulen','g-saeulen2','g-bwa','g-kunden','g-posten','g-mahn','g-bank'].forEach(id => { $(id).innerHTML = '<div class="leer">Keine Daten aus Sky in diesem Stand.</div>'; });
+  else ['g-monate','g-monate2','g-saeulen','g-saeulen2','g-bwa','g-bwam','g-ein','g-kunden','g-posten','g-mahn','g-bank'].forEach(id => { $(id).innerHTML = '<div class="leer">Keine Daten aus Sky in diesem Stand.</div>'; });
   geldTeil(gTeil);
   const nrTeil = x => x.nr ? ' <span class="neben">· '+esc(x.nr)+'</span>' : '';
   const belege = (b.belege_fehlen||[]).map(x=>zeile(esc(x.lieferant)+nrTeil(x), [gText(x.was||''), x.konto?'eingegangen in '+esc(x.konto):'', esc(x.datum||'')].filter(Boolean).join(' · '), (x.betrag != null ? '<b style="margin-right:8px">'+geur(x.betrag)+'</b>' : '')+badge('Beleg fehlt','gelb')));
@@ -1283,6 +1321,9 @@ function geldStarten(){
   $('s-geld').addEventListener('click', e => {
     const m = e.target.closest('[data-gmonat]'), f = e.target.closest('[data-gfrei],[data-gklaer]');
     if(m){ gMonat = m.dataset.gmonat; gAlle = !!gMonat; renderGPosten(); if(gTeil !== 'posten') location.hash = 'geld/posten'; else $('g-posten').scrollIntoView({block:'start'}); }
+    else if(e.target.closest('[data-gkm]')){ gKoMonat = e.target.closest('[data-gkm]').dataset.gkm; gKoGruppe = ''; gKoAlle = false; renderGKosten(); $('g-bwam').scrollIntoView({block:'start', behavior:'smooth'}); }
+    else if(e.target.closest('[data-gkg]')){ gKoGruppe = e.target.closest('[data-gkg]').dataset.gkg; gKoAlle = !!gKoGruppe; renderGKoMonat(); $('g-ein').scrollIntoView({block:'start', behavior:'smooth'}); }
+    else if(e.target.closest('[data-gkalle]')){ gKoAlle = true; renderGKoMonat(); }
     else if(e.target.closest('[data-gbank]')){ gBankAlle = true; renderGBank(); }
     else if(e.target.closest('[data-galle]')){ gAlle = true; renderGPosten(); }
     else if(f){ const kl = 'gklaer' in f.dataset; f.disabled = true; gFreigeben(+(kl ? f.dataset.gklaer : f.dataset.gfrei), kl).finally(() => { f.disabled = false; }); }
