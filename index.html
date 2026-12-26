@@ -171,6 +171,50 @@ tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
 .tab-wrap{overflow-x:auto}
 
+.gt-reiter{display:flex;gap:4px;border-bottom:1px solid var(--rand);margin-bottom:16px;overflow-x:auto;scrollbar-width:none} .gt-reiter::-webkit-scrollbar{display:none}
+.gt-reiter a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--neben);font-weight:600;text-decoration:none;white-space:nowrap}
+.gt-reiter a:hover{color:var(--text)} .gt-reiter a.an{color:var(--text);border-bottom-color:var(--firma)}
+.gt-reiter .zahl{font-size:12px;background:var(--orange-h);color:var(--orange);border-radius:999px;padding:1px 8px}
+#s-geld .geld-karte{padding:16px;margin-bottom:16px} #s-geld .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} #s-geld .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
+#s-geld .kpi .wert{font-size:26px;letter-spacing:-.02em} #s-geld .g2{align-items:start} #s-geld .g2>.geld-karte{margin-bottom:0}
+#s-geld .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
+.verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
+.gt-leg{display:inline-flex;gap:14px;font-size:12.5px;font-weight:400} .gt-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.gt-balken{height:12px;border-radius:6px;background:#fdba74;overflow:hidden;min-width:110px;margin-top:4px} .gt-balken div{height:100%;background:#2563eb;border-right:2px solid var(--card)}
+.gt-anteil{height:10px;min-width:60px;margin-top:5px} .gt-anteil div{height:100%;border-radius:0 5px 5px 0;background:#2563eb}
+.gt-t td{vertical-align:middle;font-variant-numeric:tabular-nums} .gt-t td small{display:block;color:var(--neben)} .gt-t .summe td{font-weight:600;border-top:2px solid var(--rand)}
+.gt-auf{color:var(--gruen);font-weight:600} .gt-ab{color:var(--rot);font-weight:600}
+.gt-monat{all:unset;cursor:pointer;font-weight:600;color:var(--firma);text-decoration:underline;text-underline-offset:3px} .gt-monat:focus-visible{outline:2px solid #0f172a;outline-offset:2px}
+.gt-st{display:inline-block;border:1px solid var(--rand);border-radius:7px;padding:4px 9px;font-size:12.5px;white-space:nowrap;color:var(--neben)}
+.gt-st.raus{background:var(--gruen-h);border-color:#a7f3d0;color:#065f46} .gt-st.jetzt{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600} .gt-st.ruht{background:var(--gelb-h);border-color:#fde68a;color:#854d0e;white-space:normal}
+.gt-t td small{white-space:nowrap}
+.gt-hinweis{margin:10px 0 0;font-size:12.5px;color:var(--neben)} .gt-knoepfe{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:767px){
+  .gt-karten thead{display:none} .gt-karten tr{display:block;padding:12px 0;border-bottom:1px solid var(--rand)} .gt-karten tr:last-child{border-bottom:0}
+  .gt-karten td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 14px;text-align:right} .gt-karten td::before{content:attr(data-l);color:var(--neben);font-size:12.5px;text-align:left} .gt-karten td:first-child::before{content:none} .gt-karten td:first-child{text-align:left}
+  .gt-karten td.gt-kn{justify-content:stretch} .gt-karten td.gt-kn::before{content:none} .gt-karten td.gt-kn .aktion,.gt-karten td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
+}
+@media (max-width:1279px){
+  .gt-breit thead{display:none} .gt-breit tr{display:block;padding:12px 0;border-bottom:1px solid var(--rand)} .gt-breit tr:last-child{border-bottom:0}
+  .gt-breit td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 14px;text-align:right} .gt-breit td::before{content:attr(data-l);color:var(--neben);font-size:12.5px;text-align:left} .gt-breit td:first-child::before{content:none} .gt-breit td:first-child{text-align:left}
+  .gt-breit td.gt-kn{justify-content:stretch} .gt-breit td.gt-kn::before{content:none} .gt-breit td.gt-kn .aktion,.gt-breit td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
+}
+@media (max-width:767px){ .gt-t:not(.gt-karten):not(.gt-breit) :is(th,td){padding-left:5px;padding-right:5px} }
+@media (max-width:1279px){ #s-geld .g2{grid-template-columns:minmax(0,1fr)} }
+
+.wo-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px} .wo-nav .btn{min-height:34px;min-width:36px;justify-content:center}
+.wo-summe{padding:10px 14px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--neben);border-bottom:1px solid var(--rand)}
+.wo-link{border:0;background:none;padding:2px 4px;font:inherit;font-weight:600;color:var(--firma);text-decoration:underline;cursor:pointer}
+.wo-raster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wo-tag{padding:8px;border-right:1px solid var(--rand);min-height:110px} .wo-tag:last-child{border-right:0} .wo-tag.heute{background:var(--bg)}
+.wo-kopf{font-size:12px;color:var(--neben);margin-bottom:8px} .wo-kopf b{color:var(--text)} .wo-tag.heute .wo-kopf b{color:var(--firma);text-decoration:underline}
+.wo-e{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--text);background:var(--card);border:1px solid var(--rand);border-left:3px solid var(--rand);border-radius:6px;padding:7px 8px;margin-bottom:6px;cursor:pointer}
+.wo-e:hover{background:var(--bg)} .wo-e b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:600;margin-bottom:4px}
+.wo-e .badge{white-space:normal} .wo-nu,.wo-was{display:block;font-size:11.5px;color:var(--neben)} .wo-was{margin-bottom:4px}
+.wo-orange{border-left-color:var(--orange)} .wo-gelb{border-left-color:#eab308} .wo-gruen{border-left-color:var(--gruen)} .wo-blau{border-left-color:var(--firma)}
+#f-reiter:empty{display:none} .wo-detail{padding:14px} .wo-detail .au-weg a{display:inline-flex;align-items:center;margin-top:8px;min-height:40px;padding:0 14px;border-radius:8px;background:var(--firma);color:#fff;font-weight:600;text-decoration:none} .wo-detail p{margin:0 0 10px}
+@media (max-width:1180px){ .wo-raster{grid-template-columns:1fr} .wo-tag{border-right:0;border-bottom:1px solid var(--rand);min-height:0} .wo-tag.ohne{display:none} }
+@media (max-width:639px){ #g-woche .liste-kopf{flex-wrap:wrap;gap:10px} .wo-nav{width:100%;flex-wrap:nowrap;font-size:12.5px;white-space:nowrap} .wo-nav .btn{min-height:40px;min-width:38px;padding:0 9px} .wo-nav b{flex:1;text-align:center} }
 .schleier{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;z-index:50;align-items:center;justify-content:center;padding:24px}
 .schleier.an{display:flex}
 .fenster{background:#fff;border:1px solid var(--rand);border-radius:12px;width:min(860px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden}
@@ -357,16 +401,25 @@ td.r,th.r{text-align:right}
     <div class="abschnitt karte liste" id="p-hinweise"></div>
   </section>
 
-  <!-- GELD -->
-  <section class="seite" id="s-geld">
+  <!-- GELD (26.12.2026): Reiter über #geld/<reiter>; jede Karte nennt in data-gt, auf welchen Reitern sie steht. Beträge starten verdeckt. -->
+  <section class="seite verdeckt" id="s-geld">
     <div class="kopf"><div><h1>Geld</h1><p id="g-stand"></p></div>
-      <div class="knopfleiste"><a class="btn btn-p" href="https://app.lexware.de" target="_blank" rel="noopener"><i data-lucide="external-link"></i>In Lexware bearbeiten</a></div></div>
-    <div class="gitter g4 abschnitt" id="g-kpi"></div>
-    <div class="gitter g2 abschnitt">
-      <div class="karte liste" id="g-eingang"></div>
-      <div class="karte liste" id="g-bagus"></div>
-    </div>
-    <div class="abschnitt karte liste" id="g-fristen"></div>
+      <div class="knopfleiste"><button type="button" class="btn btn-o verdeckt-knopf" id="g-auge" aria-pressed="true">Beträge zeigen</button></div></div>
+    <nav class="gt-reiter" id="g-reiter" aria-label="Bereiche der Seite Geld"></nav>
+    <div class="gitter g4 abschnitt" id="g-kpi" data-gt="uebersicht posten"></div>
+    <div class="gitter g2 abschnitt" data-gt="uebersicht"><div class="karte geld-karte" id="g-monate"></div><div class="karte geld-karte" id="g-saeulen"></div></div>
+    <div class="gitter g4 abschnitt" id="g-mahnkpi" data-gt="mahnwesen"></div>
+    <div class="abschnitt karte liste" id="g-mahn" data-gt="uebersicht mahnwesen"></div>
+    <div class="abschnitt karte geld-karte" id="g-monate2" data-gt="posten"></div>
+    <div class="abschnitt karte liste" id="g-posten" data-gt="posten"></div>
+    <div class="abschnitt karte liste" id="g-bagus" data-gt="posten"></div>
+    <div class="abschnitt karte liste" id="g-frei" data-gt="freigaben"></div>
+    <div class="abschnitt karte liste" id="g-eingang" data-gt="freigaben"></div>
+    <div class="abschnitt karte liste" id="g-fristen" data-gt="freigaben"></div>
+    <div class="gitter g4 abschnitt" id="g-umsatzkpi" data-gt="umsatz"></div>
+    <div class="abschnitt karte geld-karte" id="g-saeulen2" data-gt="umsatz"></div>
+    <div class="gitter g2 abschnitt" data-gt="umsatz"><div class="karte geld-karte" id="g-bwa"></div><div class="karte geld-karte" id="g-kunden"></div></div>
+    <div class="abschnitt karte liste" id="g-woche" data-gt="uebersicht einsaetze"></div>
   </section>
 
   <!-- KUNDEN (22.12.2026): Liste mit Suche, Klick öffnet das Kundenblatt. Daten: vorschau\kunden_daten.js, Grenzen: KUNDENANSICHT.md. Beträge stehen nur hier. -->
@@ -450,6 +503,7 @@ const SVG = {
   'truck':'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
   'bar-chart-3':'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   'file-text':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  'calendar-days':'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
   'hard-hat':'<path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/>',
 };
 const ikon = n => `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${SVG[n]||'<circle cx="12" cy="12" r="9"/>'}</svg>`;
@@ -873,6 +927,7 @@ function arbeitZeile(p){
       ${wann}</div></div>`;
 }
 function renderArbeit(){
+  if(typeof renderGFrei === 'function' && $('g-frei')){ renderGeldKopf(); renderGFrei(); }  
   const alle = arbeitsPunkte(), inFach = f => f === 'claude' ? (DB.an ? beiClaude() : []) : f === 'erledigt' ? (DB.an ? abgehakt() : []) : f === 'neu' ? alle.filter(p => NEU_KEYS.has(p.key)) : alle.filter(p => p.fach === f);
   const st = $('anmeldung');
   st.innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Angemeldet'}</span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
@@ -1068,28 +1123,137 @@ function renderPersonal(){
                ...(o.hinweise||[]).map(x=>zeile(mmText(x.titel), mmText(x.was), badge(x.art,'grau')))], 6);
 }
 
+const G = D.geld || null, GT = [['uebersicht','Übersicht'],['posten','Offene Posten'],['mahnwesen','Mahnwesen'],['freigaben','Freigaben'],['umsatz','Umsatz und BWA'],['einsaetze','Einsätze']];
+const MAHN_TAGE = [7, 14, 14], MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+let gTeil = 'uebersicht', gVerdeckt = true, gMonat = '', gAlle = false;
+const gb = t => '<span class="gb">'+t+'</span>', geur = n => gb(eur(n)), g0 = n => gb((Number(n)||0).toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}));
+const gText = s => esc(s).replace(/\d[\d.]*(?:,\d{1,2})?\s?(?:€|EUR|Euro)/g, x => gb(x));
+const gPlus = (iso, n) => { const [j,m,t] = iso.split('-').map(Number); return isoTag(new Date(j, m-1, t+n)); };
+const gTage = iso => { const [j,m,t] = iso.split('-').map(Number); return Math.round((jetztTag() - new Date(j, m-1, t))/864e5); };
+const gKurz = iso => iso.slice(8,10)+'.'+iso.slice(5,7)+'.';
+const gSumme = (l, f) => l.reduce((s,x) => s + (Number(f(x))||0), 0);
+const gProz = (a, b) => { if(!b) return '–'; const p = (a/b-1)*100; return '<span class="'+(p<0?'gt-ab':'gt-auf')+'">'+(p<0?'▼ ':'▲ ')+Math.abs(p).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %</span>'; };
+const gKpi = (l, w, s) => '<div class="karte kpi"><div class="lbl">'+l+'</div><div class="wert">'+w+'</div><div class="sub">'+s+'</div></div>';
+const gKopf = (t, r) => '<div class="liste-kopf"><h2>'+t+'</h2><span class="neben klein">'+(r||'')+'</span></div>';
+
+function gMahn(p){
+  const f = art => (p.mahn||[]).filter(m => art.test(m.art)).map(m => m.d).pop() || '';
+  const e = f(/erinnerung|^1\./i), z = f(/^2\./), l = f(/^3\.|letzte/i);
+  const schritt = l ? 4 : z ? 3 : e ? 2 : 1, ab = l ? gPlus(l,14) : z ? gPlus(z,MAHN_TAGE[2]) : e ? gPlus(e,MAHN_TAGE[1]) : gPlus(p.f,MAHN_TAGE[0]);
+  const ruht = !!p.klaerung && isoTag(jetztTag()) <= p.klaerung.bis;
+  return {e, z, l, schritt, ab, ruht, jetzt: !ruht && gTage(ab) >= 0};
+}
+const gUeber = () => G.posten.filter(p => p.offen > 0 && gTage(p.f) > 0);
+const gMahnListe = () => gUeber().map(p => ({...p, s:gMahn(p)})).sort((a,b) => (b.s.jetzt-a.s.jetzt) || (a.s.ruht-b.s.ruht) || (a.s.jetzt ? b.s.schritt-a.s.schritt || a.f.localeCompare(b.f) : a.s.ab.localeCompare(b.s.ab)) || b.offen-a.offen);
+function gMahnZeile(p){
+  const s = p.s, feld = (nr, raus, vorher) => raus ? '<span class="gt-st raus">✓ raus am '+gKurz(raus)+'</span>' : s.ruht ? '–'
+    : s.schritt === nr ? (s.jetzt ? '<span class="gt-st jetzt">fällig seit '+gKurz(s.ab)+'</span>' : '<span class="gt-st">fällig am '+gKurz(s.ab)+'</span>') : s.schritt > nr ? '<span class="gt-st">übersprungen</span>' : '<span class="gt-st">'+vorher+' Tage danach</span>';
+  const name = ['', 'Erinnerung', '2. Mahnung', 'Letzte Mahnung', 'Mahnbescheid'][s.schritt];
+  return '<tr><td><b>'+esc(p.name)+'</b><small>'+esc(p.nr)+'</small></td><td class="r" data-l="Betrag"><b>'+geur(p.offen)+'</b></td><td data-l="Fällig"><span>'+gKurz(p.f)+'<small>'+gTage(p.f)+(gTage(p.f)===1?' Tag':' Tage')+' über</small></span></td>'
+    + '<td data-l="Erinnerung">'+feld(1,s.e,MAHN_TAGE[0])+'</td><td data-l="2. Mahnung">'+feld(2,s.z,MAHN_TAGE[1])+'</td><td data-l="Letzte Mahnung">'+feld(3,s.l,MAHN_TAGE[2])+'</td>'
+    + '<td class="gt-kn">'+(s.ruht ? '<span class="gt-st ruht">'+esc(p.klaerung.text)+'</span>' : s.jetzt ? '<a class="btn aktion" href="'+esc(G.links.mahnen)+'" target="_blank" rel="noopener" title="Öffnet das Mahnwesen in Sky">'+name+'</a>' : '<span class="neben klein">'+name+' ab '+gKurz(s.ab)+'</span>')+'</td></tr>';
+}
+function renderGMahn(){
+  const l = gMahnListe(), jetzt = l.filter(p => p.s.jetzt), kurz = gTeil === 'uebersicht', zeig = kurz ? jetzt.slice(0,3) : l, z = n => jetzt.filter(p => p.s.schritt === n).length;
+  $('g-mahnkpi').innerHTML = gKpi('Erinnerung fällig', z(1), 'noch keine rausgegangen') + gKpi('2. Mahnung fällig', z(2), 'Erinnerung ist raus') + gKpi('Letzte Mahnung fällig', z(3) + (z(4) ? ' + '+z(4) : ''), z(4) ? z(4)+'-mal danach nicht bezahlt: Mahnbescheid prüfen' : 'zwei Mahnungen sind raus') + gKpi('Angehalten', l.filter(p => p.s.ruht).length, 'in Klärung mit dem Kunden');
+  $('g-mahn').innerHTML = gKopf(kurz ? 'Jetzt mahnen' : 'Alle überfälligen Rechnungen', kurz ? (jetzt.length > 3 ? 'die dringendsten 3 von '+jetzt.length+' · ' : '')+'<a class="mm-link" href="#geld/mahnwesen">alle ansehen</a>' : 'Der Knopf öffnet Sky, dort geht die Mahnung raus')
+    + (zeig.length ? '<div class="tab-wrap"><table class="gt-t gt-breit"><thead><tr><th>Kunde</th><th class="r">Betrag</th><th>Fällig</th><th>Erinnerung</th><th>2. Mahnung</th><th>Letzte Mahnung</th><th>Nächster Schritt</th></tr></thead><tbody>'+zeig.map(gMahnZeile).join('')+'</tbody></table></div>' : '<div class="leer">Zurzeit ist nichts zu mahnen.</div>')
+    + (kurz ? '' : '<p class="gt-hinweis" style="padding:0 14px 12px">Fristen: Erinnerung '+MAHN_TAGE[0]+' Tage nach Fälligkeit, 2. Mahnung '+MAHN_TAGE[1]+' Tage danach, letzte Mahnung weitere '+MAHN_TAGE[2]+' Tage danach. Vor dem Mahnen in Sky prüfen, ob inzwischen bezahlt ist.</p>');
+}
+function renderGPosten(){
+  const je = {}; G.posten.forEach(p => { const m = p.d.slice(0,7); je[m] = (je[m]||0) + p.offen; });
+  const mon = Object.keys(je).filter(m => Math.abs(je[m]) >= 0.005).sort().reverse().map(m => ({m, offen:je[m], bezahlt:(G.monate.find(x => x.m === m)||{}).bezahlt}));
+  const name = m => MON[+m.slice(5)-1]+' '+m.slice(0,4);
+  const tab = '<h2>Offene Posten nach Monaten <span class="gt-leg"><span><i style="background:#2563eb"></i>bezahlt</span><span><i style="background:#fdba74"></i>offen</span></span><small>brutto</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th><th class="nur-gross"></th><th class="r">Bezahlt</th><th class="r">Offen</th></tr></thead><tbody>'
+    + mon.map(x => '<tr><td><button type="button" class="gt-monat" data-gmonat="'+x.m+'">'+name(x.m)+'</button></td><td class="nur-gross">'+(x.bezahlt != null ? '<div class="gt-balken"><div style="width:'+Math.max(0,Math.min(100,x.bezahlt/(x.bezahlt+x.offen)*100))+'%"></div></div>' : '')+'</td><td class="r">'+(x.bezahlt != null ? geur(x.bezahlt) : '–')+'</td><td class="r"><b>'+geur(x.offen)+'</b></td></tr>').join('')
+    + '<tr class="summe"><td>Gesamt</td><td class="nur-gross"></td><td class="r">'+geur(gSumme(mon,x=>x.bezahlt))+'</td><td class="r">'+geur(gSumme(mon,x=>x.offen))+'</td></tr></tbody></table></div><p class="gt-hinweis">Ist ein Monat ganz bezahlt, verschwindet er. Klick auf den Monat zeigt seine Rechnungen.</p>';
+  $('g-monate').innerHTML = tab; $('g-monate2').innerHTML = tab;
+  const l = G.posten.filter(p => p.offen !== 0 && (!gMonat || p.d.startsWith(gMonat))).sort((a,b) => a.f.localeCompare(b.f) || b.offen-a.offen), zeig = gAlle ? l : l.slice(0,15);
+  $('g-posten').innerHTML = gKopf(gMonat ? 'Offene Rechnungen '+name(gMonat) : 'Alle offenen Rechnungen', gMonat ? '<button type="button" class="gt-monat" data-gmonat="">alle Monate zeigen</button>' : l.length+' Rechnungen, älteste Fälligkeit zuerst')
+    + '<div class="tab-wrap"><table class="gt-t"><thead><tr><th>Kunde</th><th class="nur-gross">Rechnung vom</th><th>Fällig</th><th class="r">Offen</th></tr></thead><tbody>'
+    + zeig.map(p => { const t = gTage(p.f); return '<tr><td><b>'+esc(p.name)+'</b><small>'+esc(p.nr)+'</small></td><td class="nur-gross">'+kdDatum(p.d)+'</td><td>'+gKurz(p.f)+' '+(p.offen > 0 && t > 0 ? badge(t+' T. über','rot') : '')+'</td><td class="r"><b>'+geur(p.offen)+'</b></td></tr>'; }).join('')
+    + '</tbody></table></div>' + (l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-galle="1">Alle '+l.length+' anzeigen</button>' : '');
+}
+function gUmsatz(){
+  const j = +G.stand.slice(0,4), m = +G.stand.slice(5,7), voll = m > 1 ? {j, m:m-1} : {j:j-1, m:12}, U = (a,b) => ((G.umsatz[a]||[])[b-1]) || 0;
+  const vor = voll.m > 1 ? U(voll.j,voll.m-1) : U(voll.j-1,12), bis = a => (G.umsatz[a]||[]).slice(0,voll.m).reduce((s,x)=>s+x,0);
+  return {...voll, U, vor, vorName:MON[(voll.m+10)%12], jetzt:U(voll.j,voll.m), vj:U(voll.j-1,voll.m), sum:bis(voll.j), sumVj:bis(voll.j-1), lauf:{j, m, u:U(j,m)}};
+}
+function gSaeulen(b, h){
+  const u = gUmsatz(), a = u.lauf.j === u.j ? u.j : u.j, w = [a-1, a], max = Math.max(1, ...w.flatMap(j => G.umsatz[j]||[])), sch = Math.ceil(max/4e5) * 1e5, oben = sch*4, L = 40, y = v => h-24-(v/oben)*(h-36), br = (b-L)/12, s = Math.min(18,(br-10)/2);
+  let t = '';
+  for(let i=0;i<=4;i++) t += '<line x1="'+L+'" x2="'+b+'" y1="'+y(i*sch)+'" y2="'+y(i*sch)+'" stroke="#e2e8f0"/><text class="gb" x="'+(L-8)+'" y="'+(y(i*sch)+4)+'" text-anchor="end">'+i*sch/1000+'</text>';
+  for(let m=1;m<=12;m++){ const x = L+(m-1)*br+(br-2*s-2)/2; w.forEach((j,k) => { const v = u.U(j,m); if(v <= 0) return; const lauf = j === u.lauf.j && m === u.lauf.m, y0 = y(v), xx = x+k*(s+2), hh = h-24-y0, r = Math.min(4,hh);
+      t += '<path d="M'+xx+' '+(h-24)+'v'+(-(hh-r))+'q0 '+(-r)+' '+r+' '+(-r)+'h'+(s-2*r)+'q'+r+' 0 '+r+' '+r+'v'+(hh-r)+'z" fill="'+(k ? '#2563eb' : '#a8b5c7')+'"'+(lauf ? ' opacity=".45"' : '')+'>'+(gVerdeckt ? '' : '<title>'+MON[m-1]+' '+j+': '+eur(v)+(lauf ? ' (läuft noch)' : '')+'</title>')+'</path>'; });
+    t += '<text x="'+(x+s+1)+'" y="'+(h-6)+'" text-anchor="middle">'+MON[m-1].slice(0,3)+'</text>'; }
+  return '<h2>Umsatz je Monat <span class="gt-leg"><span><i style="background:#2563eb"></i>'+a+'</span><span><i style="background:#a8b5c7"></i>'+(a-1)+'</span></span><small>in Tausend Euro, netto</small></h2><svg viewBox="0 0 '+b+' '+h+'" style="width:100%;display:block" font-size="11" fill="#64748b" role="img" aria-label="Umsatz je Monat '+a+' und '+(a-1)+'">'+t+'</svg>'+(u.lauf.j === a && u.lauf.u ? '<p class="gt-hinweis">'+MON[u.lauf.m-1]+' läuft noch (heller Balken).</p>' : '');
+}
+function renderGUmsatz(){
+  const u = gUmsatz(), n = u.m, bisN = 'Januar bis '+MON[n-1];
+  $('g-saeulen').innerHTML = gSaeulen(560,235); $('g-saeulen2').innerHTML = gSaeulen(1100,300);
+  $('g-umsatzkpi').innerHTML = gKpi('Umsatz '+MON[n-1]+' '+u.j, g0(u.jetzt), gProz(u.jetzt,u.vor)+' zum '+u.vorName+' · '+gProz(u.jetzt,u.vj)+' zum Vorjahr') + gKpi(bisN+' '+u.j, g0(u.sum), gProz(u.sum,u.sumVj)+' zum Vorjahr')
+    + gKpi(MON[u.lauf.m-1]+' '+u.lauf.j+' bisher', g0(u.lauf.u), 'Stand '+gKurz(G.stand)+', läuft noch') + gKpi('Schnitt je Monat '+u.j, g0(u.sum/n), 'Vorjahr '+g0(u.sumVj/n));
+  $('g-bwa').innerHTML = '<h2>Kleine BWA: Umsatz <small>netto</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th><th class="r">'+u.j+'</th><th class="r">'+(u.j-1)+'</th><th class="r">Unterschied</th></tr></thead><tbody>'
+    + Array.from({length:n},(_,i)=>i+1).map(m => '<tr><td>'+MON[m-1]+'</td><td class="r">'+g0(u.U(u.j,m))+'</td><td class="r">'+g0(u.U(u.j-1,m))+'</td><td class="r">'+gProz(u.U(u.j,m),u.U(u.j-1,m))+'</td></tr>').join('')
+    + '<tr class="summe"><td>'+bisN+'</td><td class="r">'+g0(u.sum)+'</td><td class="r">'+g0(u.sumVj)+'</td><td class="r">'+gProz(u.sum,u.sumVj)+'</td></tr></tbody></table></div><p class="gt-hinweis">Hier steht nur der Umsatz. Löhne, Material und Gewinn fehlen, sie liegen in DATEV.</p>';
+  const max = Math.max(1, ...G.kunden.map(k => k.u));
+  $('g-kunden').innerHTML = '<h2>Größte Kunden '+esc(G.kundenJahr)+' <small>netto, bis '+gKurz(G.stand)+'</small></h2><div class="tab-wrap"><table class="gt-t"><tbody>'+G.kunden.map(k => '<tr><td>'+(k.kd ? '<a class="mm-link" href="#kunden/'+encodeURIComponent(k.kd)+'">'+esc(k.name)+'</a>' : esc(k.name))+'</td><td class="nur-gross" style="width:32%"><div class="gt-anteil"><div style="width:'+k.u/max*100+'%"></div></div></td><td class="r"><b>'+g0(k.u)+'</b></td></tr>').join('')+'</tbody></table></div>';
+}
+const gFreiKey = x => 'freigabe:'+normT((x.lieferant||'')+' '+(x.nr||(x.betrag??'')+' '+(x.faellig||'')));
+const gFreiAufgabe = x => DB.rows.find(r => r.bezug === gFreiKey(x) && r.status !== 'verworfen');
+function renderGFrei(){
+  const b = A('buchhaltung') || {}, l = b.eingang_faellig||[];
+  $('g-frei').innerHTML = gKopf('Rechnungen, die du freigeben sollst', 'Freigeben setzt „Überweisen“ auf deine Liste, bezahlt wird nichts von selbst')
+    + (l.length ? '<div class="tab-wrap"><table class="gt-t gt-karten"><thead><tr><th>Lieferant</th><th class="r">Betrag</th><th>Fällig</th><th></th></tr></thead><tbody>'+l.map((x,i) => { const r = gFreiAufgabe(x), d = datumAus(x.faellig), t = d ? Math.round((jetztTag()-d)/864e5) : null;
+        const stand = !r ? '' : r.status === 'erledigt' ? badge('erledigt','gruen') : /^Klären/.test(r.titel) ? badge('wird geklärt, steht auf deiner Liste','gelb') : badge('freigegeben, überweisen steht auf deiner Liste','gruen');
+        return '<tr><td><b>'+esc(x.lieferant)+'</b><small>'+esc(x.nr||'')+'</small></td><td class="r" data-l="Betrag"><b>'+(x.betrag != null ? geur(x.betrag) : 'unbekannt')+'</b></td><td data-l="Fällig"><span>'+esc(d ? d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : x.faellig||'–')+' '+(t > 0 ? badge(t+' T. über','rot') : '')+'</span></td><td class="gt-kn">'+(stand || '<div class="gt-knoepfe"><button type="button" class="btn aktion" data-gfrei="'+i+'">Freigeben</button><button type="button" class="btn btn-o" data-gklaer="'+i+'">Klären</button></div>')+'</td></tr>'; }).join('')+'</tbody></table></div>' : '<div class="leer">Keine Rechnung wartet auf deine Freigabe.</div>');
+}
+async function gFreigeben(i, klaeren){
+  const x = (A('buchhaltung').eingang_faellig||[])[i]; if(!x) return;
+  if(!DB.an) return location.hostname === 'localhost' || location.protocol === 'file:' ? anmeldeFenster() : meldung('Noch keine Verbindung zu deinen Aufgaben. Bitte gleich noch einmal.');
+  const wer = String(x.lieferant||'')+(x.nr ? ' '+x.nr : ''), am = jetztTag().toLocaleDateString('de-DE');
+  await schreiben({key:gFreiKey(x), art:'agent', titel:(klaeren ? 'Klären: Rechnung ' : 'Überweisen: ')+wer, was:(x.betrag != null ? eur(x.betrag)+', ' : '')+'fällig '+String(x.faellig||'unbekannt').replace(/\.$/,'')+(klaeren ? '. Am '+am+' im Dashboard zum Klären vorgemerkt, noch nicht freigegeben.' : '. Freigegeben am '+am+' im Dashboard, noch nicht bezahlt.'), d:jetztTag(), row:null},
+    {}, klaeren ? 'Zum Klären auf deiner Liste' : 'Freigegeben. „Überweisen“ steht auf deiner Liste.');
+}
+function renderGeldKopf(){
+  const b = A('buchhaltung') || {}, summe = l => (l||[]).reduce((s,x)=>s+(Number(x.betrag ?? x.brutto)||0),0), frei = b.eingang_faellig||[], ueber = frei.filter(x => { const d = datumAus(x.faellig); return d && d < jetztTag(); }).length;
+  const mahnen = G ? gMahnListe().filter(p => p.s.jetzt).length : 0, abr = ((D.auftraege||{}).woche||[]).filter(w => w.stand === 'abrechnen').length, zahl = {mahnwesen:mahnen, freigaben:frei.filter(x => !gFreiAufgabe(x)).length, einsaetze:abr};
+  $('g-reiter').innerHTML = GT.map(([id,t]) => '<a href="#geld/'+id+'" class="'+(id===gTeil?'an':'')+'"'+(id===gTeil?' aria-current="page"':'')+'>'+t+(zahl[id] ? '<span class="zahl">'+zahl[id]+'</span>' : '')+'</a>').join('');
+  const an = $('g-reiter').querySelector('.an'); if(an && an.offsetParent) $('g-reiter').scrollLeft = an.offsetLeft - 40;
+  document.querySelectorAll('#s-geld [data-gt]').forEach(k => { k.hidden = !k.dataset.gt.split(' ').includes(gTeil); if(k.hidden) k.style.display = 'none'; else k.style.display = ''; });
+  if(!G){ $('g-kpi').innerHTML = gKpi('Offene Posten','–','Keine Daten aus Sky') + gKpi('Zur Freigabe', geur(summe(frei)), frei.length+' Rechnung(en)'); return; }
+  const ue = gUeber(), offen = gSumme(G.posten, p => p.offen), us = gSumme(ue, p => p.offen);
+  $('g-kpi').innerHTML = gKpi('Offene Posten gesamt', g0(offen), G.posten.filter(p => p.offen > 0).length+' Kundenrechnungen, brutto') + gKpi('Davon überfällig', '<span class="gt-ab">'+g0(us)+'</span>', ue.length+' Rechnungen, '+g0(offen-us)+' noch nicht fällig')
+    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')) + gKpi('Bankkonto', g0(G.bank), 'Stand '+gKurz(G.stand)+' '+G.stand.slice(11,16)+' Uhr');
+}
+function geldTeil(teil){ gTeil = GT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderGeldKopf(); if(G) renderGMahn(); renderGFrei(); }
 function renderGeld(){
-  const b = A('buchhaltung'); if(!b){ $('s-geld').insertAdjacentHTML('beforeend','<div class="leer">Kein Ergebnis des Buchhaltungs-Agenten.</div>'); return; }
-  const z = b.zahlen||{};
-  const summe = l => (l||[]).reduce((s,x)=>s+(Number(x.betrag ?? x.brutto)||0),0);
-  $('g-stand').textContent = 'Stand Buchhaltungs-Agent ' + b.lauf + ' · Ausgangsrechnungen bis 31.12.2026 in Sky, ab 2027 aus Lexware';
-  $('g-kpi').innerHTML = kpi('Umsatz 2027', '—', 'kommt ab Januar aus Lexware', 'bar-chart-3', 'platzhalter')
-    + kpi('Offene Kundenrechnungen', z.ausgang_offen ? eur(z.ausgang_offen_summe) : '—', z.ausgang_offen ? `${z.ausgang_offen} Rechnungen, ${z.ausgang_ueberfaellig} überfällig` : 'Lexware-Ausgang noch leer', 'file-text', z.ausgang_offen?'':'platzhalter')
-    + kpi('Eingangsrechnungen fällig', eur(summe(b.eingang_faellig)), `${n(b.eingang_faellig)} Rechnung(en)`, 'receipt')
-    + kpi('BAGUS unbezahlt', eur(summe(b.bagus_offen)), `${n(b.bagus_offen)} Rechnungen`, 'hard-hat');
-  const nrTeil = x => x.nr ? ` <span class="neben">· ${esc(x.nr)}</span>` : '';
-  const betragTeil = x => x.betrag != null ? `<b style="margin-right:8px">${eur(x.betrag)}</b>` : '';
-  const eingangZeilen = (b.eingang_faellig||[]).map(x=>{ const t = x.tage_ueberfaellig ?? tageSeit(x.faellig);
-      return zeile(esc(x.lieferant)+nrTeil(x), `fällig ${esc(x.faellig)}${t>0?`, ${t} Tage überfällig`:''}. Bezahlt wird nur von euch.`, betragTeil(x)+(t>0?badge(t+' T. über','rot'):t===0?badge('heute fällig','orange'):badge('fällig','gelb'))); })
-    .concat((b.belege_fehlen||[]).map(x=>zeile(esc(x.lieferant)+nrTeil(x), [esc(x.was||''), x.konto?'eingegangen in '+esc(x.konto):'', esc(x.datum||'')].filter(Boolean).join(' · '), betragTeil(x)+badge('Beleg fehlt','gelb'))));
-  $('g-eingang').innerHTML = listeKopf('Eingangsrechnungen & Belege','receipt') + (eingangZeilen.join('') || '<div class="leer">Nichts fällig.</div>');
-  $('g-bagus').innerHTML = listeKopf('BAGUS · unbezahlte Rechnungen','hard-hat')
-    + `<table><thead><tr><th>Rechnung</th><th>vom</th><th class="r">Betrag</th><th class="r">Tage</th></tr></thead><tbody>`
-    + (b.bagus_offen||[]).map(x=>`<tr><td><b>${esc(x.nr)}</b></td><td>${esc(datumAus(x.datum)?.toLocaleDateString('de-DE'))}</td><td class="r">${eur(x.brutto)}</td><td class="r">${badge(x.tage, x.tage>=30?'rot':'gelb')}</td></tr>`).join('')
+  const b = A('buchhaltung') || {};
+  const alt = G ? gTage(G.stand.slice(0,10)) : 0;
+  $('g-stand').innerHTML = (G ? 'Offene Posten, Mahnungen und Umsatz aus Sky, Stand '+kdDatum(G.stand)+', '+G.stand.slice(11,16)+' Uhr'+(alt >= 4 ? ' '+badge(alt+' Tage alt, Zahlungen seitdem fehlen','rot') : '') : 'Keine Daten aus Sky in diesem Stand')+' · Eingangsrechnungen vom '+esc(b.lauf ? kdDatum(b.lauf)+' '+b.lauf.slice(11,16)+' Uhr' : '–');
+  if(G){ renderGPosten(); renderGUmsatz(); }
+  else ['g-monate','g-monate2','g-saeulen','g-saeulen2','g-bwa','g-kunden','g-posten','g-mahn'].forEach(id => { $(id).innerHTML = '<div class="leer">Keine Daten aus Sky in diesem Stand.</div>'; });
+  geldTeil(gTeil);
+  const nrTeil = x => x.nr ? ' <span class="neben">· '+esc(x.nr)+'</span>' : '';
+  const belege = (b.belege_fehlen||[]).map(x=>zeile(esc(x.lieferant)+nrTeil(x), [gText(x.was||''), x.konto?'eingegangen in '+esc(x.konto):'', esc(x.datum||'')].filter(Boolean).join(' · '), (x.betrag != null ? '<b style="margin-right:8px">'+geur(x.betrag)+'</b>' : '')+badge('Beleg fehlt','gelb')));
+  $('g-eingang').innerHTML = listeKopf('Belege, die noch fehlen','receipt') + (belege.length ? mitMehr(belege, 5) : '<div class="leer">Kein Beleg fehlt.</div>');
+  $('g-bagus').innerHTML = listeKopf('BAGUS · unbezahlte Rechnungen','hard-hat', '<b>'+geur(summeB(b.bagus_offen))+'</b>')
+    + '<table class="gt-t"><thead><tr><th>Rechnung</th><th>vom</th><th class="r">Betrag</th><th class="r">Tage</th></tr></thead><tbody>'
+    + (b.bagus_offen||[]).map(x=>{ const d = datumAus(x.datum), t = d ? Math.round((jetztTag()-d)/864e5) : x.tage; return '<tr><td><b>'+esc(x.nr)+'</b></td><td>'+esc(d?.toLocaleDateString('de-DE'))+'</td><td class="r">'+geur(x.brutto)+'</td><td class="r">'+badge(t, t>=30?'rot':'gelb')+'</td></tr>'; }).join('')
     + '</tbody></table>';
   $('g-fristen').innerHTML = listeKopf('Fristen Buchhaltung','alarm-clock')
-    + (b.fristen||[]).map(x=>zeile(esc(x.titel), '', fristBadge(x.frist), 'Eintrag '+esc(x.eintrag))).join('')
-    + listeKopf('Hinweise','info') + (b.hinweise||[]).map(x=>zeile(esc(x.titel), esc(x.was), badge(x.art,'grau'))).join('');
+    + (b.fristen||[]).map(x=>zeile(gText(x.titel), '', fristBadge(x.frist), 'Eintrag '+esc(x.eintrag))).join('')
+    + listeKopf('Hinweise','info') + (b.hinweise||[]).map(x=>zeile(gText(x.titel), gText(x.was), badge(x.art,'grau'))).join('');
+}
+const summeB = l => (l||[]).reduce((s,x)=>s+(Number(x.brutto)||0),0);
+function geldStarten(){
+  $('g-auge').addEventListener('click', () => { gVerdeckt = !gVerdeckt; $('s-geld').classList.toggle('verdeckt', gVerdeckt); $('g-auge').textContent = gVerdeckt ? 'Beträge zeigen' : 'Beträge verbergen'; $('g-auge').setAttribute('aria-pressed', gVerdeckt); if(G) renderGUmsatz(); });
+  $('s-geld').addEventListener('click', e => {
+    const m = e.target.closest('[data-gmonat]'), f = e.target.closest('[data-gfrei],[data-gklaer]');
+    if(m){ gMonat = m.dataset.gmonat; gAlle = !!gMonat; renderGPosten(); if(gTeil !== 'posten') location.hash = 'geld/posten'; else $('g-posten').scrollIntoView({block:'start'}); }
+    else if(e.target.closest('[data-galle]')){ gAlle = true; renderGPosten(); }
+    else if(f){ const kl = 'gklaer' in f.dataset; f.disabled = true; gFreigeben(+(kl ? f.dataset.gklaer : f.dataset.gfrei), kl).finally(() => { f.disabled = false; }); }
+  });
 }
 
 const KD = D.kunden || {fehler:'Kundendaten fehlen in diesem Stand.'};
@@ -1253,6 +1417,7 @@ function seite(){
   document.querySelectorAll('.seite').forEach(e=>e.classList.toggle('an', e.id==='s-'+s));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('aktiv', a.dataset.seite===s));
   if(!$('s-'+s)) { location.hash = 'uebersicht'; return; }
+  if(s==='geld') geldTeil(teil);
   if(s==='winter'){ const r=$('winter-rahmen'); if(!r.src) r.src=r.dataset.src; }
   window.scrollTo(0,0);
 }
@@ -1266,7 +1431,7 @@ function start(){
   $('nz-vertrieb').textContent = v? n(v.wartet_auf_romano) : '';
   $('nz-personal').textContent = o? n(o.wartet_auf_romano) : '';
   $('nz-geld').textContent = b? n(b.wartet_auf_romano) : '';
-  kundenStarten();
+  kundenStarten(); geldStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
 }
@@ -1281,19 +1446,22 @@ const AU_GRUPPEN = [
 ];
 let auFilter = 'alle';
 const auTag = s => !s ? '' : /^\d{4}-/.test(s) ? s.slice(8,10)+'.'+s.slice(5,7)+'.' : s;
-function auZeile(a){
+function auDetail(a){
   const st = [['Beauftragt', a.beauftragt==='ja' ? '✓' : auTag(a.beauftragt)], ['Termin', auTag(a.termin)], ['Gereinigt', auTag(a.gereinigt)],
               ['Nachweis', a.nachweis==='entfällt' ? 'entfällt' : auTag(a.nachweis)], ['Rechnung', a.rechnung.split(' vom ')[0]], ['Bezahlt', auTag(a.bezahlt)]];
   const jetzt = {abrechnen:4, nachweis:3, zahlung:5, laeuft:a.app?2:a.termin?2:1, pruefen:a.termin?-1:1}[a.gruppe] ?? -1;
   const schritte = `<div class="au-schritte">${st.map(([n,w],i)=>`<div class="au-schritt ${w?'ja':i===jetzt?'jetzt':''}">${n}<b>${esc(w || (i===jetzt?'offen':'–'))}</b></div>`).join('')}</div>`;
+  const w = AU.wege[a.kunde], weg = ['abrechnen','nachweis','laeuft','pruefen'].includes(a.gruppe) ? `<div class="au-weg"><b>So entsteht die Rechnung:</b> ${esc(w.text)}<br><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.knopf)}</a></div>` : '';
+  return schritte + (a.hinweis?`<div class="au-hinweis">${esc(a.hinweis)}</div>`:'') + a.text.split('<br>').map(esc).join('<br>') + weg;
+}
+function auZeile(a){
   const sub = {abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'kein Termin im Kalender', a.nachweis && a.nachweis!=='entfällt' ? (a.app?'geprüft ':'Rückmeldung Nachweis ')+auTag(a.nachweis) : ''].filter(Boolean).join(' · '),
     pruefen: a.termin ? 'letzter Termin '+auTag(a.termin) : 'Auftrag vom '+auTag(a.beauftragt)+' · kein Termin',
     nachweis: a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'Auftrag vom '+auTag(a.beauftragt),
     laeuft: a.app ? 'angefordert '+auTag(a.beauftragt) : 'fertig am '+auTag(a.termin)+(a.fortschritt && a.fortschritt[1]>1 ? ` · ${a.fortschritt[0]} von ${a.fortschritt[1]} Terminen vorbei` : ''),
     zahlung: 'Rechnung '+a.rechnung, bezahlt: 'Rechnung '+a.rechnung.split(' vom ')[0]+' · bezahlt '+auTag(a.bezahlt)}[a.gruppe];
-  const w = AU.wege[a.kunde], weg = ['abrechnen','nachweis','laeuft','pruefen'].includes(a.gruppe) ? `<div class="au-weg"><b>So entsteht die Rechnung:</b> ${esc(w.text)}<br><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.knopf)}</a></div>` : '';
-  return zeile(esc(a.titel)+`<span class="au-sub">${esc(sub)}</span>`, schritte + (a.hinweis?`<div class="au-hinweis">${esc(a.hinweis)}</div>`:'') + a.text.split('<br>').map(esc).join('<br>') + weg,
-    `<span class="au-rechts">${a.betrag!=null?`<b>${eur(a.betrag)}</b>`:''}${badge(a.kunde, w.farbe)}</span>`, 'Auftrag '+esc(a.nr));
+  return zeile(esc(a.titel)+`<span class="au-sub">${esc(sub)}</span>`, auDetail(a),
+    `<span class="au-rechts">${a.betrag!=null?`<b>${eur(a.betrag)}</b>`:''}${badge(a.kunde, AU.wege[a.kunde].farbe)}</span>`, 'Auftrag '+esc(a.nr));
 }
 function auZeigen(){
   const l = AU.auftraege.filter(a => auFilter==='alle' || a.kunde===auFilter), z = g => l.filter(a => a.gruppe===g);
@@ -1315,6 +1483,45 @@ function auStarten(){
   auZeigen();
 }
 auStarten();
+const WO_STAND = {abrechnen:['Jetzt abrechnen','orange'], pruefen:['Rechnung prüfen','gelb'], nachweis:['Nachweis fehlt','blau'], teil:['Teiltermin','grau'],
+  geplant:['Geplant','grau'], berechnet:['Berechnet','gruen'], bezahlt:['Bezahlt','gruen']};
+const WO_TAGE = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const woPlus = (iso, n) => { const [j,m,t] = iso.split('-').map(Number); return isoTag(new Date(j, m-1, t+n)); };
+const woMontag = iso => { const [j,m,t] = iso.split('-').map(Number); return woPlus(iso, -((new Date(j, m-1, t).getDay()+6)%7)); };
+const woKW = mo => { const [j,m,t] = woPlus(mo,3).split('-').map(Number); return 1 + Math.floor((Date.UTC(j,m-1,t) - Date.UTC(j,0,1))/6048e5); };
+let woStart = woMontag(isoTag(jetztTag()));
+const woListe = () => ((AU||{}).woche||[]).map((w,i) => ({...w, i}));
+const woStandAm = (w, tag) => tag < w.bis && ['abrechnen','pruefen','nachweis'].includes(w.stand) ? 'teil' : w.stand;
+function woKarte(w, tag){
+  const s = woStandAm(w, tag), [t,f] = WO_STAND[s] || [s,'grau'];
+  return `<button type="button" class="wo-e wo-${f}" data-wo="${w.i}"><span class="wo-nu">${esc(w.nu)}${w.kunde?' · '+esc(w.kunde):''}</span><b>${esc(w.titel)}</b>${w.kunde && w.was?`<span class="wo-was">${esc(w.was)}</span>`:''}${badge(s==='berechnet' && w.rechnung ? w.rechnung : t, f)}</button>`;
+}
+function woZeigen(){
+  const ziel = $('g-woche'); if(!ziel) return;
+  const alle = woListe(); if(!alle.length){ ziel.innerHTML = listeKopf('Einsätze der Woche','calendar-days') + '<div class="leer">Noch keine Termine in diesem Stand.</div>'; return; }
+  const ende = woPlus(woStart,6), hier = alle.filter(w => w.d <= ende && w.bis >= woStart), fertig = hier.filter(w => w.bis <= ende), z = s => fertig.filter(w => w.stand===s).length;
+  const sonst = alle.filter(w => w.stand==='abrechnen' && (w.bis < woStart || w.bis > ende)), heuteIso = isoTag(jetztTag());
+  const knopf = (n, t, zusatz) => `<button type="button" class="btn btn-o" data-wochen="${n}" ${zusatz||''}>${t}</button>`;
+  const tage = WO_TAGE.map((name,i) => { const tag = woPlus(woStart,i), l = hier.filter(w => w.d <= tag && w.bis >= tag);
+    return `<div class="wo-tag${tag===heuteIso?' heute':''}${l.length?'':' ohne'}"><div class="wo-kopf"><b>${name}</b> ${auTag(tag)}</div>${l.map(w => woKarte(w,tag)).join('')}</div>`; }).join('');
+  const zahlen = [['abrechnen','abrechnen','orange'],['pruefen','Rechnung prüfen','gelb'],['nachweis','Nachweis fehlt','blau']].filter(([s]) => z(s)).map(([s,t,f]) => badge(z(s)+' '+t, f)).join(' ');
+  ziel.innerHTML = listeKopf('Einsätze der Woche','calendar-days', `<div class="wo-nav">${knopf(-1,'‹','aria-label="Woche zurück"')}<b>KW ${woKW(woStart)} · ${auTag(woStart)} bis ${auTag(ende)}</b>${knopf(1,'›','aria-label="Woche vor"')}${knopf(0,'Diese Woche')}</div>`)
+    + `<div class="wo-summe">${zahlen || (hier.length ? 'In dieser Woche ist nichts abzurechnen.' : 'Keine Einsätze in dieser Woche.')}${sonst.length ? `<span class="wo-sonst">Aus anderen Wochen noch abrechnen: ${sonst.map(w => `<button type="button" class="wo-link" data-wo="${w.i}">${esc(w.titel)} (${auTag(w.bis)})</button>`).join(' ')}</span>` : ''}</div>`
+    + `<div class="wo-raster">${tage}</div>`;
+}
+function woFenster(i){
+  const w = AU.woche[i], a = AU.auftraege[w.a], [t,f] = WO_STAND[w.stand] || [w.stand,'grau'];
+  $('f-ikon').innerHTML = ikon('calendar-days'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = w.titel; $('f-reiter').innerHTML = '';
+  $('f-inhalt').innerHTML = `<div class="wo-detail"><p>${badge(t,f)} ${esc(w.nu)} · ${auTag(w.d)}${w.bis!==w.d?' bis '+auTag(w.bis):''}${w.rechnung?' · Rechnung '+esc(w.rechnung):''}${a && a.betrag!=null?' · '+eur(a.betrag)+' netto':''}</p>`
+    + (w.hinweis?`<div class="au-hinweis">${esc(w.hinweis)}</div>`:'') + (a ? `<p class="neben klein">Auftrag ${esc(a.nr)}</p>` + auDetail(a) : w.text.split('<br>').map(esc).join('<br>')) + '</div>';
+  $('schleier').classList.add('an');
+}
+$('s-geld').addEventListener('click', e => {
+  const k = e.target.closest('[data-wochen]'), w = e.target.closest('[data-wo]');
+  if(k){ const n = +k.dataset.wochen; woStart = n ? woPlus(woStart, 7*n) : woMontag(isoTag(jetztTag())); woZeigen(); }
+  else if(w) woFenster(+w.dataset.wo);
+});
+woZeigen();
 
 Object.assign(DB, {token:Sitz.token, api:Sitz.api, abmelden(){ Sitz.abmelden(); }});
 start();
