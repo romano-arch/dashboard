@@ -175,9 +175,9 @@ td.r,th.r{text-align:right}
 .gt-reiter a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--neben);font-weight:600;text-decoration:none;white-space:nowrap}
 .gt-reiter a:hover{color:var(--text)} .gt-reiter a.an{color:var(--text);border-bottom-color:var(--firma)}
 .gt-reiter .zahl{font-size:12px;background:var(--orange-h);color:var(--orange);border-radius:999px;padding:1px 8px}
-#s-geld .geld-karte{padding:16px;margin-bottom:16px} #s-geld .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} #s-geld .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
-#s-geld .kpi .wert{font-size:26px;letter-spacing:-.02em} #s-geld .g2{align-items:start} #s-geld .g2>.geld-karte{margin-bottom:0}
-#s-geld .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
+:is(#s-geld,#s-lieferanten) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
+:is(#s-geld,#s-lieferanten) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten) .g2{align-items:start} :is(#s-geld,#s-lieferanten) .g2>.geld-karte{margin-bottom:0}
+:is(#s-geld,#s-lieferanten) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
 .verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
 #g-saeulen,#g-saeulen2{position:relative} [data-gs]{fill:transparent;cursor:pointer;outline:none} [data-gs].an{fill:rgba(15,23,42,.06)}
 .gt-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;background:#fff;border:1px solid var(--rand);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;white-space:nowrap} .gt-tip[hidden]{display:none}
@@ -205,7 +205,7 @@ td.r,th.r{text-align:right}
   .gt-breit td.gt-kn{justify-content:stretch} .gt-breit td.gt-kn::before{content:none} .gt-breit td.gt-kn .aktion,.gt-breit td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
 }
 @media (max-width:767px){ .gt-t:not(.gt-karten):not(.gt-breit) :is(th,td){padding-left:5px;padding-right:5px} }
-@media (max-width:1279px){ #s-geld .g2{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1279px){ :is(#s-geld,#s-lieferanten) .g2{grid-template-columns:minmax(0,1fr)} }
 
 .wo-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px} .wo-nav .btn{min-height:34px;min-width:36px;justify-content:center}
 .wo-summe{padding:10px 14px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--neben);border-bottom:1px solid var(--rand)}
@@ -234,12 +234,16 @@ td.r,th.r{text-align:right}
 .leer{padding:24px 14px;color:var(--neben);text-align:center;font-size:13px}
 
 .kd-leiste{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-#k-suche{flex:1 1 280px;min-width:0;font:inherit;font-size:15px;color:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;min-height:42px}
-#k-suche:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
+#k-suche,.lf-suche{flex:1 1 280px;min-width:0;font:inherit;font-size:15px;color:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;min-height:42px}
+#k-suche:focus-visible,.lf-suche:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
 #k-tabelle td a{color:inherit;font-weight:600;text-decoration:none;display:block}
 #k-tabelle td a:hover,#k-tabelle td a:focus-visible{text-decoration:underline}
 #k-tabelle tbody tr:hover{background:#fbfcfd}
 .kd-kopf{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.lf-wahl{font:inherit;font-size:15px;min-height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;background:#fff;color:inherit;max-width:100%}
+.gt-ein td{overflow-wrap:anywhere} .gt-ein td:first-child,.gt-ein td.r{overflow-wrap:normal}
+.gt-ein td:nth-child(2) small{word-break:break-word}
+.gt-bal{height:10px;min-width:2px;border-radius:0 5px 5px 0;background:#2563eb} .gt-t td a.lf-name{font-weight:600;color:var(--firma);text-underline-offset:3px}
 .kd-kopf p{margin:4px 0 0;color:var(--neben)}
 .balkenzeile{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:6px 14px;font-size:13px}
 .balken{height:10px;border-radius:5px;background:var(--grau-h);overflow:hidden}
@@ -298,6 +302,7 @@ td.r,th.r{text-align:right}
   .oben-leiste:not([hidden]){display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--rand);padding:6px 12px}
   .oben-leiste .ab-knopf{min-height:40px;padding:8px 14px}
   .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
+  .nav.acht a{padding:6px 2px;font-size:10.5px}
   .nav a .zahl{position:absolute;top:2px;left:50%;margin-left:8px;font-size:10px;padding:0 5px;line-height:15px}
   .nav a{position:relative}
   main{padding:14px 12px 90px}
@@ -350,6 +355,7 @@ td.r,th.r{text-align:right}
   <a href="#geld" data-seite="geld"><i data-lucide="wallet"></i><span>Geld</span><span class="zahl" id="nz-geld"></span></a>
   <a href="#auftraege" data-seite="auftraege"><i data-lucide="clipboard-list"></i><span>Aufträge</span><span class="zahl" id="nz-auftraege"></span></a>
   <a href="#kunden" data-seite="kunden"><i data-lucide="building-2"></i><span>Kunden</span></a>
+  <a href="#lieferanten" data-seite="lieferanten" id="nav-lieferanten" hidden style="display:none"><i data-lucide="truck"></i><span class="lbl-lang">Lieferanten</span><span class="lbl-kurz" style="display:none">Liefer.</span></a>
   <a href="#winter" data-seite="winter"><i data-lucide="snowflake"></i><span class="lbl-lang">Winterdienst</span><span class="lbl-kurz" style="display:none">Winter</span></a>
   <div class="nav-unten"><button type="button" class="btn btn-o ab-knopf" data-abmelden><i data-lucide="log-out"></i>Abmelden</button><div class="fuss" id="fuss"></div></div>
 </nav>
@@ -409,7 +415,7 @@ td.r,th.r{text-align:right}
   <!-- GELD (26.12.2026): Reiter über #geld/<reiter>; jede Karte nennt in data-gt, auf welchen Reitern sie steht. Beträge starten verdeckt. -->
   <section class="seite verdeckt" id="s-geld">
     <div class="kopf"><div><h1>Geld</h1><p id="g-stand"></p></div>
-      <div class="knopfleiste"><button type="button" class="btn btn-o verdeckt-knopf" id="g-auge" aria-pressed="true">Beträge zeigen</button></div></div>
+      <div class="knopfleiste"><button type="button" class="btn btn-o verdeckt-knopf" id="g-auge" data-auge aria-pressed="true">Beträge zeigen</button></div></div>
     <nav class="gt-reiter" id="g-reiter" aria-label="Bereiche der Seite Geld"></nav>
     <div class="gitter g4 abschnitt" id="g-kpi" data-gt="uebersicht posten"></div>
     <div class="gitter g2 abschnitt" data-gt="uebersicht"><div class="karte geld-karte" id="g-monate"></div><div class="karte geld-karte" id="g-saeulen"></div></div>
@@ -442,6 +448,14 @@ td.r,th.r{text-align:right}
       <div class="karte liste" id="k-tabelle"></div>
     </div>
     <div id="k-blatt" hidden></div>
+  </section>
+
+  <!-- LIEFERANTEN (26.12.2026): Reiter wie „Geld“ über #lieferanten/<reiter>, Blatt über #lieferanten/blatt/<Name>. Daten: vorschau\geld\lieferanten_sammeln.py -->
+  <section class="seite verdeckt" id="s-lieferanten">
+    <div class="kopf"><div><h1>Lieferanten</h1><p id="lf-stand"></p></div>
+      <div class="knopfleiste"><button type="button" class="btn btn-o verdeckt-knopf" data-auge aria-pressed="true">Beträge zeigen</button></div></div>
+    <nav class="gt-reiter" id="lf-reiter" aria-label="Bereiche der Seite Lieferanten"></nav>
+    <div id="lf-inhalt"></div>
   </section>
 
 <section class="seite" id="s-auftraege">
@@ -1239,6 +1253,9 @@ function renderGKosten(){
     + '</tbody></table></div><p class="gt-hinweis"><b>Das ist noch nicht der Gewinn.</b> Es fehlen Löhne, Kredite, Steuern und Abschreibung. Autos und große Geräte stehen beim Monat unter „Anschaffungen“ und sind hier nicht abgezogen. Rechnungen zählen in dem Monat, der auf der Rechnung steht. Klick auf einen Monat zeigt seine Rechnungen.</p>';
   renderGKoMonat();
 }
+const gZahlung = x => x.wie ? badge((x.wie === 'Karte' ? 'mit Karte bezahlt' : x.wie+' '+gKurz(x.bez)),'gruen') : x.d > gPlus(G.eingang.auszug||'2000-01-01',-14) ? badge('noch nicht zu sehen','grau') : badge('keine Zahlung gefunden','gelb');
+const gEinTabelle = zeig => '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Datum</th><th>Lieferant</th><th class="nur-gross">Kostenart</th><th class="r nur-gross">Netto</th><th class="r">Brutto</th><th>Zahlung</th></tr></thead><tbody>'
+      + zeig.map(x => { const div = x.lief === 'Diverse Lieferanten'; return '<tr><td>'+gKurz(x.d)+'</td><td>'+(div ? '<b>'+gText(x.text)+'</b>' : lfName(x.lief))+'<small>'+esc(x.nr)+(div || x.text === x.lief ? '' : ' · '+gText(x.text))+'</small></td><td class="nur-gross neben">'+esc(x.art)+(x.gebucht ? '' : '<small>noch nicht gebucht</small>')+'</td><td class="r nur-gross">'+geur(x.netto)+'</td><td class="r"><b>'+geur(x.brutto)+'</b></td><td>'+gZahlung(x)+'</td></tr>'; }).join('')+'</tbody></table></div>';
 function renderGKoMonat(){
   const E = G.eingang, u = gUmsatz(), j = +gKoMonat.slice(0,4), m = +gKoMonat.slice(5), name = MON[m-1]+' '+j, a = gKo(j,m)||{}, b = gKo(j-1,m), lauf = j === u.lauf.j && m === u.lauf.m, da = !!gKo(j,m);
   const diff = (x,y) => b ? (Math.abs(x-y) < .5 ? '–' : gb((x > y ? '+' : '')+(x-y).toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}))) : '–';
@@ -1248,11 +1265,9 @@ function renderGKoMonat(){
     + z('<b>Umsatz</b>', U, Uv) + gr.map(g => z('<button type="button" class="gt-monat" data-gkg="'+esc(g)+'">'+esc(g)+'</button>', a[g]||0, b ? b[g]||0 : null)).join('') + z('Kosten gesamt', s, sv, 'summe') + (lauf ? '' : z('Bleibt vor Löhnen', U-s, sv == null ? null : Uv-sv, 'summe'))
     + (a[gANSCH] || (b||{})[gANSCH] ? z('<button type="button" class="gt-monat" data-gkg="'+gANSCH+'">'+gANSCH+'</button><small>nicht abgezogen</small>', a[gANSCH]||0, b ? b[gANSCH]||0 : null) : '')+'</tbody></table></div>' : '<div class="leer">Für diesen Monat sind noch keine Eingangsrechnungen eingelesen.</div>');
   const alle = E.rechnungen.filter(x => x.d.startsWith(gKoMonat)), l = alle.filter(x => !gKoGruppe || x.g === gKoGruppe), zeig = gKoAlle ? l : l.slice(0,15), bez = alle.filter(x => x.wie);
-  const stand = x => x.wie ? badge((x.wie === 'Karte' ? 'mit Karte bezahlt' : x.wie+' '+gKurz(x.bez)),'gruen') : x.d > gPlus(E.auszug||'2000-01-01',-14) ? badge('noch nicht zu sehen','grau') : badge('keine Zahlung gefunden','gelb');
   $('g-ein').innerHTML = gKopf('Eingangsrechnungen '+name+(gKoGruppe ? ': '+esc(gKoGruppe) : ''), gKoGruppe ? '<button type="button" class="gt-monat" data-gkg="">alle Kostenarten zeigen</button>' : alle.length+' Rechnungen, bei '+bez.length+' ist die Zahlung nachgewiesen')
-    + (l.length ? '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Datum</th><th>Lieferant</th><th class="nur-gross">Kostenart</th><th class="r nur-gross">Netto</th><th class="r">Brutto</th><th>Zahlung</th></tr></thead><tbody>'
-      + zeig.map(x => { const div = x.lief === 'Diverse Lieferanten'; return '<tr><td>'+gKurz(x.d)+'</td><td><b>'+gText(div ? x.text : x.lief)+'</b><small>'+esc(x.nr)+(div || x.text === x.lief ? '' : ' · '+gText(x.text))+'</small></td><td class="nur-gross neben">'+esc(x.art)+(x.gebucht ? '' : '<small>noch nicht gebucht</small>')+'</td><td class="r nur-gross">'+geur(x.netto)+'</td><td class="r"><b>'+geur(x.brutto)+'</b></td><td>'+stand(x)+'</td></tr>'; }).join('')
-      + '</tbody></table></div>'+(l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-gkalle="1">Alle '+l.length+' anzeigen</button>' : '') : '<div class="leer">Keine Rechnungen.</div>')
+    + (l.length ? gEinTabelle(zeig)
+      + (l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-gkalle="1">Alle '+l.length+' anzeigen</button>' : '') : '<div class="leer">Keine Rechnungen.</div>')
     + '<p class="gt-hinweis" style="padding:0 14px 12px">Rechnungen aus Sky, Stand '+kdDatum(E.stand)+'. Überweisungen laut Sky, Abbuchungen laut Kontoauszug bis '+(E.auszug ? kdDatum(E.auszug) : '–')+'. „Keine Zahlung gefunden“ heißt nicht, dass sie offen ist, zum Beispiel bei Sammelzahlungen.</p>';
 }
 function renderGBank(){
@@ -1313,7 +1328,8 @@ function renderGeld(){
 }
 const summeB = l => (l||[]).reduce((s,x)=>s+(Number(x.brutto)||0),0);
 function geldStarten(){
-  $('g-auge').addEventListener('click', () => { gVerdeckt = !gVerdeckt; $('s-geld').classList.toggle('verdeckt', gVerdeckt); $('g-auge').textContent = gVerdeckt ? 'Beträge zeigen' : 'Beträge verbergen'; $('g-auge').setAttribute('aria-pressed', gVerdeckt); if(G) renderGUmsatz(); });
+  document.querySelectorAll('[data-auge]').forEach(k => k.addEventListener('click', () => { gVerdeckt = !gVerdeckt; ['s-geld','s-lieferanten'].forEach(id => $(id).classList.toggle('verdeckt', gVerdeckt));
+    document.querySelectorAll('[data-auge]').forEach(x => { x.textContent = gVerdeckt ? 'Beträge zeigen' : 'Beträge verbergen'; x.setAttribute('aria-pressed', gVerdeckt); }); if(G) renderGUmsatz(); }));
   $('s-geld').addEventListener('pointerover', e => { if(e.pointerType === 'mouse') gTip(e.target.closest('[data-gs]')); });
   $('s-geld').addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') gTip(null); });
   $('s-geld').addEventListener('focusin', e => { const s = e.target.closest('[data-gs]'); if(s) gTip(s); });
@@ -1485,13 +1501,117 @@ function kundenStarten(){
   $('s-kunden').addEventListener('submit', e => { if(e.target.matches('.kk-form')){ e.preventDefault(); kkSpeichern(e.target); } });
 }
 
+const L = D.lieferanten || null, LT = [['uebersicht','Übersicht'],['nachunternehmer','Nachunternehmer'],['firmen','Lieferanten'],['rechnungen','Rechnungen'],['artikel','Artikel und Preise']];
+const LF = {teil:'uebersicht', blatt:'', gruppe:'', monat:'', wort:{firmen:'', rechnungen:'', artikel:''}, alle:false}, lNU = 'Nachunternehmer', lDIV = 'Diverse Lieferanten';
+const lAnzeige = l => l.n === lDIV ? 'Einzelkäufe' : l.n;
+const lLink = l => '<a class="lf-name" href="#lieferanten/blatt/'+encodeURIComponent(l.n)+'">'+esc(lAnzeige(l))+'</a>';
+const lfName = roh => { const l = L && L.liste.find(x => x.namen.includes(roh)); return l ? lLink(l) : '<b>'+esc(roh)+'</b>'; };
+const lSum = (l, j, bis) => gSumme(Array.from({length:bis}, (_,i) => l.m[gM(j,i+1)]||0), x => x);
+const lWort = (t, w) => w.toLowerCase().split(/\s+/).every(x => t.toLowerCase().includes(x));
+const lEinsaetze = name => ((D.auftraege||{}).woche||[]).filter(w => (w.bis||w.d) >= isoTag(jetztTag()) && (!name || w.nu === name)).sort((a,b) => a.d.localeCompare(b.d));
+const lMehr = (l, zeig) => l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-lfalle="1">Alle '+l.length+' anzeigen</button>' : '';
+const lSuche = (platz) => '<input type="search" class="lf-suche" id="lf-suche" placeholder="'+platz+'" aria-label="'+platz+'" autocomplete="off" value="'+esc(LF.wort[LF.teil])+'">';
+const lBalken = (w, max) => '<div class="gt-bal" style="width:'+Math.max(0,Math.min(100,w/max*100))+'%"></div>';
+function lTabelleFirmen(l, u, mitArt){
+  return '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Name</th>'+(mitArt ? '<th class="nur-gross">Art</th>' : '')+'<th class="r">'+u.j+'</th><th class="r">'+(u.j-1)+'</th><th class="r nur-gross">Veränderung</th><th class="nur-gross">Letzte Rechnung</th></tr></thead><tbody>'
+    + l.map(x => { const a = lSum(x,u.j,u.m), b = lSum(x,u.j-1,u.m); return '<tr><td>'+lLink(x)+(x.zusatz ? '<small>'+esc(x.zusatz)+'</small>' : '')+'</td>'+(mitArt ? '<td class="nur-gross neben">'+esc(x.g)+'</td>' : '')+'<td class="r"><b>'+(a ? g0(a) : '–')+'</b></td><td class="r">'+(b ? g0(b) : '–')+'</td><td class="r nur-gross">'+(a > 0 && b > 0 ? lProz(a,b) : '–')+'</td><td class="nur-gross">'+kdDatum(x.letzte)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+}
+const lProz = (a, b) => { const p = (a/b-1)*100; if(!(a > 0 && b > 0)) return '–'; if(Math.abs(p) < .05) return 'gleich'; return '<span class="'+(p > 0 ? 'gt-ab' : 'gt-auf')+'">'+(p < 0 ? '▼ ' : '▲ ')+Math.abs(p).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %</span>'; };
+function lEinsatzListe(l, mitName){
+  const zeig = LF.alle ? l : l.slice(0,10);
+  return l.length ? '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Datum</th>'+(mitName ? '<th>Wer</th>' : '')+'<th>Einsatz</th></tr></thead><tbody>'+zeig.map(w => '<tr><td style="white-space:nowrap">'+gKurz(w.d)+(w.bis && w.bis !== w.d ? ' bis '+gKurz(w.bis) : '')+'</td>'+(mitName ? '<td><b>'+esc(w.nu)+'</b></td>' : '')+'<td>'+(w.kunde ? esc(w.kunde)+' · ' : '')+esc(w.titel)+'<small>'+esc(w.was||'')+'</small></td></tr>').join('')+'</tbody></table></div>'+lMehr(l,zeig) : '<div class="leer">Kein Einsatz im Kalender eingetragen.</div>';
+}
+function lUebersicht(u){
+  const je = j => gSumme(L.liste, l => lSum(l,j,u.m)), nu = j => gSumme(L.liste.filter(l => l.g === lNU), l => lSum(l,j,u.m)), a = je(u.j), b = je(u.j-1), frei = ((A('buchhaltung')||{}).eingang_faellig||[]), zeit = MON[0]+' bis '+MON[u.m-1];
+  const top = [...L.liste].sort((x,y) => lSum(y,u.j,u.m)-lSum(x,u.j,u.m)).slice(0,10), max = Math.max(1, lSum(top[0],u.j,u.m));
+  const gr = {}; L.liste.forEach(l => { const g = gr[l.g] = gr[l.g]||{a:0,b:0}; g.a += lSum(l,u.j,u.m); g.b += lSum(l,u.j-1,u.m); }); const gl = Object.entries(gr).sort((x,y) => y[1].a-x[1].a), gmax = Math.max(1,...gl.map(x => x[1].a));
+  return '<div class="gitter g4 abschnitt">'+gKpi('Ausgaben '+u.j, g0(a), zeit+', netto · '+lProz(a,b)+' zum Vorjahr')+gKpi('Davon Nachunternehmer', g0(nu(u.j)), a ? gb(Math.round(nu(u.j)/a*100)+' %')+' der Ausgaben' : '')
+    + gKpi('Wartet auf Freigabe', frei.length, '<a class="mm-link" href="#geld/freigaben">'+(frei.length === 1 ? 'Rechnung ansehen' : 'Rechnungen ansehen')+'</a>')+gKpi('Lieferanten '+u.j, L.liste.filter(l => l.c[u.j] && l.n !== lDIV).length, 'mit mindestens einer Rechnung')+'</div>'
+    + '<div class="gitter g2 abschnitt"><div class="karte geld-karte"><h2>Die 10 größten <small>netto, '+zeit+' '+u.j+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'
+    + top.map(l => '<tr><td>'+lLink(l)+'<small>'+esc(l.g)+'</small></td><td class="nur-gross" style="width:32%">'+lBalken(lSum(l,u.j,u.m),max)+'</td><td class="r"><b>'+g0(lSum(l,u.j,u.m))+'</b></td></tr>').join('')+'</tbody></table></div></div>'
+    + '<div class="karte geld-karte"><h2>Wofür das Geld ausgegeben wird <small>netto</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Art</th><th class="nur-gross"></th><th class="r">'+u.j+'</th><th class="r">'+(u.j-1)+'</th></tr></thead><tbody>'
+    + gl.map(([g,x]) => '<tr><td><button type="button" class="gt-monat" data-lfzu="'+esc(g)+'">'+esc(g)+'</button></td><td class="nur-gross" style="width:24%">'+lBalken(x.a,gmax)+'</td><td class="r"><b>'+g0(x.a)+'</b></td><td class="r">'+g0(x.b)+'</td></tr>').join('')
+    + '</tbody></table></div><p class="gt-hinweis">Jeder Lieferant zählt hier ganz zu der Art, für die er meistens Rechnungen schreibt. Darum weichen die Zahlen leicht von der kleinen BWA ab. Anschaffungen sind enthalten.</p></div></div>';
+}
+function lNachunternehmer(u){
+  const l = L.liste.filter(x => x.g === lNU && (lSum(x,u.j,12) || lSum(x,u.j-1,12))).sort((x,y) => lSum(y,u.j,u.m)-lSum(x,u.j,u.m) || lSum(y,u.j-1,u.m)-lSum(x,u.j-1,u.m)), top = l.slice(0,4), rest = l.slice(4), a = gSumme(l,x => lSum(x,u.j,u.m)), b = gSumme(l,x => lSum(x,u.j-1,u.m)), ein = lEinsaetze(''), ue = u.sum;
+  const zelle = (x,m) => x.m[gM(u.j,m)] ? g0(x.m[gM(u.j,m)]) : '–', monate = Array.from({length:u.m},(_,i) => u.m-i);
+  return '<div class="gitter g3 abschnitt">'+gKpi('Kosten '+u.j, g0(a), MON[0]+' bis '+MON[u.m-1]+', netto · '+lProz(a,b)+' zum Vorjahr')+gKpi('Schnitt je Monat', g0(a/u.m), 'Vorjahr '+g0(b/u.m))+gKpi('Anteil am Umsatz', gb((ue ? a/ue*100 : 0).toLocaleString('de-DE',{maximumFractionDigits:1})+' %'), 'Vorjahr '+gb((u.sumVj ? b/u.sumVj*100 : 0).toLocaleString('de-DE',{maximumFractionDigits:1})+' %'))+'</div>'
+    + '<div class="abschnitt karte liste">'+gKopf('Nachunternehmer', 'Klick auf den Namen öffnet das Blatt')+lTabelleFirmen(l,u)+'</div>'
+    + '<div class="abschnitt karte liste">'+gKopf('Kosten je Monat '+u.j, 'netto, nach Rechnungsdatum')+'<div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th>'+top.map(x => '<th class="r nur-gross">'+esc(x.n.split(' ').slice(0,2).join(' '))+'</th>').join('')+(rest.length ? '<th class="r nur-gross">Übrige</th>' : '')+'<th class="r">Gesamt</th></tr></thead><tbody>'
+    + monate.map(m => '<tr><td>'+MON[m-1]+'</td>'+top.map(x => '<td class="r nur-gross">'+zelle(x,m)+'</td>').join('')+(rest.length ? '<td class="r nur-gross">'+(gSumme(rest,x => x.m[gM(u.j,m)]) ? g0(gSumme(rest,x => x.m[gM(u.j,m)])) : '–')+'</td>' : '')+'<td class="r"><b>'+g0(gSumme(l,x => x.m[gM(u.j,m)]))+'</b></td></tr>').join('')+'</tbody></table></div></div>'
+    + '<div class="abschnitt karte liste">'+gKopf('Nächste Einsätze', 'aus dem Google-Kalender')+lEinsatzListe(ein,true)+'</div>';
+}
+function lFirmenListe(u){
+  const w = LF.wort.firmen.trim(), l = L.liste.filter(x => w ? lWort([x.n,x.zusatz,x.g,lAnzeige(x)].join(' '), w) : (LF.gruppe ? x.g === LF.gruppe : x.g !== lNU) && (x.c[u.j]||x.c[u.j-1])).sort((x,y) => lSum(y,u.j,u.m)-lSum(x,u.j,u.m) || y.letzte.localeCompare(x.letzte)), zeig = LF.alle || w ? l : l.slice(0,25);
+  return gKopf(w ? 'Gefunden' : LF.gruppe || 'Alle Lieferanten ohne Nachunternehmer', l.length+(l.length === 1 ? ' Eintrag' : ' Einträge')+(w ? ', auch ältere' : ''))+(l.length ? lTabelleFirmen(zeig,u,true)+lMehr(l,zeig) : '<div class="leer">Nichts gefunden.</div>');
+}
+function lFirmen(u){
+  const gr = [...new Set(L.liste.map(l => l.g))].filter(g => g !== lNU).sort();
+  return '<div class="kd-leiste">'+lSuche('Lieferant suchen')+'<select class="lf-wahl" id="lf-gruppe" aria-label="Art"><option value="">Alle Arten</option>'+gr.map(g => '<option'+(g === LF.gruppe ? ' selected' : '')+'>'+esc(g)+'</option>').join('')+'</select></div><div class="abschnitt karte liste" id="lf-liste">'+lFirmenListe(u)+'</div>';
+}
+const lRechMonate = () => [...new Set(((G && G.eingang || {}).rechnungen||[]).map(x => x.d.slice(0,7)))].sort().reverse();
+function lRechnungsListe(){
+  const w = LF.wort.rechnungen.trim(), l = G.eingang.rechnungen.filter(x => (!LF.monat || x.d.startsWith(LF.monat)) && (!w || lWort([x.lief,x.nr,x.text,x.art].join(' '), w))), zeig = LF.alle ? l : l.slice(0,25);
+  return gKopf(LF.monat ? MON[+LF.monat.slice(5)-1]+' '+LF.monat.slice(0,4) : 'Alle Monate', l.length+' Rechnungen, '+geur(gSumme(l,x => x.brutto))+' brutto')+(l.length ? gEinTabelle(zeig)+lMehr(l,zeig) : '<div class="leer">Keine Rechnung gefunden.</div>')+lZahlHinweis();
+}
+const lZahlHinweis = () => '<p class="gt-hinweis" style="padding:0 14px 12px">Stand Sky '+kdDatum(G.eingang.stand)+', Kontoauszug bis '+(G.eingang.auszug ? kdDatum(G.eingang.auszug) : '–')+'. „Keine Zahlung gefunden“ heißt nicht, dass die Rechnung offen ist.</p>';
+function lRechnungen(){
+  if(!(G && G.eingang)) return '<div class="karte leer">Die einzelnen Rechnungen sind in diesem Stand nicht dabei.</div>';
+  return '<div class="kd-leiste">'+lSuche('Lieferant, Rechnungsnummer oder Text')+'<select class="lf-wahl" id="lf-monat" aria-label="Monat"><option value="">Alle Monate</option>'+lRechMonate().map(m => '<option value="'+m+'"'+(m === LF.monat ? ' selected' : '')+'>'+MON[+m.slice(5)-1]+' '+m.slice(0,4)+'</option>').join('')+'</select></div><div class="abschnitt karte liste" id="lf-liste">'+lRechnungsListe()+'</div>';
+}
+const lArtTabelle = (zeig, mitName) => '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Artikel</th>'+(mitName ? '<th>Lieferant</th>' : '')+'<th class="r">Letzter Preis</th><th class="nur-gross">Rechnung vom</th></tr></thead><tbody>'+zeig.map(a => '<tr><td><b>'+esc(a.b)+'</b><small>'+esc(a.nr)+(a.n > 1 ? ' · auf '+a.n+' Rechnungen' : '')+'</small></td>'+(mitName ? '<td>'+lfName(a.l)+'</td>' : '')+'<td class="r"><b>'+(a.p ? geur(a.p) : 'nicht berechnet')+'</b>'+(a.e && a.p ? '<small>je '+esc(a.e)+'</small>' : '')+'</td><td class="nur-gross">'+kdDatum(a.d)+'</td></tr>').join('')+'</tbody></table></div>';
+function lArtikelListe(){
+  const w = LF.wort.artikel.trim(), l = L.artikel.filter(a => !w || lWort([a.b,a.nr,a.l].join(' '), w)).sort((a,b) => b.d.localeCompare(a.d) || a.b.localeCompare(b.b)), zeig = LF.alle ? l : l.slice(0,25);
+  return gKopf(w ? 'Gefunden' : 'Zuletzt gekauft', l.length+' Artikel')+(l.length ? lArtTabelle(zeig,true)+lMehr(l,zeig) : '<div class="leer">Kein Artikel gefunden.</div>')
+    + '<p class="gt-hinweis" style="padding:0 14px 12px">Netto, Preis der letzten eingelesenen Rechnung (bis '+kdDatum(L.artikelStand)+'), kein aktuelles Angebot. Enthalten sind nur: '+[...new Set(L.artikel.map(a => a.l))].map(esc).join(', ')+'. Die Liste ist nicht vollständig.</p>';
+}
+function lBlatt(u){
+  const l = L.liste.find(x => x.n === LF.blatt), zurueck = '<a class="btn btn-o" href="#lieferanten/'+(l && l.g === lNU ? 'nachunternehmer' : 'firmen')+'">'+ikon('chevron-right').replace('<svg','<svg style="transform:rotate(180deg)"')+'Zurück</a>';
+  if(!l) return '<div class="kd-kopf">'+zurueck+'</div><div class="karte leer">Diesen Lieferanten gibt es in diesem Stand nicht.</div>';
+  const a = lSum(l,u.j,u.m), b = lSum(l,u.j-1,u.m), re = ((G && G.eingang||{}).rechnungen||[]).filter(x => l.namen.includes(x.lief)), zeig = LF.alle ? re : re.slice(0,15), art = L.artikel.filter(x => l.namen.includes(x.l)).sort((x,y) => y.d.localeCompare(x.d)), ohne = re.filter(x => !x.wie).length, bis = u.lauf.j === u.j ? u.lauf.m : u.m;
+  return '<div class="kd-kopf">'+zurueck+'<div style="flex:1;min-width:220px"><h1>'+esc(lAnzeige(l))+'</h1><p>'+badge(l.g,'grau')+(l.zusatz ? ' · '+esc(l.zusatz) : '')+(l.mail ? ' · '+kkMail(l.mail) : '')+'</p></div></div>'
+    + '<div class="gitter g4 abschnitt">'+gKpi('Kosten '+u.j, g0(a), MON[0]+' bis '+MON[u.m-1]+', netto')+gKpi('Gleicher Zeitraum '+(u.j-1), g0(b), a > 0 && b > 0 ? u.j+': '+lProz(a,b) : 'kein Vergleich möglich')+gKpi('Rechnungen '+u.j, l.c[u.j]||0, 'letzte vom '+kdDatum(l.letzte))+gKpi('Ohne Zahlungsnachweis', ohne, re.length ? 'von '+re.length+' Rechnungen '+u.j : 'keine Rechnung '+u.j)+'</div>'
+    + (l.kal ? '<div class="abschnitt karte liste">'+gKopf('Nächste Einsätze', 'aus dem Google-Kalender, Eintrag „'+esc(l.kal)+'“'+(L.liste.filter(x => x.kal === l.kal).length > 1 ? ', gilt für alle seine Firmen' : ''))+lEinsatzListe(lEinsaetze(l.kal))+'</div>' : '')
+    + '<div class="abschnitt karte liste">'+gKopf('Rechnungen '+u.j, re.length+' Rechnungen')+(re.length ? gEinTabelle(zeig)+lMehr(re,zeig)+lZahlHinweis() : '<div class="leer">Keine Rechnung in diesem Jahr.</div>')+'</div>'
+    + '<div class="abschnitt karte liste">'+gKopf('Kosten je Monat', 'netto, nach Rechnungsdatum')+'<div class="tab-wrap"><table class="gt-t"><thead><tr><th>Monat</th>'+[0,1,2].map(i => '<th class="r">'+(u.j-i)+'</th>').join('')+'</tr></thead><tbody>'
+    + MON.map((n,i) => '<tr><td>'+n+'</td>'+[0,1,2].map(k => { const v = l.m[gM(u.j-k,i+1)]; return '<td class="r">'+(v ? g0(v) : k === 0 && i >= bis ? '' : '–')+'</td>'; }).join('')+'</tr>').join('')+'<tr class="summe"><td>Ganzes Jahr</td>'+[0,1,2].map(k => '<td class="r">'+g0(lSum(l,u.j-k,12))+'</td>').join('')+'</tr></tbody></table></div></div>'
+    + (art.length ? '<div class="abschnitt karte liste">'+gKopf('Artikel und Preise', art.length+' Artikel, netto')+lArtTabelle(LF.alle ? art : art.slice(0,15))+lMehr(art, LF.alle ? art : art.slice(0,15))+'</div>' : '');
+}
+function renderLief(){
+  if(!L || !G) return;
+  const u = gUmsatz();
+  $('lf-stand').textContent = 'Rechnungen aus Sky, Stand '+kdDatum(L.stand)+', '+L.stand.slice(11,16)+' Uhr. Neue kommen auf Zuruf dazu.';
+  $('lf-reiter').innerHTML = LT.map(([id,t]) => '<a href="#lieferanten/'+id+'" class="'+(id === LF.teil ? 'an' : '')+'"'+(id === LF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
+  const an = $('lf-reiter').querySelector('.an'); if(an && an.offsetParent) $('lf-reiter').scrollLeft = an.offsetLeft-40;
+  $('lf-inhalt').innerHTML = LF.blatt ? lBlatt(u) : LF.teil === 'nachunternehmer' ? lNachunternehmer(u) : LF.teil === 'firmen' ? lFirmen(u) : LF.teil === 'rechnungen' ? lRechnungen() : LF.teil === 'artikel' ? '<div class="kd-leiste">'+lSuche('Artikel, Nummer oder Lieferant')+'</div><div class="abschnitt karte liste" id="lf-liste">'+lArtikelListe()+'</div>' : lUebersicht(u);
+}
+const lNurListe = () => { $('lf-liste').innerHTML = LF.teil === 'firmen' ? lFirmenListe(gUmsatz()) : LF.teil === 'rechnungen' ? lRechnungsListe() : lArtikelListe(); };
+function liefSeite(teil, name){
+  LF.alle = false; LF.blatt = teil === 'blatt' ? decodeURIComponent(name||'') : '';
+  if(LF.blatt){ const l = L && L.liste.find(x => x.n === LF.blatt); LF.teil = l && l.g === lNU ? 'nachunternehmer' : 'firmen'; } else LF.teil = LT.some(([id]) => id === teil) ? teil : 'uebersicht';
+  renderLief();
+}
+function liefStarten(){
+  if(!L || !G) return;
+  const nav = $('nav-lieferanten'); nav.hidden = false; nav.style.display = ''; nav.closest('.nav').classList.add('acht');
+  LF.monat = lRechMonate()[0]||'';
+  $('s-lieferanten').addEventListener('input', e => { if(e.target.id === 'lf-suche'){ LF.wort[LF.teil] = e.target.value; LF.alle = false; if(LF.teil === 'rechnungen' && e.target.value && LF.monat){ LF.monat = ''; $('lf-monat').value = ''; } lNurListe(); } });
+  $('s-lieferanten').addEventListener('change', e => { if(e.target.id === 'lf-gruppe') LF.gruppe = e.target.value; else if(e.target.id === 'lf-monat') LF.monat = e.target.value; else return; LF.alle = false; lNurListe(); });
+  $('s-lieferanten').addEventListener('click', e => { const zu = e.target.closest('[data-lfzu]');
+    if(zu){ if(zu.dataset.lfzu === lNU) location.hash = 'lieferanten/nachunternehmer'; else { LF.gruppe = zu.dataset.lfzu; LF.wort.firmen = ''; location.hash = 'lieferanten/firmen'; } }
+    else if(e.target.closest('[data-lfalle]')){ LF.alle = true; if($('lf-liste')) lNurListe(); else renderLief(); } });
+}
+
 function seite(){
-  const [s, teil] = (location.hash||'#uebersicht').slice(1).split('/');
+  const [s, teil, teil2] = (location.hash||'#uebersicht').slice(1).split('/');
+  if(s==='lieferanten' && !(L && G)){ location.hash = 'uebersicht'; return; }
   if(s==='kunden') kundenSeite(teil ? decodeURIComponent(teil) : '');
   document.querySelectorAll('.seite').forEach(e=>e.classList.toggle('an', e.id==='s-'+s));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('aktiv', a.dataset.seite===s));
   if(!$('s-'+s)) { location.hash = 'uebersicht'; return; }
   if(s==='geld') geldTeil(teil);
+  if(s==='lieferanten') liefSeite(teil, teil2);
   if(s==='winter'){ const r=$('winter-rahmen'); if(!r.src) r.src=r.dataset.src; }
   window.scrollTo(0,0);
 }
@@ -1505,7 +1625,7 @@ function start(){
   $('nz-vertrieb').textContent = v? n(v.wartet_auf_romano) : '';
   $('nz-personal').textContent = o? n(o.wartet_auf_romano) : '';
   $('nz-geld').textContent = b? n(b.wartet_auf_romano) : '';
-  kundenStarten(); geldStarten();
+  kundenStarten(); geldStarten(); liefStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
 }
