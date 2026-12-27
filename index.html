@@ -554,14 +554,14 @@ function datumAus(s, bezug){
   }
   return null;
 }
-const t0 = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
+const t0 = new Date(new Date().setHours(0,0,0,0));  
 function fristDatum(s){ if(!s) return null; if(/heute|sofort|überfällig/i.test(String(s))) return t0; return datumAus(s); }
 function fristBadge(s){
   if(!s) return '';
   if(/überfällig|sofort/i.test(s)) return badge(s, 'rot');
   if(/^heute$/i.test(String(s).trim())) return badge('heute', 'orange');
   const d = datumAus(s); if(!d) return badge(s, 'grau');
-  const t0 = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
+  const t0 = jetztTag();  
   const diff = Math.round((d - t0)/864e5);
   const txt = d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
   if(diff < 0) return badge(txt, 'rot');
@@ -635,7 +635,7 @@ function agentZahlen(id, a){
   }
   return [];
 }
-const SLOTS = {postfach:['06:30','09:30','11:30','13:30','15:30','17:30'], objekte:['06:45','12:45'], angebote:['06:55'], buchhaltung:['07:10'], chef:['07:30']};
+const SLOTS = {postfach:['06:30','09:30','11:30','13:30','15:30','17:30'], objekte:['06:45','12:45'], angebote:['06:55'], buchhaltung:['07:10'], chef:['07:30'], aqt:['06:50','12:50','16:50']};
 const kurzZeit = d => d ? `${WT[d.getDay()]} ${d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}` : '';
 function feiertagName(d){
   const j = d.getFullYear(), k = (m,t) => m*100+t, heuteK = k(d.getMonth()+1, d.getDate());
@@ -669,7 +669,7 @@ function agentLage(id){
   if(a.status === 'fehler' || n(a.fehler)) return {art:'fehler', kurz:'Fehler', text:'Lauf mit Fehler' + (ist?` (${kurzZeit(ist)})`:'')};
   if(!ist) return {art:'alt', kurz:'Laufzeit unbekannt', text:'Laufzeit nicht lesbar'};
   if(soll && ist < new Date(soll.getTime() - 15*60000)) return {art:'alt', kurz:'nicht gelaufen', text:`nicht gelaufen: erwartet ${kurzZeit(soll)}, letzter Lauf ${kurzZeit(ist)}`};
-  return {art:'ok', kurz: ist >= t0 ? 'heute gelaufen' : 'gelaufen', text:''};
+  return {art:'ok', kurz: ist >= jetztTag() ? 'heute gelaufen' : 'gelaufen', text:''};
 }
 const lageBadge = l => badge(l.kurz, l.art==='ok'?'gruen':'rot');
 function renderAgenten(){
@@ -798,12 +798,12 @@ function startKacheln(){
   const da = !KD.fehler, sp = G ? gUeber() : da ? KD.liste.flatMap(k => kSpaet(k.offen).map(() => ({kd:k.nr}))) : null, wer = sp ? new Set(sp.map(p => p.kd||p.name)).size : '–';
   l.push({s:'kunden', t:'Kunden', ic:'building-2', keine:da ? '' : 'Keine Kundendaten', z:[[sp ? sp.length : '–', viele(sp && sp.length,'Rechnung','Rechnungen')+' überfällig', ''], [wer, 'Kunden betroffen', ''], [da ? KD.liste.filter(k => k.status === 'Kunde').length : '–', 'aktive Kunden', '']]});
   if(L && G){ const e = lEinsaetze(), w7 = e.filter(w => w.d <= gPlus(h,7)).length; l.push({s:'lieferanten', t:'Lieferanten', ic:'truck', z:[[w7, viele(w7,'Einsatz','Einsätze')+' in 7 Tagen', ''], [e.length, 'im Kalender geplant', ''], [L.liste.filter(x => x.c[gUmsatz().j] && x.n !== lDIV).length, 'Lieferanten '+gUmsatz().j, '']]}); }
-  const m = h.slice(0,7), W = D.winter||{fehler:'nicht gelesen'}; let offen = 0, alt = 0, ein = 0, letzter = '';
-  if(WI){ offen = wiRech(m).filter(r => r.st !== 'ausgestellt').length; ein = wiLaeufe(m).length; letzter = wiE.map(e => e.d).filter(d => d <= h).sort().pop();
+  const m = h.slice(0,7), W = D.winter||{fehler:'nicht gelesen'}; let offen = 0, alt = 0, ein = 0, letzter = '', laufend = 0;
+  if(WI){ laufend = wiRech(m).filter(r => r.st !== 'ausgestellt').length; offen = wiVorbei(m) ? laufend : 0; ein = wiLaeufe(m).length; letzter = wiE.map(e => e.d).filter(d => d <= h).sort().pop();
     for(let x = wiE.map(e => e.d.slice(0,7)).sort()[0] || m; x < m; x = wiPlus(x,1)) alt += wiRech(x).filter(r => r.st !== 'ausgestellt').length; }
   else if(!W.fehler){ offen = ((W.rechnungen||{}).offen||0)+((W.rechnungen||{}).entwurf||0); alt = W.vormonate_nicht_ausgestellt||0; letzter = W.letzter; ein = null; }
   const wk = !WI && W.fehler, mon = MON[+m.slice(5)-1];
-  l.push({s:'winter', t:'Winterdienst', ic:'snowflake', keine:wk ? 'Keine Daten: Winterdienst-Datenbank' : '', z:[[wk ? '–' : offen+alt, viele(offen+alt,'Rechnung','Rechnungen')+' offen', ''], ...(alt ? [[alt,'davon aus Vormonaten','']] : []), ...(ein == null ? [] : [[wk ? '–' : ein, viele(ein,'Einsatz','Einsätze')+' im '+mon, '']])], text:letzter ? 'zuletzt '+vTagKurz(letzter) : ''});
+  l.push({s:'winter', t:'Winterdienst', ic:'snowflake', keine:wk ? 'Keine Daten: Winterdienst-Datenbank' : '', z:[[wk ? '–' : offen+alt, viele(offen+alt,'Rechnung','Rechnungen')+' offen', ''], ...(alt ? [[alt,'davon aus Vormonaten','']] : []), ...(WI && !wiVorbei(m) && laufend ? [[laufend, viele(laufend,'Rechnung','Rechnungen')+' zum Monatsende','']] : []), ...(ein == null ? [] : [[wk ? '–' : ein, viele(ein,'Einsatz','Einsätze')+' im '+mon, '']])], text:letzter ? 'zuletzt '+vTagKurz(letzter) : ''});
   return l;
 }
 function renderNeu(){
@@ -851,8 +851,10 @@ const DB = {
   },
   FELDER:'/rest/v1/aufgaben?select=id,nr,titel,was,frist,uhrzeit,status,zustaendig,bezug,erledigt_wie,geaendert_von,geaendert_am',
   async laden(){
-    const ab = new Date(Date.now()-30*864e5).toISOString();
-    this.rows = await this.api('GET', this.FELDER+'&or=' + encodeURIComponent(`(status.in.(offen,antwort_da),geaendert_am.gte.${ab})`) + '&order=id.desc&limit=1000');
+    const ab = new Date(Date.now()-30*864e5).toISOString(), jahr = new Date(Date.now()-365*864e5).toISOString();
+    const hol = filter => this.api('GET', this.FELDER+'&or=' + encodeURIComponent(filter) + '&order=id.desc&limit=1000');
+    try { this.rows = await hol(`(status.in.(offen,antwort_da),geaendert_am.gte.${ab},and(bezug.like."agent:*",geaendert_am.gte.${jahr}))`); }
+    catch(e){ this.rows = await hol(`(status.in.(offen,antwort_da),geaendert_am.gte.${ab})`); }  
     this.fehler = ''; this.stand = new Date(); this.voll = Date.now();
   },
   async neues(){
@@ -898,7 +900,8 @@ function arbeitsPunkte(){
   }));
   const offene = DB.an ? DB.rows.filter(istOffen) : D.todo.flatMap(g=>g.zeilen), text = offene.map(x=>x.titel+' '+x.was).join('\n'), klein = text.toLowerCase();
   const nummern = x => String(x.eintrag||'').split(/[\/,; ]+/).filter(e => /^[A-Z]\d+$/.test(e));
-  const merken = (o, id) => { const p = o && aus.find(p => p.z0 === o); if(p) (p.bei = p.bei||[]).push(id); };
+  const merken = (o, id, x) => { const p = o && aus.find(p => p.z0 === o); if(!p) return; (p.bei = p.bei||[]).push(id); if(x) (p.dazu = p.dazu||[]).push({aid:id, titel:x.titel, was:x.was}); };
+  const ohneZahl = s => String(s||'').replace(/\d+/g,' ').replace(/\s+/g,' ').trim();
   const gleich = (x, klein) => { const t = String(x.titel||'').toLowerCase().trim(); if(t.length < 8) return false; if(klein.includes(t)) return true;
     const z = t.match(/\d{4,}/g)||[], w = (t.match(/[a-zäöüß]{5,}/)||[])[0]; return z.length > 0 && !!w && klein.includes(w) && z.every(q => klein.includes(q)); };
   AGENTEN.filter(m => m.id !== 'chef').forEach(m => {
@@ -906,8 +909,11 @@ function arbeitsPunkte(){
     ((A(m.id)||{}).wartet_auf_romano||[]).forEach(x => {
       const nt = normT(x.titel), worte = nt.split(' ').filter(w => w.length >= 5);
       const o = offene.find(o => nummern(x).some(e => new RegExp('\\b'+e+'\\b').test((o.nr||'')+' '+o.titel+' '+o.was)) && worte.some(w => normT(o.titel).includes(w)));
-      if(o || gleich(x, klein)){ merken(o || offene.find(o => gleich(x, (o.titel+' '+o.was).toLowerCase())), m.id); return; }
-      const key = 'agent:'+(nummern(x)[0] || m.id+'|'+normT(x.titel)); const schon = DB.rows.filter(r => (r.bezug === key && (/\|/.test(key) || worte.some(w => normT(r.titel).includes(w)))) || (r.status !== 'verworfen' && normT(r.titel) === nt)); if(schon.length){ merken(schon.find(istOffen), m.id); return; }  
+      if(o || gleich(x, klein)){ const nach = o ? normT(o.titel) : '', selbe = gleich(x, klein) || (worte.length > 0 && worte.filter(w => nach.includes(w)).length/worte.length >= 0.6);  
+        merken(o || offene.find(o => gleich(x, (o.titel+' '+o.was).toLowerCase())), m.id, selbe ? null : x); return; }
+      const key = 'agent:'+(nummern(x)[0] || m.id+'|'+normT(x.titel)), anfang = 'agent:'+m.id+'|';
+      const schon = DB.rows.filter(r => (r.bezug === key && (/\|/.test(key) || worte.some(w => normT(r.titel).includes(w)))) || (r.status !== 'verworfen' && normT(r.titel) === nt)
+        || (!nummern(x).length && String(r.bezug||'').startsWith(anfang) && ohneZahl(r.bezug.slice(anfang.length)) === ohneZahl(nt) && seitTagen(r,14))); if(schon.length){ merken(schon.find(istOffen), m.id); return; }  
       const d = datumAus(x.frist) || (/heute|sofort/i.test(String(x.frist||'')) ? lt : null);
       aus.push({key, art:'agent', aid:m.id, titel:x.titel, was:x.was, d, fach: d && d <= heuteT ? 'heute' : 'frei', row:null, quelle:'Meldung: '+m.name});
     });
@@ -949,7 +955,7 @@ function einzelheiten(p){
   }
   const tx = txAgent(p.aid), z = aktionZiel(p.titel, p.was, p.aid), link = z ? `<a class="btn btn-o" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(z[0])}</a>` : '';
   const knopfe = (p.claude ? '' : '<button type="button" class="btn btn-p" data-tun="mach">Claude, mach das</button>')+'<button type="button" class="btn btn-o" data-tun="erledigt">Ist schon erledigt</button>'+(p.art === 'agent' ? '<button type="button" class="btn btn-o" data-tun="nein">Nicht nötig</button>' : '');
-  return `${p.claude ? `<div class="antwort"><b>${p.claude.art === 'Rückfrage' ? 'Rückfrage von Claude' : 'Claude'}, ${esc(p.claude.wann)} Uhr:</b> ${esc(p.claude.text)}</div>` : ''}<div style="white-space:pre-line">${tx(p.claude ? p.was.slice(0, p.was.lastIndexOf('\nCLAUDE ')).trim() : p.was)||'<span class="neben">keine Einzelheiten</span>'}</div><div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
+  return `${p.claude ? `<div class="antwort"><b>${p.claude.art === 'Rückfrage' ? 'Rückfrage von Claude' : 'Claude'}, ${esc(p.claude.wann)} Uhr:</b> ${esc(p.claude.text)}</div>` : ''}<div style="white-space:pre-line">${tx(p.claude ? p.was.slice(0, p.was.lastIndexOf('\nCLAUDE ')).trim() : p.was)||'<span class="neben">keine Einzelheiten</span>'}</div>${(p.dazu||[]).map(z => `<div class="antwort"><b>Dazu meldet ${esc((AGENTEN.find(m => m.id === z.aid)||{}).name||z.aid)}:</b> ${txAgent(z.aid)(z.titel)}${z.was ? '<br>'+txAgent(z.aid)(z.was) : ''}</div>`).join('')}<div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
     <div class="tun">${knopfe}${link}</div>
     <form class="tun" data-tun="claude"><input type="text" maxlength="1000" placeholder="${p.claude ? 'Antwort an Claude' : 'Oder genau sagen, was zu tun ist'}" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
     <p class="al-erkl">Claude bereitet vor und meldet sich hier zurück. Er sendet und bezahlt nichts.</p>
@@ -960,10 +966,12 @@ const wartetPunkte = id => arbeitsPunkte().filter(p => p.aid === id || (p.bei||[
 function renderWartet(){
   document.querySelectorAll('[data-wartet]').forEach(k => { const l = wartetPunkte(k.dataset.wartet);
     k.innerHTML = (k.dataset.kopf === 'nein' ? '' : listeKopf('Wartet auf dich','hand',badge(l.length, l.length ? 'orange' : 'grau'))) + (l.length ? '<p class="al-erkl wartet-erkl">Zeile antippen, dann erledigen, verschieben oder an Claude geben. Dieselben Aufgaben stehen auf der Übersicht.</p>' : '<div class="leer">Nichts offen.</div>')
-      + l.map(p => { const an = wartetAuf === p.key; return `<button type="button" class="al-z ${an?'an':''}" data-ww="${esc(p.key)}" aria-expanded="${an}"><span class="dt ${spaet(p)?'rot':''}">${p.d ? tagKurz(p.d) : '–'}</span><span class="ti">${nurText(txAgent(p.aid)(p.titel))}</span>${ikon('chevron-right')}</button>${an ? `<div class="al-innen" data-key="${esc(p.key)}">${einzelheiten(p)}</div>` : ''}`; }).join(''); });
+      + l.map(p => { const an = wartetAuf === p.key, z = (p.dazu||[]).find(z => z.aid === k.dataset.wartet);  
+        return `<button type="button" class="al-z ${an?'an':''}" data-ww="${esc(p.key)}" aria-expanded="${an}"><span class="dt ${spaet(p)?'rot':''}">${p.d ? tagKurz(p.d) : '–'}</span><span class="ti">${nurText(txAgent(z ? z.aid : p.aid)(z ? z.titel : p.titel))}</span>${ikon('chevron-right')}</button>${an ? `<div class="al-innen" data-key="${esc(p.key)}">${einzelheiten(p)}</div>` : ''}`; }).join(''); });
 }
 const standText = () => DB.stand ? ' · Stand '+DB.stand.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) : '';
 function renderArbeit(){
+  renderBesuch();  
   renderNeu();  
   renderAgenten(); renderWartet();
   if(typeof renderGFrei === 'function' && $('g-frei')){ renderGeldKopf(); renderGFrei(); }  
@@ -1076,18 +1084,10 @@ function arbeitStarten(){
 }
 
 
-const BESUCH_KEY = 'acs_dashboard_besuch2', BESUCH_PAUSE = 60*60000;
-function besuchPunkte(){
-  const p = [];
-  AGENTEN.filter(m=>m.id!=='chef').forEach(m => ((A(m.id)||{}).wartet_auf_romano||[]).forEach(x => {
-    const nr = String(x.eintrag||'').split(/[\/,; ]+/).find(e => /^[A-Z]\d+$/.test(e));
-    p.push({key:'agent:'+(nr || m.id+'|'+normT(x.titel)), titel:x.titel, was:x.was, frist:x.frist, aid:m.id, quelle:'gemeldet von: '+m.name+(x.eintrag?' · Eintrag '+x.eintrag:'')}); }));
-  D.todo.forEach(g => g.zeilen.forEach(x => p.push({key:'todo:'+normT(x.titel), titel:x.titel, was:x.was, frist:/Überfällig/i.test(g.gruppe)?'':x.frist, quelle:'deine To-Do-Liste · '+g.gruppe})));
-  const da = new Set(); return p.filter(x => !da.has(x.key) && da.add(x.key));
-}
+const BESUCH_KEY = 'acs_dashboard_besuch3', BESUCH_PAUSE = 60*60000;  
 const kennzahl = s => { let a = 5381, b = 52711; for(const c of s){ const k = c.codePointAt(0); a = Math.imul(a,33)^k; b = Math.imul(b,31)^k; } return (a>>>0).toString(36)+(b>>>0).toString(36); };
 function renderBesuch(){
-  const punkte = besuchPunkte(), keys = punkte.map(x=>kennzahl(x.key)), jetzt = Date.now();
+  const punkte = arbeitsPunkte(), keys = punkte.map(x=>kennzahl(x.key)), jetzt = Date.now();  
   let s = null, geht = true;
   try { s = JSON.parse(localStorage.getItem(BESUCH_KEY) || 'null'); } catch(e){ geht = false; }
   if(!s || !s.lauf) s = {gesehen:null, besuch:null, lauf:{letzter:jetzt, keys:[]}};
@@ -1118,7 +1118,8 @@ const vIso = s => { const d = datumAus(s); return d ? isoTag(d) : ''; };
 const V_AUS_AGENT = [...(VA.anfragen_offen||[]).map((x,i) => ({id:'a'+i, f:x.firma||'', t:x.titel||'', s:'anfrage', an:vIso(x.anfrage_am), fr:vIso(x.frist), akt:[]})), ...(VA.nachfassen||[]).map((x,i) => ({id:'n'+i, f:x.firma||'', t:x.titel||'', s:'angebot', ang:vIso(x.angebot_am||x.angebot), st:x.stufe||0, wv:vIso(x.faellig_seit||x.faellig), wa:'Nachfassen', akt:[]}))];
 const V_ALLE = V ? V.vorgaenge : V_AUS_AGENT, vArt = (...s) => V_ALLE.filter(v => s.includes(v.s));
 const vKurz = s => String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'').slice(0,7);
-const vNotiz = v => v.s === 'angebot' ? (VA.nachfassen||[]).find(x => vKurz(x.firma) === vKurz(v.f) && vIso(x.angebot_am||x.angebot) === v.ang) : null;
+const vNeuer = v => (!!v.wv && v.wv > vHeute()) || (!!VA.lauf && (v.akt||[]).some(a => a.d && String(a.d).slice(0,10) > String(VA.lauf).slice(0,10)));
+const vNotiz = v => v.s === 'angebot' && !vNeuer(v) ? (VA.nachfassen||[]).find(x => vKurz(x.firma) === vKurz(v.f) && vIso(x.angebot_am||x.angebot) === v.ang) : null;
 const vRuf = v => !!v.wv && v.wv <= vHeute(), vTage = iso => -gTage(iso), vTagKurz = iso => { const [j,m,t] = iso.split('-').map(Number); return new Date(j,m-1,t).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}); };
 const vNachFrist = (a,b) => (a.fr||'9999').localeCompare(b.fr||'9999') || (b.an||'').localeCompare(a.an||'');
 const vNachWv = (a,b) => (vNotiz(a) ? 0 : 1)-(vNotiz(b) ? 0 : 1) || (a.wv||'9999').localeCompare(b.wv||'9999');
@@ -1379,7 +1380,7 @@ function renderGPosten(){
     + '<tr class="summe"><td>Gesamt</td><td class="nur-gross"></td><td class="r">'+geur(gSumme(mon,x=>x.bezahlt))+'</td><td class="r">'+geur(gSumme(mon,x=>x.offen))+'</td></tr></tbody></table></div><p class="gt-hinweis">Ist ein Monat ganz bezahlt, verschwindet er. Klick auf den Monat zeigt seine Rechnungen.</p>';
   $('g-monate').innerHTML = tab; $('g-monate2').innerHTML = tab;
   const l = G.posten.filter(p => p.offen !== 0 && (!gMonat || p.d.startsWith(gMonat))).sort((a,b) => a.f.localeCompare(b.f) || b.offen-a.offen), zeig = gAlle ? l : l.slice(0,15);
-  $('g-posten').innerHTML = gKopf(gMonat ? 'Offene Rechnungen '+name(gMonat) : 'Alle offenen Rechnungen', gMonat ? '<button type="button" class="gt-monat" data-gmonat="">alle Monate zeigen</button>' : l.length+' Rechnungen, älteste Fälligkeit zuerst')
+  $('g-posten').innerHTML = gKopf(gMonat ? 'Offene Rechnungen '+name(gMonat) : 'Alle offenen Rechnungen', gMonat ? '<button type="button" class="gt-monat" data-gmonat="">alle Monate zeigen</button>' : l.filter(p => p.offen > 0).length+' Rechnungen'+(l.some(p => p.offen < 0) ? ' und '+l.filter(p => p.offen < 0).length+' Guthaben' : '')+', älteste Fälligkeit zuerst')
     + '<div class="tab-wrap"><table class="gt-t"><thead><tr><th>Kunde</th><th class="nur-gross">Rechnung vom</th><th>Fällig</th><th class="r">Offen</th></tr></thead><tbody>'
     + zeig.map(p => { const t = gTage(p.f); return '<tr><td><b>'+esc(p.name)+'</b><small>'+gNr(p)+'</small></td><td class="nur-gross">'+kdDatum(p.d)+'</td><td>'+gKurz(p.f)+' '+(p.offen > 0 && t > 0 ? badge(t+' T. über','rot') : '')+'</td><td class="r"><b>'+geur(p.offen)+'</b></td></tr>'; }).join('')
     + '</tbody></table></div>' + (l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-galle="1">Alle '+l.length+' anzeigen</button>' : '');
@@ -1390,7 +1391,7 @@ function gUmsatz(){
   return {...voll, U, vor, vorName:MON[(voll.m+10)%12], jetzt:U(voll.j,voll.m), vj:U(voll.j-1,voll.m), sum:bis(voll.j), sumVj:bis(voll.j-1), lauf:{j, m, u:U(j,m)}};
 }
 function gSaeulen(b, h){
-  const u = gUmsatz(), a = u.lauf.j === u.j ? u.j : u.j, w = [a-1, a], max = Math.max(1, ...w.flatMap(j => G.umsatz[j]||[])), sch = Math.ceil(max/4e5) * 1e5, oben = sch*4, L = 40, y = v => h-24-(v/oben)*(h-36), br = (b-L)/12, s = Math.min(18,(br-10)/2);
+  const u = gUmsatz(), a = u.j, w = [a-1, a], max = Math.max(1, ...w.flatMap(j => G.umsatz[j]||[])), sch = Math.ceil(max/4e5) * 1e5, oben = sch*4, L = 40, y = v => h-24-(v/oben)*(h-36), br = (b-L)/12, s = Math.min(18,(br-10)/2);
   let t = '';
   for(let i=0;i<=4;i++) t += '<line x1="'+L+'" x2="'+b+'" y1="'+y(i*sch)+'" y2="'+y(i*sch)+'" stroke="#e2e8f0"/><text class="gb" x="'+(L-8)+'" y="'+(y(i*sch)+4)+'" text-anchor="end">'+i*sch/1000+'</text>';
   for(let m=1;m<=12;m++){ const x = L+(m-1)*br+(br-2*s-2)/2; w.forEach((j,k) => { const v = u.U(j,m); if(v <= 0) return; const lauf = j === u.lauf.j && m === u.lauf.m, y0 = y(v), xx = x+k*(s+2), hh = h-24-y0, r = Math.min(4,hh);
@@ -1479,11 +1480,11 @@ async function gFreigeben(i, klaeren){
   const x = (A('buchhaltung').eingang_faellig||[])[i]; if(!x) return;
   if(!DB.an) return location.hostname === 'localhost' || location.protocol === 'file:' ? anmeldeFenster() : meldung('Noch keine Verbindung zu deinen Aufgaben. Bitte gleich noch einmal.');
   const wer = String(x.lieferant||'')+(x.nr ? ' '+x.nr : ''), am = jetztTag().toLocaleDateString('de-DE');
-  await schreiben({key:gFreiKey(x), art:'agent', titel:(klaeren ? 'Klären: Rechnung ' : 'Überweisen: ')+wer, was:(x.betrag != null ? eur(x.betrag)+', ' : '')+'fällig '+String(x.faellig||'unbekannt').replace(/\.$/,'')+(klaeren ? '. Am '+am+' im Dashboard zum Klären vorgemerkt, noch nicht freigegeben.' : '. Freigegeben am '+am+' im Dashboard, noch nicht bezahlt.'), d:jetztTag(), row:null},
+  await schreiben({key:gFreiKey(x), art:'agent', titel:(klaeren ? 'Klären: Rechnung ' : 'Überweisen: ')+wer, was:(x.betrag != null ? eur(x.betrag)+', ' : '')+'fällig '+String(x.faellig||'unbekannt').replace(/\.$/,'')+(klaeren ? '. Am '+am+' im Dashboard zum Klären vorgemerkt, noch nicht freigegeben.' : '. Freigegeben am '+am+' im Dashboard, noch nicht bezahlt.'), d:(f => !klaeren && f && f > jetztTag() ? f : jetztTag())(datumAus(x.faellig)), row:null},  
     {}, klaeren ? 'Zum Klären auf deiner Liste' : 'Freigegeben. „Überweisen“ steht auf deiner Liste.');
 }
 function renderGeldKopf(){
-  const b = A('buchhaltung') || {}, summe = l => (l||[]).reduce((s,x)=>s+(Number(x.betrag ?? x.brutto)||0),0), frei = b.eingang_faellig||[], ueber = frei.filter(x => { const d = datumAus(x.faellig); return d && d < jetztTag(); }).length;
+  const b = A('buchhaltung') || {}, summe = l => (l||[]).reduce((s,x)=>s+(Number(x.betrag ?? x.brutto)||0),0), frei = (b.eingang_faellig||[]).filter(x => !gFreiAufgabe(x)), schon = (b.eingang_faellig||[]).length-frei.length, ueber = frei.filter(x => { const d = datumAus(x.faellig); return d && d < jetztTag(); }).length;
   const mahnen = G ? gMahnListe().filter(p => p.s.jetzt).length : 0, abr = ((D.auftraege||{}).woche||[]).filter(w => w.stand === 'abrechnen').length, zahl = {mahnwesen:mahnen, freigaben:frei.filter(x => !gFreiAufgabe(x)).length, einsaetze:abr};
   $('g-reiter').innerHTML = GT.map(([id,t]) => '<a href="#geld/'+id+'" class="'+(id===gTeil?'an':'')+'"'+(id===gTeil?' aria-current="page"':'')+'>'+t+(zahl[id] ? '<span class="zahl">'+zahl[id]+'</span>' : '')+'</a>').join('');
   const an = $('g-reiter').querySelector('.an'); if(an && an.offsetParent) $('g-reiter').scrollLeft = an.offsetLeft - 40;
@@ -1491,7 +1492,7 @@ function renderGeldKopf(){
   if(!G){ $('g-kpi').innerHTML = gKpi('Offene Posten','–','Keine Daten aus Sky') + gKpi('Zur Freigabe', geur(summe(frei)), frei.length+' Rechnung(en)'); return; }
   const ue = gUeber(), offen = gSumme(G.posten, p => p.offen), us = gSumme(ue, p => p.offen);
   $('g-kpi').innerHTML = gKpi('Offene Posten gesamt', g0(offen), G.posten.filter(p => p.offen > 0).length+' Kundenrechnungen, brutto') + gKpi('Davon überfällig', '<span class="gt-ab">'+g0(us)+'</span>', ue.length+' Rechnungen, '+g0(offen-us)+' noch nicht fällig')
-    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')) + gKpi('Bankkonto', g0(G.bank), 'laut '+(G.bankQuelle||'Sky')+', '+gKurz(G.bankStand)+' '+G.bankStand.slice(11,16)+' Uhr'+((G.bankUmsaetze||[]).length ? ' · <a class="mm-link" href="#geld/bank">Umsätze</a>' : ''));
+    + gKpi('Zur Freigabe', g0(summe(frei)), frei.length+(frei.length===1?' Rechnung':' Rechnungen')+(ueber ? ', <span class="gt-ab">'+ueber+' überfällig</span>' : '')+(schon ? (frei.length ? ', ' : ' · ')+schon+' schon freigegeben' : '')) + gKpi('Bankkonto', g0(G.bank), 'laut '+(G.bankQuelle||'Sky')+', '+gKurz(G.bankStand)+' '+G.bankStand.slice(11,16)+' Uhr'+((G.bankUmsaetze||[]).length ? ' · <a class="mm-link" href="#geld/bank">Umsätze</a>' : ''));
 }
 function geldTeil(teil){ gTeil = GT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderGeldKopf(); if(G) renderGMahn(); renderGFrei(); }
 function renderGeld(){
@@ -1508,9 +1509,9 @@ function renderGeld(){
     + '<table class="gt-t"><thead><tr><th>Rechnung</th><th>vom</th><th class="r">Betrag</th><th class="r">Tage</th></tr></thead><tbody>'
     + (b.bagus_offen||[]).map(x=>{ const d = datumAus(x.datum), t = d ? Math.round((jetztTag()-d)/864e5) : x.tage; return '<tr><td><b>'+esc(x.nr)+'</b></td><td>'+esc(d?.toLocaleDateString('de-DE'))+'</td><td class="r">'+geur(x.brutto)+'</td><td class="r">'+badge(t, t>=30?'rot':'gelb')+'</td></tr>'; }).join('')
     + '</tbody></table>';
-  $('g-fristen').innerHTML = listeKopf('Fristen Buchhaltung','alarm-clock')
-    + (b.fristen||[]).map(x=>zeile(gText(x.titel), '', fristBadge(x.frist), 'Eintrag '+esc(x.eintrag))).join('')
-    + listeKopf('Hinweise','info') + (b.hinweise||[]).map(x=>zeile(gText(x.titel), gText(x.was), badge(x.art,'grau'))).join('');
+  $('g-fristen').innerHTML = '<div data-wartet="buchhaltung"></div>'
+    + listeKopf('Hinweise','info') + ((b.hinweise||[]).map(x=>zeile(gText(x.titel), gText(x.was), badge(x.art,'grau'))).join('') || '<div class="leer">Keine Hinweise.</div>');
+  renderWartet();
 }
 const summeB = l => (l||[]).reduce((s,x)=>s+(Number(x.brutto)||0),0);
 function geldStarten(){
@@ -1568,7 +1569,7 @@ function kUebersicht(){
   return '<div class="gitter g4 abschnitt">'+gKpi('Aktive Kunden', aktiv.length, 'davon '+aktiv.filter(k => kLG(k) === 'U').length+' mit Unterhaltsreinigung')
     + gKpi('Umsatz '+u.j, g0(sum), MON[0]+' bis '+MON[u.m-1]+', netto · '+gProz(sum,sumV)+' zum Vorjahr')
     + gKpi('Überfällig', g0(gSumme(spaet,p => p.offen)), '<a class="mm-link" href="#kunden/zahlungen">'+spaet.length+(spaet.length === 1 ? ' Rechnung' : ' Rechnungen')+' ansehen</a>')
-    + gKpi('Objekte', obj.length, '<a class="mm-link" href="#kunden/objekte"'+(leer ? ' data-kzu="leer"' : '')+'>'+(leer ? leer+(leer === 1 ? ' Revier' : ' Reviere')+' ohne Mitarbeiter' : 'alle Reviere besetzt')+'</a>')+'</div>'
+    + gKpi('Objekte', obj.length, '<a class="mm-link" href="#kunden/objekte"'+(leer ? ' data-kzu="leer"' : '')+'>'+(leer ? leer+(leer === 1 ? ' Revier' : ' Reviere')+' ohne Mitarbeiter' : 'alle Reviere besetzt')+'</a>'+(P && pObj.length > obj.length ? '<br><a class="mm-link neben" href="#personal/objekte">'+(pObj.length-obj.length)+' weitere im MM ohne Kunde aus Sky</a>' : ''))+'</div>'
     + '<div class="abschnitt"><div class="lg-karten">'+LG.slice(0,3).map(x => karte(x,true)).join('')+'</div><div class="lg-klein">'+LG.slice(3).map(x => karte(x)).join('')+'</div></div>'
     + '<div class="gitter g2 abschnitt"><div class="karte geld-karte"><h2>Die 10 größten <small>netto, '+zeit+'</small></h2><div class="tab-wrap"><table class="gt-t gt-ein"><tbody>'
     + top.map(k => '<tr><td>'+kLink(k)+'<small>'+LG_KURZ[kLG(k)]+' · '+(b(k) <= 0 ? 'im Vorjahr kein Umsatz' : a(k) > 3*b(k) ? 'Vorjahr '+g0(b(k)) : gProz(a(k),b(k))+' zum Vorjahr')+'</small></td><td class="nur-gross" style="width:30%">'+lBalken(a(k),max)+'</td><td class="r"><b>'+g0(a(k))+'</b></td></tr>').join('')
@@ -1619,7 +1620,7 @@ function kZahlungen(){
   const je = {}; (G ? G.posten : KD.liste.flatMap(k => k.offen.map(o => ({kd:k.nr, name:k.name, f:o.f, offen:o.b})))).forEach(p => { const x = je[p.kd||p.name] = je[p.kd||p.name] || {name:p.name, k:KD.liste.find(k => k.nr === p.kd), l:[]}; x.l.push(p); });
   const l = Object.values(je).map(x => ({...x, offen:gSumme(x.l,p => p.offen), sp:kSpaet(x.l)})).map(x => ({...x, spS:gSumme(x.sp,p => p.offen)})).sort((a,b) => b.spS-a.spS || b.offen-a.offen), spaet = l.filter(x => x.sp.length), meist = KD.liste.filter(k => k.status === 'Kunde' && kdAmpel(k).farbe === 'rot').length;
   const alt = x => x.sp.map(p => p.f).sort()[0];
-  return '<div class="gitter g3 abschnitt">'+gKpi('Offen', g0(gSumme(l,x => x.offen)), gSumme(l,x => x.l.length)+' Rechnungen bei '+l.length+' Kunden, brutto')+gKpi('Davon überfällig', g0(gSumme(l,x => x.spS)), gSumme(l,x => x.sp.length)+' Rechnungen bei '+spaet.length+' Kunden')+gKpi('Zahlen meist zu spät', meist, 'aktive Kunden')+'</div>'
+  return '<div class="gitter g3 abschnitt">'+gKpi('Offen', g0(gSumme(l,x => x.offen)), gSumme(l,x => x.l.filter(p => p.offen > 0).length)+' Rechnungen bei '+l.filter(x => x.l.some(p => p.offen > 0)).length+' Kunden, brutto')+gKpi('Davon überfällig', g0(gSumme(l,x => x.spS)), gSumme(l,x => x.sp.length)+' Rechnungen bei '+spaet.length+' Kunden')+gKpi('Zahlen meist zu spät', meist, 'aktive Kunden')+'</div>'
     + '<div class="abschnitt">'+vTitel('Überfällig je Kunde', G ? '<a class="mm-link" href="#geld/mahnwesen">Zum Mahnwesen</a>' : 'Stand '+esc(KD.skyStand))
     + kGitter(spaet, KF.spAlle ? spaet : spaet.slice(0,8), x => { const t = gTage(alt(x)); return kZKachel(x.k, x.name, 'rot', [x.sp.length+(x.sp.length === 1 ? ' Rechnung' : ' Rechnungen')+' überfällig', 'offen gesamt '+g0(x.offen)], '<b>'+g0(x.spS)+'</b>'+badge('seit '+t+(t === 1 ? ' Tag' : ' Tagen'),'rot')); }, 'Nichts überfällig.').replace('data-kalle','data-kspalle')+'</div>'
     + '<div class="kd-leiste">'+kSuche('Kunde suchen')+'</div><div class="abschnitt" id="k-tab">'+kZahlListe()+'</div>';
@@ -1808,7 +1809,7 @@ function lEinsatzListe(l, mitName){
   return l.length ? '<div class="tab-wrap"><table class="gt-t gt-ein"><thead><tr><th>Datum</th>'+(mitName ? '<th>Wer</th>' : '')+'<th>Einsatz</th></tr></thead><tbody>'+zeig.map(w => '<tr><td style="white-space:nowrap">'+gKurz(w.d)+(w.bis && w.bis !== w.d ? ' bis '+gKurz(w.bis) : '')+'</td>'+(mitName ? '<td><b>'+esc(w.nu)+'</b></td>' : '')+'<td>'+(w.kunde ? esc(w.kunde)+' · ' : '')+esc(w.titel)+'<small>'+esc(w.was||'')+'</small></td></tr>').join('')+'</tbody></table></div>'+lMehr(l,zeig) : '<div class="leer">Kein Einsatz im Kalender eingetragen.</div>';
 }
 function lUebersicht(u){
-  const je = j => gSumme(L.liste, l => lSum(l,j,u.m)), nu = j => gSumme(L.liste.filter(l => l.g === lNU), l => lSum(l,j,u.m)), a = je(u.j), b = je(u.j-1), frei = ((A('buchhaltung')||{}).eingang_faellig||[]), zeit = MON[0]+' bis '+MON[u.m-1];
+  const je = j => gSumme(L.liste, l => lSum(l,j,u.m)), nu = j => gSumme(L.liste.filter(l => l.g === lNU), l => lSum(l,j,u.m)), a = je(u.j), b = je(u.j-1), frei = ((A('buchhaltung')||{}).eingang_faellig||[]).filter(x => !gFreiAufgabe(x)), zeit = MON[0]+' bis '+MON[u.m-1];
   const top = [...L.liste].sort((x,y) => lSum(y,u.j,u.m)-lSum(x,u.j,u.m)).slice(0,10), max = Math.max(1, lSum(top[0],u.j,u.m));
   const gr = {}; L.liste.forEach(l => { const g = gr[l.g] = gr[l.g]||{a:0,b:0}; g.a += lSum(l,u.j,u.m); g.b += lSum(l,u.j-1,u.m); }); const gl = Object.entries(gr).sort((x,y) => y[1].a-x[1].a), gmax = Math.max(1,...gl.map(x => x[1].a));
   return '<div class="gitter g4 abschnitt">'+gKpi('Ausgaben '+u.j, g0(a), zeit+', netto · '+lProz(a,b)+' zum Vorjahr')+gKpi('Davon Nachunternehmer', g0(nu(u.j)), a ? gb(Math.round(nu(u.j)/a*100)+' %')+' der Ausgaben' : '')
@@ -1928,7 +1929,7 @@ function wiUebersicht(){
     return '<div class="karte lg-karte" style="--lg:'+farbe[i%4]+'"><h2>'+esc(k.name)+'</h2><span class="neben klein">'+esc(k.nachweis)+'</span><div class="zahlen"><b>'+l.length+'</b><span>'+(l.length === 1 ? 'Einsatz' : 'Einsätze')+'</span></div>'+(r.length ? '<ul>'+[...r].sort((a,b) => b.netto-a.netto).slice(0,5).map(x => '<li><button type="button" class="v-knopf" data-wirech="'+esc(x.o.id)+'" title="'+esc(x.o.name)+'">'+esc(x.o.name)+'</button><span>'+geur(x.netto)+'</span></li>').join('')+'</ul>' : '<p class="neben klein">Nichts abzurechnen.</p>')+'<div class="fussz"><a class="mm-link" href="#winter/rechnungen" data-wizu="'+esc(k.grp)+'">'+(r.length === 1 ? '1 Rechnung' : 'Alle '+r.length+' Rechnungen')+' · '+geur(gSumme(r,x => x.netto))+'</a></div></div>'; };
   return wiMonatsLeiste()+(alt.length ? '<div class="abschnitt karte" style="padding:12px 14px">'+badge('noch nicht ausgestellt','rot')+' '+alt.map(([x,n]) => '<a class="mm-link" href="#winter/rechnungen" data-wimonat="'+x+'">'+wiMon(x)+': '+n+(n === 1 ? ' Rechnung' : ' Rechnungen')+'</a>').join(' · ')+'</div>' : '')
     + '<div class="gitter g4 abschnitt">'+gKpi('Einsatztage', tage, la.length+(la.length === 1 ? ' Einsatz' : ' Einsätze')+' im '+MON[+m.slice(5)-1])+gKpi('Letzter Einsatz', letzter ? vTagKurz(letzter) : '–', letzter ? (gTage(letzter) === 0 ? 'heute' : gTage(letzter) === 1 ? 'gestern' : 'vor '+gTage(letzter)+' Tagen') : 'noch keiner')
-    + gKpi('Rechnungen offen', offen, wiVorbei(m) ? 'jetzt in '+wiSys(m)+' schreiben'+(entw ? ', '+entw+' als Entwurf' : '') : 'schreiben am '+gKurz(gPlus(wiPlus(m,1)+'-01',-1))+' in '+wiSys(m))+gKpi('Umsatz '+MON[+m.slice(5)-1], geur(gSumme(re,r => r.netto)), 'netto, '+re.length+' Rechnungen')+'</div>'
+    + gKpi('Rechnungen offen', offen+entw, (wiVorbei(m) ? 'jetzt in '+wiSys(m)+' schreiben' : 'schreiben am '+gKurz(gPlus(wiPlus(m,1)+'-01',-1))+' in '+wiSys(m))+(entw ? ', '+entw+' als Entwurf' : ''))+gKpi('Umsatz '+MON[+m.slice(5)-1], geur(gSumme(re,r => r.netto)), 'netto, '+re.length+' Rechnungen')+'</div>'
     + '<div class="abschnitt lg-karten">'+WI.kunden.map(karte).join('')
     + '<div class="karte lg-karte" style="--lg:#0f766e"><h2>Letzte Einsätze</h2><span class="neben klein">'+wiMon(m)+'</span>'+(la.length ? '<ul>'+[...la].reverse().slice(0,6).map(r => '<li><button type="button" class="v-knopf" data-wilauf="'+esc(r.id)+'">'+vTagKurz(r.d)+' '+wiUhr(r.t)+' · '+esc(r.k.name)+'</button><span>'+r.x.length+'</span></li>').join('')+'</ul>' : '<p class="neben klein">In diesem Monat noch kein Einsatz.</p>')+'<div class="fussz"><a class="mm-link" href="#winter/einsaetze" data-wizu="">Alle Einsätze ansehen</a></div></div>'
     + '<div class="karte lg-karte" style="--lg:#7c3aed"><h2>Ändert sich bald oder ist offen</h2><span class="neben klein">nächste 60 Tage</span>'+(bald.length ? '<ul class="wi-lang">'+bald.map(([a,b]) => '<li><span>'+esc(a)+'</span><span>'+b+'</span></li>').join('')+'</ul>' : '<p class="neben klein">Nichts.</p>')+'</div></div>';
@@ -2029,11 +2030,11 @@ function seite(){
   window.scrollTo(0,0);
 }
 function start(){
-  const std = heute.getHours();
+  const std = new Date().getHours(), echt = new Date(), gleicherTag = echt.toDateString() === heute.toDateString();
   $('gruss').textContent = (std<11?'Guten Morgen':std<18?'Guten Tag':'Guten Abend') + ', Romano';
-  $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Zahlen der Bereiche von ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  $('datumzeile').textContent = echt.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Zahlen der Bereiche von ' + (gleicherTag ? heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) : kurzZeit(heute));
   $('fuss').innerHTML = `Erzeugt ${heute.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}`;
-  renderWarnband(); renderBesuch(); arbeitStarten(); renderGeld();
+  renderWarnband(); arbeitStarten(); renderGeld();  
   kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten(); winterStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
