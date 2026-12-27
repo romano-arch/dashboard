@@ -66,13 +66,6 @@ main{margin-left:232px;padding:24px 28px 48px;max-width:1360px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-.neu{padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--rand);background:#fff;border-radius:var(--r)}
-.neu:hover{border-color:#cbd5e1;background:#fcfdfe}
-.neu .oben{display:flex;align-items:center;gap:8px;color:var(--neben);font-weight:500;font-size:13px}
-.neu .gross{font-size:26px;font-weight:600;line-height:1.1}
-.neu ul{margin:0;padding:0;list-style:none;font-size:12px;color:var(--neben)}
-.neu li{display:flex;gap:6px;align-items:baseline}
-.neu li b{color:var(--text);font-weight:600;min-width:18px}
 
 .agent{padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;background:#fff;border:1px solid var(--rand);border-radius:var(--r)}
 .agent:hover{border-color:#cbd5e1}
@@ -93,8 +86,6 @@ button:focus:not(:focus-visible){outline:none}
 .agent .marken{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .warnband{display:flex;gap:10px;align-items:flex-start;background:var(--rot-h);border:1px solid #fecaca;color:#7f1d1d;border-radius:var(--r);padding:10px 14px;margin-bottom:20px;font-size:13px}
 .warnband ul{margin:4px 0 0;padding-left:18px}
-.neu .warn{font-size:11.5px;font-weight:500;color:var(--rot)}
-.neu .warn.alt{color:var(--gelb)}
 .postknopf{all:unset;cursor:pointer;font-size:12px;color:var(--neben);font-weight:500}
 .postknopf:hover{color:var(--text);text-decoration:underline}
 
@@ -137,9 +128,14 @@ button:focus:not(:focus-visible){outline:none}
 .mehr-knopf{all:unset;cursor:pointer;display:block;padding:10px 14px;color:var(--neben);font-size:13px;font-weight:500;border-top:1px solid var(--rand)}
 .mehr-knopf:hover{color:var(--text);background:#fbfcfd}
 
-.arbeit-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px 0}
-#arbeit .reiter{padding:12px 14px}
-#arbeit .reiter button{min-height:40px}
+.arbeit-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 12px}
+.kk-kachel.st-kachel .bild{background:var(--firma)} .st-kachel .bild svg{width:20px;height:20px} .st-kachel .gross{display:flex;align-items:baseline;gap:8px;font-size:13px} .st-kachel .gross b{font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.st-kachel ul{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--neben)} .st-kachel li{display:flex;gap:6px;padding:2px 0} .st-kachel li b{color:var(--text);min-width:20px} .st-kachel .warn{font-size:12px;font-weight:500;color:var(--rot)} .st-kachel .warn.alt{color:var(--gelb)}
+#arbeit-liste .kk-gitter{grid-auto-flow:dense} #arbeit .zeile{padding:0;gap:0;border:1px solid var(--rand)} #arbeit .zeile .kipp{display:flex;flex-direction:column;align-items:stretch;gap:9px;flex:1;padding:14px 14px 10px;border-radius:12px}
+#arbeit .zeile .oben{flex-direction:row;align-items:center;justify-content:space-between} #arbeit .zeile .marken-zeile{justify-content:flex-end} #arbeit .zeile .titel{flex:none;font-weight:600;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+#arbeit .zeile .fuss-knopf{padding:0 14px 14px;display:flex} #arbeit .aktion{width:100%;max-width:none} #arbeit .zeile .mehr{padding:4px 14px 16px}
+#arbeit .zeile.offen{grid-column:1/-1;border-color:var(--firma)} #arbeit .zeile.offen .titel{-webkit-line-clamp:none;font-size:15px} #arbeit .zeile.offen .oben{justify-content:flex-start} #arbeit .zeile.offen .fuss-knopf{order:3} #arbeit .zeile.offen .aktion{width:200px}
+#arbeit-liste>.karte{margin-top:12px;overflow:hidden}
 .tun{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .tun input{font:inherit;color:inherit;border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px;background:#fff;min-height:36px}
 .tun input[type=text]{flex:1 1 260px;min-width:0}
@@ -305,10 +301,6 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
 #winter-rahmen{display:block;width:100%;height:calc(100vh - 235px);min-height:520px;border:1px solid var(--rand);border-radius:8px;background:var(--card)}
 .seite.an{display:block}
 
-#neu{grid-template-columns:repeat(3,minmax(0,1fr))}
-#neu .neu{gap:4px;padding:12px 14px} #neu .kopfzeile{display:flex;justify-content:space-between;align-items:center;gap:8px} #neu .gross{font-size:22px}
-@media (min-width:1500px){ #neu{grid-template-columns:repeat(6,minmax(0,1fr))} }
-@media (max-width:639px){ #neu{grid-template-columns:1fr 1fr;gap:8px} #neu .neu{padding:10px} #neu .neu ul{display:none} #neu .oben svg{display:none} }
 @media (max-width:1180px){ .g5{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:1023px){
   .nav{position:sticky;top:0;bottom:auto;width:auto;height:auto;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--rand);padding:8px 12px;overflow-x:auto}
@@ -320,6 +312,7 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:639px){
+  #arbeit .zeile .kipp{padding:11px 11px 8px} #arbeit .zeile .fuss-knopf{padding:0 11px 11px} #arbeit .zeile .mehr{padding:4px 11px 14px} #arbeit .zeile:not(.offen) .oben{flex-wrap:wrap} #arbeit .zeile:not(.offen) .marken-zeile{justify-content:flex-start} .st-kachel li{line-height:1.3}
   .nav{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;border-top:1px solid var(--rand);border-bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .marke,.nav-unten{display:none}
   .oben-leiste:not([hidden]){display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--rand);padding:6px 12px}
@@ -396,11 +389,11 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
     </div>
     <div id="warnband"></div>
 
-    <div class="abschnitt" id="neu-huelle"><div class="gitter" id="neu"></div></div>
+    <div class="abschnitt kk-gitter" id="neu"></div>
 
-    <div class="abschnitt karte" id="arbeit">
+    <div class="abschnitt" id="arbeit">
       <div class="arbeit-kopf"><h2>Meine Aufgaben</h2><div id="anmeldung"></div></div>
-      <div class="reiter" id="arbeit-reiter" role="tablist"></div>
+      <div class="lg-knoepfe" id="arbeit-reiter" role="group" aria-label="Auswahl der Aufgaben"></div>
       <div id="arbeit-liste"></div>
     </div>
 
@@ -794,40 +787,34 @@ function mmText(roh){
 }
 const txAgent = id => id === 'objekte' ? (s => mmText(ohneBetrag(s))) : (s => esc(ohneBetrag(s)));
 
+function startKacheln(){
+  const bu = A('buchhaltung')||{}, l = [], h = vHeute(), viele = (k, e, m) => k === 1 ? e : m;
+  const an = vArt('anfrage'), mf = an.filter(v => v.fr), knapp = mf.filter(v => vTage(v.fr) >= 0 && vTage(v.fr) <= 7).length, vorbei = mf.filter(v => vTage(v.fr) < 0).length;
+  l.push({s:'vertrieb', t:'Vertrieb', ic:'trending-up', z:[[an.length, 'Angebote zu schreiben', V ? '' : 'angebote'], [knapp, viele(knapp,'Frist','Fristen')+' in 7 Tagen', V ? '' : 'angebote'], [vorbei, viele(vorbei,'Frist','Fristen')+' vorbei', V ? '' : 'angebote'], [vJetzt().length, 'jetzt nachfassen', 'angebote']]});
+  const ov = ohneVertretung(PA), leer = P ? gSumme(pObj, pLeer) : '–', zu = pEinsaetze().filter(w => w.z && w.z !== 'accepted').length;
+  l.push({s:'personal', t:'Personal & Objekte', ic:'users', z:[[ov.length, 'ohne Vertretung', 'objekte'], [ov.filter(x => !x.nur_hinweis).length, 'davon prüfen', 'objekte'], [leer, 'Reviere ohne Mitarbeiter', ''], [zu, viele(zu,'Einsatz','Einsätze')+' ohne Zusage', 'objekte']]});
+  const frei = (bu.eingang_faellig||[]).filter(x => !gFreiAufgabe(x)).length, mahnen = G ? gMahnListe().filter(p => p.s.jetzt).length : '–', bel = n(bu.belege_fehlen);
+  l.push({s:'geld', t:'Geld', ic:'wallet', z:[[frei, viele(frei,'Rechnung','Rechnungen')+' freigeben', 'buchhaltung'], [mahnen, 'jetzt mahnen', ''], [bel, viele(bel,'Beleg fehlt','Belege fehlen'), 'buchhaltung']]});
+  if(typeof AU !== 'undefined'){ const z = g => AU_DA ? auG(AU.auftraege, g).length : '–'; l.push({s:'auftraege', t:'Aufträge', ic:'clipboard-list', keine:AU_DA ? '' : 'Keine Daten', z:[[z('abrechnen'),'jetzt abrechnen',''], [z('pruefen'),'bitte prüfen',''], [z('nachweis'),'Nachweis fehlt',''], [z('zahlung'),'Zahlung offen','']]}); }
+  const da = !KD.fehler, sp = G ? gUeber() : da ? KD.liste.flatMap(k => kSpaet(k.offen).map(() => ({kd:k.nr}))) : null, wer = sp ? new Set(sp.map(p => p.kd||p.name)).size : '–';
+  l.push({s:'kunden', t:'Kunden', ic:'building-2', keine:da ? '' : 'Keine Kundendaten', z:[[sp ? sp.length : '–', viele(sp && sp.length,'Rechnung','Rechnungen')+' überfällig', ''], [wer, 'Kunden betroffen', ''], [da ? KD.liste.filter(k => k.status === 'Kunde').length : '–', 'aktive Kunden', '']]});
+  if(L && G){ const e = lEinsaetze(), w7 = e.filter(w => w.d <= gPlus(h,7)).length; l.push({s:'lieferanten', t:'Lieferanten', ic:'truck', z:[[w7, viele(w7,'Einsatz','Einsätze')+' in 7 Tagen', ''], [e.length, 'im Kalender geplant', ''], [L.liste.filter(x => x.c[gUmsatz().j] && x.n !== lDIV).length, 'Lieferanten '+gUmsatz().j, '']]}); }
+  const m = h.slice(0,7), W = D.winter||{fehler:'nicht gelesen'}; let offen = 0, alt = 0, ein = 0, letzter = '';
+  if(WI){ offen = wiRech(m).filter(r => r.st !== 'ausgestellt').length; ein = wiLaeufe(m).length; letzter = wiE.map(e => e.d).filter(d => d <= h).sort().pop();
+    for(let x = wiE.map(e => e.d.slice(0,7)).sort()[0] || m; x < m; x = wiPlus(x,1)) alt += wiRech(x).filter(r => r.st !== 'ausgestellt').length; }
+  else if(!W.fehler){ offen = ((W.rechnungen||{}).offen||0)+((W.rechnungen||{}).entwurf||0); alt = W.vormonate_nicht_ausgestellt||0; letzter = W.letzter; ein = null; }
+  const wk = !WI && W.fehler, mon = MON[+m.slice(5)-1];
+  l.push({s:'winter', t:'Winterdienst', ic:'snowflake', keine:wk ? 'Keine Daten: Winterdienst-Datenbank' : '', z:[[wk ? '–' : offen+alt, viele(offen+alt,'Rechnung','Rechnungen')+' offen', ''], ...(alt ? [[alt,'davon aus Vormonaten','']] : []), ...(ein == null ? [] : [[wk ? '–' : ein, viele(ein,'Einsatz','Einsätze')+' im '+mon, '']])], text:letzter ? 'zuletzt '+vTagKurz(letzter) : ''});
+  return l;
+}
 function renderNeu(){
-  const po = A('postfach')||{}, ve = A('angebote')||{}, ob = A('objekte')||{}, bu = A('buchhaltung')||{};
-  const absagen = (po.hinweise||[]).filter(h=>/absage/i.test(h.art||'')).length;
-  const ohne = ohneVertretung(ob).filter(x=>!x.nur_hinweis).length;
-  const reviere = (ob.wartet_auf_romano||[]).find(x=>/Reviere\b.*\bohne\b/i.test(x.titel));
-  const nReviere = reviere ? +(reviere.titel.match(/^\s*(\d+)\s+Reviere/i)||[])[1] || (String(reviere.was||'').match(/\(/g)||[]).length : 0;
-  const ueberf = (D.todo.find(g=>/Überfällig/i.test(g.gruppe))||{zeilen:[]}).zeilen.length;
-  const bald = (ve.ausschreibungen||[]).filter(x=>{const d=datumAus(x.frist);return d && (d-heute)/864e5 <= 7 && (d-heute)/864e5 >= -1;}).length;
-  const kacheln = [
-    {t:'Anfragen & Angebote', ic:'inbox', s:'vertrieb', q:['angebote','postfach'], g:n(ve.anfragen_offen), z:[[n(ve.anfragen_offen),'offene Anfragen','angebote'],[(ve.zahlen||{}).antworten_da,'Kunden-Antworten','angebote'],[absagen,'Absagen','postfach']]},
-    {t:'Geld', ic:'wallet', s:'geld', q:['buchhaltung'], g:((bu.zahlen||{}).eingang_faellig||0) + n(bu.belege_fehlen) + n(bu.bagus_offen), z:[[(bu.zahlen||{}).eingang_faellig,'Eingangsrechnung fällig','buchhaltung'],[n(bu.bagus_offen),'BAGUS unbezahlt','buchhaltung'],[n(bu.belege_fehlen),'Beleg fehlt','buchhaltung']]},
-    {t:'Personal', ic:'users', s:'personal', q:['objekte'], g:ohne, z:[[ohne,'ohne Vertretung','objekte'],[(ob.zahlen||{}).mitarbeiter_aktiv,'Mitarbeiter aktiv','objekte'],[n(ob.wartet_auf_romano),'warten auf dich','objekte']]},
-    {t:'Kunden & Objekte', ic:'building-2', s:'personal', q:['objekte'], g:nReviere + ((ob.zahlen||{}).nu_ohne_zusage||0), z:[[nReviere,'Reviere ohne Mitarbeiter','objekte'],[(ob.zahlen||{}).nu_termine_7_tage,'NU-Termine 7 Tage','objekte'],[(ob.zahlen||{}).nu_ohne_zusage,'NU ohne Zusage','objekte']]},
-    {t:'Fristen', ic:'alarm-clock', s:'vertrieb', q:['angebote'], g:ueberf + bald, z:[[ueberf,'überfällig (To-Do)',null],[bald,'Ausschreibungen ≤ 7 Tage','angebote'],[(ve.zahlen||{}).nachfassen_faellig,'Nachfassen fällig','angebote']]},
-  ];
-  const w = D.winter||{fehler:'nicht gelesen'}, wr = w.rechnungen||{};
-  const mName = w.monat ? new Date(w.monat+'-01T12:00').toLocaleDateString('de-DE',{month:'long'}) : '';
-  kacheln.push({t:'Winterdienst', ic:'snowflake', s:'winter', q:[], keine: w.fehler ? 'Keine Daten: Winterdienst-Datenbank' : '',
-    g:w.vormonate_nicht_ausgestellt, z: w.fehler ? [['–','Einsätze',null],['–','Einsatztage',null],['–','Rechnungen offen',null]] : [
-      [w.einsaetze,'Einsätze im '+mName+(w.letzter?' · zuletzt '+w.letzter.slice(8,10)+'.'+w.letzter.slice(5,7)+'.':''),null],
-      [w.tage,'Einsatztage',null],
-      [(wr.offen||0)+(wr.entwurf||0),'Rechnungen '+mName+' offen'+(wr.entwurf?' ('+wr.entwurf+' Entwurf)':''),null]]});
   const lage = {}; AGENTEN.forEach(m => lage[m.id] = agentLage(m.id));
-  const kaputt = q => q && (lage[q].art === 'fehlt' || lage[q].art === 'fehler');
-  const nameVon = q => AGENTEN.find(m=>m.id===q).name;
-  $('neu').innerHTML = kacheln.map(k=>{
-    const aus = k.q.filter(kaputt), alt = k.q.filter(q => lage[q].art === 'alt');
-    if(k.keine) aus.push(k.keine);
-    const warn = k.keine ? `<div class="warn">${esc(k.keine)}</div>`
-               : aus.length ? `<div class="warn">Keine Daten: ${aus.map(nameVon).map(esc).join(', ')}</div>`
-               : alt.length ? `<div class="warn alt">Alter Stand: ${alt.map(nameVon).map(esc).join(', ')}</div>` : '';
-    return `<button class="neu" onclick="location.hash='${k.s}'">
-    <div class="kopfzeile"><div class="oben">${ikon(k.ic)}${k.t}</div><div class="gross">${aus.length ? '–' : (k.g||0)}</div></div>${warn}
-    <ul>${k.z.map(([v,l,q])=>`<li><b>${kaputt(q) ? '–' : (v??'–')}</b>${l}</li>`).join('')}</ul></button>`;
+  const kaputt = q => q && lage[q] && ['fehlt','fehler'].includes(lage[q].art), nameVon = q => AGENTEN.find(m => m.id === q).name;
+  $('neu').innerHTML = startKacheln().map(k => {
+    const q = [...new Set(k.z.map(x => x[2]).filter(Boolean))], aus = q.filter(kaputt), alt = q.filter(x => lage[x] && lage[x].art === 'alt'), zahl = x => kaputt(x[2]) ? '–' : x[0], [g, ...rest] = k.z;
+    const warn = k.keine ? '<span class="warn">'+esc(k.keine)+'</span>' : aus.length ? '<span class="warn">Keine Daten: '+aus.map(nameVon).map(esc).join(', ')+'</span>' : alt.length ? '<span class="warn alt">Alter Stand: '+alt.map(nameVon).map(esc).join(', ')+'</span>' : '';
+    const nz = $('nz-'+k.s); if(nz) nz.textContent = Number(zahl(g)) > 0 ? zahl(g) : '';  
+    return '<a class="kk-kachel st-kachel" href="#'+k.s+'"><span class="oben"><span class="bild" aria-hidden="true">'+ikon(k.ic)+'</span><span class="name">'+esc(k.t)+'</span></span><span class="gross"><b>'+zahl(g)+'</b><span>'+esc(g[1])+'</span></span>'+warn+'<ul>'+rest.map(x => '<li><b>'+zahl(x)+'</b><span>'+esc(x[1])+'</span></li>').join('')+(k.text ? '<li><span>'+esc(k.text)+'</span></li>' : '')+'</ul></a>';
   }).join('');
 }
 
@@ -921,15 +908,10 @@ function arbeitsPunkte(){
     .forEach(r => { const d = datumAus(r.frist); aus.push({key:r.bezug || 'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, d, fach:fach(d), row:r, quelle:'deine Liste'}); });
   const da = new Set(); return aus.filter(p => !da.has(p.key) && da.add(p.key)).sort((a,b) => (a.d?a.d.getTime():9e15)-(b.d?b.d.getTime():9e15));
 }
-function fristText(d){
-  if(!d) return ''; const diff = Math.round((d - jetztTag())/864e5), t = d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
-  return diff < 0 ? badge('seit '+t,'rot') : diff === 0 ? badge('heute','orange') : diff === 1 ? badge('morgen','gelb') : badge(t, diff <= 7 ? 'gelb' : 'grau');
-}
-
 const FAECHER = [['heute','Heute'],['woche','Diese Woche'],['frei','Entscheiden'],['spaeter','Später'],['neu','Neu'],['claude','Bei Claude'],['erledigt','Erledigt']];
 const LEER = {heute:'Für heute ist alles erledigt.', woche:'Diese Woche steht nichts weiter an.', frei:'Nichts wartet auf deine Entscheidung.', spaeter:'Nichts Weiteres geplant.', neu:'Seit deinem letzten Besuch ist nichts dazugekommen.', claude:'Zurzeit liegt kein Auftrag bei Claude.', erledigt:'In den letzten 7 Tagen hast du hier nichts abgehakt.'};
 let fachJetzt = 'heute', alleZeigen = false; const offeneZeilen = new Set();
-const GRENZE = 5;
+const GRENZE = 8;
 const seitTagen = (r, n) => Date.now() - new Date(r.geaendert_am) < n*864e5;
 const beiClaude = () => DB.rows.filter(r => istAuftrag(r) && ((istOffen(r) && r.zustaendig === 'claude') || (r.status === 'erledigt' && (vonClaude(r)||{}).art === 'Erledigt' && seitTagen(r,7))))
   .sort((a,b) => (istOffen(b)-istOffen(a)) || String(b.geaendert_am).localeCompare(a.geaendert_am));
@@ -939,8 +921,8 @@ function dbZeile(r, f){
   const key = 'db:'+r.id, auf = offeneZeilen.has(key), wartet = istOffen(r) && r.geaendert_von === 'romano', c = vonClaude(r);
   const stand = f === 'erledigt' ? badge('abgehakt '+zeitText(r.geaendert_am),'grau') : !istOffen(r) ? badge('fertig '+zeitText(r.geaendert_am),'gruen') : wartet ? badge('wartet seit '+zeitText(r.geaendert_am),'gelb') : badge('in Arbeit seit '+zeitText(r.geaendert_am),'blau');
   const knopfe = f === 'erledigt' ? '<button class="btn btn-o aktion" data-tun="zurueckholen">Zurückholen</button>' : wartet ? '<button class="btn btn-o aktion" data-tun="zurueckholen">Selbst machen</button>' : '';
-  return `<div class="zeile ${auf?'offen':''}" data-key="${key}"><div class="zeile-kopf"><button class="kipp" data-tun="kipp" aria-expanded="${auf}"><span class="pfeil">${ikon('chevron-right')}</span>
-      <span class="text"><span class="titel">${esc(ohneBetrag(r.titel))}</span>${stand}</span></button>${knopfe}</div>
+  return `<div class="zeile kk-kachel ${auf?'offen':''}" data-key="${key}"><button class="kipp" data-tun="kipp" aria-expanded="${auf}"><span class="marken-zeile" style="justify-content:flex-start">${stand}</span>
+      <span class="titel">${esc(ohneBetrag(r.titel))}</span></button>${knopfe ? `<div class="fuss-knopf">${knopfe}</div>` : ''}
     <div class="mehr">${f==='claude' ? `<div><b>Dein Auftrag:</b> ${esc(letzterAuftrag(r))}</div>` : ''}${c ? `<div class="antwort"><b>Claude, ${esc(c.wann)} Uhr:</b> ${esc(c.text)}</div>` : ''}${f==='erledigt' ? `<div style="white-space:pre-line">${esc(ohneBetrag(r.was)) || '<span class="neben">keine Einzelheiten</span>'}</div>` : ''}<div class="quelle">${esc(r.nr)}</div></div></div>`;
 }
 function tagFeld(d){
@@ -951,29 +933,30 @@ function tagFeld(d){
 function arbeitZeile(p){
   const tx = txAgent(p.aid), auf = offeneZeilen.has(p.key), z = aktionZiel(p.titel, p.was, p.aid);
   const kopfKnopf = z ? `<a class="btn aktion" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''} title="${esc(z[0])}">${esc(z[0])}</a>`
-    : `<button class="btn aktion" data-tun="kipp">${p.art==='todo' ? 'Ansehen' : 'Entscheiden'}</button>`;
+    : `<button class="btn aktion" data-tun="kipp"><span class="nur-zu">${p.art==='todo' ? 'Ansehen' : 'Entscheiden'}</span><span class="nur-auf">Schließen</span></button>`;
   const link = z ? `<a class="btn btn-o" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(z[0])}</a>` : '';
   const wann = p.art === 'todo' ? `<div class="tun"><span class="neben">Verschieben auf</span><button class="btn btn-o" data-tun="morgen">Morgen</button><button class="btn btn-o" data-tun="montag">Montag</button>
       <input type="date" aria-label="Anderes Datum" min="${isoTag(jetztTag())}" data-tun="datum"></div>` : '';
   const ent = p.art === 'agent' ? `<div class="tun"><button class="btn btn-p" data-tun="ja">Ja, so machen</button><button class="btn btn-o" data-tun="nein">Nein, nicht nötig</button><button class="btn btn-o" data-tun="liste">Auf meine Liste</button>${link}</div>` : '';
-  return `<div class="zeile ${auf?'offen':''}" data-key="${esc(p.key)}"><div class="zeile-kopf"><button class="kipp" data-tun="kipp" aria-expanded="${auf}">${tagFeld(p.d)}
-      <span class="text"><span class="titel">${tx(p.titel)}</span><span class="marken-zeile">${p.claude ? badge(p.claude.art==='Rückfrage'?'Rückfrage von Claude':'Von Claude zurück', p.claude.art==='Rückfrage'?'orange':'blau') : ''}${p.d && p.d < jetztTag() ? fristText(p.d) : ''}</span></span></button>
-      ${kopfKnopf}</div>
+  return `<div class="zeile kk-kachel ${auf?'offen':''}" data-key="${esc(p.key)}"><button class="kipp" data-tun="kipp" aria-expanded="${auf}"><span class="oben">${tagFeld(p.d)}
+      <span class="marken-zeile">${p.claude ? badge(p.claude.art==='Rückfrage'?'Rückfrage von Claude':'Von Claude zurück', p.claude.art==='Rückfrage'?'orange':'blau') : ''}${p.d && p.d < jetztTag() ? badge('überfällig','rot') : ''}</span></span><span class="titel">${tx(p.titel)}</span></button>
+    <div class="fuss-knopf">${kopfKnopf}</div>
     <div class="mehr">${p.claude ? `<div class="antwort"><b>Claude, ${esc(p.claude.wann)} Uhr:</b> ${esc(p.claude.text)}</div>` : ''}<div style="white-space:pre-line">${tx(p.claude ? p.was.slice(0, p.was.lastIndexOf('\nCLAUDE ')).trim() : p.was)||'<span class="neben">keine Einzelheiten</span>'}</div><div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
       ${ent}${p.art==='todo' ? `<div class="tun">${!p.claude ? '<button class="btn btn-p" data-tun="mach">Claude, mach das</button>' : ''}<button class="btn btn-o" data-tun="erledigt">Ist schon erledigt</button></div>` : ''}<form class="tun" data-tun="claude"><input type="text" maxlength="1000" placeholder="${p.claude ? 'Antwort an Claude' : 'Oder genau sagen, was zu tun ist'}" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
       ${wann}</div></div>`;
 }
 function renderArbeit(){
+  renderNeu();  
   if(typeof renderGFrei === 'function' && $('g-frei')){ renderGeldKopf(); renderGFrei(); }  
   const alle = arbeitsPunkte(), inFach = f => f === 'claude' ? (DB.an ? beiClaude() : []) : f === 'erledigt' ? (DB.an ? abgehakt() : []) : f === 'neu' ? alle.filter(p => NEU_KEYS.has(p.key)) : alle.filter(p => p.fach === f);
   const st = $('anmeldung');
   st.innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Angemeldet'}</span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
   if(!inFach(fachJetzt).length && fachJetzt === 'neu') fachJetzt = 'heute';
   $('arbeit-reiter').innerHTML = FAECHER.map(([f,t]) => { const k = f==='claude' ? inFach(f).filter(istOffen).length : inFach(f).length; if((f==='neu' && !k) || (f==='erledigt' && !k && fachJetzt!==f) || (f==='claude' && !DB.an)) return '';
-    return `<button role="tab" aria-selected="${f===fachJetzt}" class="${f===fachJetzt?'aktiv':''}" data-fach="${f}">${t}<span class="zahl">${k}</span></button>`; }).join('');
+    return `<button type="button" aria-pressed="${f===fachJetzt}" data-fach="${f}"><span>${t}</span><span>${k}</span></button>`; }).join('');
   const l = inFach(fachJetzt), zeig = alleZeigen ? l : l.slice(0, GRENZE);
-  $('arbeit-liste').innerHTML = (zeig.map(p => fachJetzt==='claude' || fachJetzt==='erledigt' ? dbZeile(p, fachJetzt) : arbeitZeile(p)).join('') || `<div class="leer">${LEER[fachJetzt]}</div>`)
-    + (l.length > zeig.length ? `<button class="mehr-knopf" data-alle="1">Alle ${l.length} anzeigen</button>` : alleZeigen && l.length > GRENZE ? '<button class="mehr-knopf" data-alle="0">Weniger anzeigen</button>' : '');
+  $('arbeit-liste').innerHTML = (zeig.length ? '<div class="kk-gitter">'+zeig.map(p => fachJetzt==='claude' || fachJetzt==='erledigt' ? dbZeile(p, fachJetzt) : arbeitZeile(p)).join('')+'</div>' : `<div class="karte leer">${LEER[fachJetzt]}</div>`)
+    + (l.length > zeig.length ? `<div class="karte"><button class="mehr-knopf" data-alle="1">Alle ${l.length} anzeigen</button></div>` : alleZeigen && l.length > GRENZE ? '<div class="karte"><button class="mehr-knopf" data-alle="0">Weniger anzeigen</button></div>' : '');
 }
 
 let meldungUhr = null;
@@ -1526,8 +1509,8 @@ const KF = {teil:'uebersicht', wort:{}, sort:'gross', lg:'', wahl:{liste:'aktiv'
 const kLink = k => '<a class="lf-name" href="#kunden/'+encodeURIComponent(k.nr)+'">'+esc(k.name)+'</a>';
 const kSum = (k, j, bis) => gSumme(Array.from({length:bis}, (_,i) => (k.m||{})[gM(j,i+1)]||0), x => x);
 const kZeit = () => { if(G) return gUmsatz(); const [,m,j] = KD.skyStand.split('.').map(Number); return m > 1 ? {j, m:m-1} : {j:j-1, m:12}; };
-const kOffen = k => G ? G.posten.filter(p => p.kd === k.nr).map(p => ({nr:p.nr, d:p.d, f:p.f, b:p.offen})).sort((a,b) => a.f.localeCompare(b.f)) : k.offen;
-const kSpaet = l => l.filter(p => gTage(p.f) > 0);  
+const kOffen = k => G ? G.posten.filter(p => p.kd === k.nr && p.offen).map(p => ({nr:p.nr, d:p.d, f:p.f, b:p.offen})).sort((a,b) => a.f.localeCompare(b.f)) : k.offen;
+const kSpaet = l => l.filter(p => gTage(p.f) > 0 && (p.offen ?? p.b) > 0);  
 const LG = [['U','Unterhaltsreinigung','wiederkehrend'],['G','Nur Glasreinigung','kommen von Zeit zu Zeit'],['B','Bauendreinigung','einzelne Bauvorhaben'],['W','Winterdienst und Außenflächen','nach Saison'],['S','Sonderreinigung und Sonstiges','einzelne Aufträge']], LG_KURZ = {U:'Unterhalt', G:'Glas', B:'Bauend', W:'Winterdienst/Außen', S:'Sonstiges'};
 const kLG = k => k.lg || 'S';
 const kStill = k => k.status === 'Kunde' && k.letzte < gPlus(isoTag(jetztTag()), -183);
@@ -1974,7 +1957,7 @@ function wiMeldung(e){
   if(!WI || e.source !== $('winter-rahmen').contentWindow || e.origin !== location.origin || !e.data) return;
   if(e.data.typ === 'acs-winter-bereit') return wiZeigeImBlatt();
   if(e.data.typ !== 'acs-winter-stand' || !Array.isArray(e.data.einsaetze)) return;
-  const anders = JSON.stringify([wiE,wiST]) !== JSON.stringify([e.data.einsaetze,e.data.stufen]) || !wiLive; wiE = e.data.einsaetze; wiST = e.data.stufen||{}; wiZeit = new Date().toISOString(); wiLive = true;
+  const anders = JSON.stringify([wiE,wiST]) !== JSON.stringify([e.data.einsaetze,e.data.stufen]) || !wiLive; wiE = e.data.einsaetze; wiST = e.data.stufen||{}; wiZeit = new Date().toISOString(); wiLive = true; if(anders) renderNeu();
   if(anders && $('s-winter').classList.contains('an') && WIF.teil !== 'blatt' && document.activeElement.id !== 'wi-suche') renderWinter();
 }
 function winterStarten(){
@@ -2013,11 +1996,7 @@ function start(){
   $('gruss').textContent = (std<11?'Guten Morgen':std<18?'Guten Tag':'Guten Abend') + ', Romano';
   $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Seite erzeugt um ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   $('fuss').innerHTML = `Erzeugt ${heute.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}`;
-  renderWarnband(); renderBesuch(); renderNeu(); renderAgenten(); arbeitStarten(); renderGeld();
-  const v=A('angebote'), o=A('objekte'), b=A('buchhaltung');
-  $('nz-vertrieb').textContent = v? n(v.wartet_auf_romano) : '';
-  $('nz-personal').textContent = o? n(o.wartet_auf_romano) : '';
-  $('nz-geld').textContent = b? n(b.wartet_auf_romano) : '';
+  renderWarnband(); renderBesuch(); renderAgenten(); arbeitStarten(); renderGeld();
   kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten(); winterStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
@@ -2093,7 +2072,6 @@ function auFenster(i){
 function auStarten(){
   if(!AU_DA){ $('au-inhalt').innerHTML = `<div class="karte leer">Keine Daten: ${esc((AU||{}).fehler||'nicht gebaut')}</div>`; return; }
   $('au-stand').textContent = 'Von der Beauftragung bis zum Geldeingang · Stand ' + new Date(AU.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
-  $('nz-auftraege').textContent = AU.auftraege.filter(a => a.gruppe==='abrechnen').length || '';
   const s = $('s-auftraege');
   s.addEventListener('input', e => { if(e.target.id === 'au-suche'){ AUF.wort = e.target.value; AUF.alle = false; auNurListe(); } });
   s.addEventListener('click', e => {
