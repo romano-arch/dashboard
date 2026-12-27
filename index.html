@@ -818,7 +818,7 @@ const jetztTag = () => { const d = new Date(); return new Date(d.getFullYear(), 
 const isoTag = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const sitzAus = j => ({access_token:j.access_token, refresh_token:j.refresh_token, expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600)});
 const DB = {
-  an:false, sitz:null, rows:[], erneuern:null, fehler:'',
+  an:false, sitz:null, rows:[], erneuern:null, fehler:'', stand:null, voll:0,
   async roh(pfad, opt){
     const r = await fetch(SB_URL+pfad, opt), t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
     if(!r.ok){ const er = new Error((j && (j.message||j.msg||j.error_description||j.error)) || 'Fehler '+r.status); er.status = r.status; er.code = j && (j.code||j.error_code); throw er; }
@@ -847,11 +847,18 @@ const DB = {
     if(wer !== 'romano'){ this.abmelden(); throw new Error('Dieser Zugang darf hier nicht arbeiten (zurzeit nur Herr Romano).'); }
     await this.laden(); this.an = true;
   },
+  FELDER:'/rest/v1/aufgaben?select=id,nr,titel,was,frist,uhrzeit,status,zustaendig,bezug,erledigt_wie,geaendert_von,geaendert_am',
   async laden(){
     const ab = new Date(Date.now()-30*864e5).toISOString();
-    this.rows = await this.api('GET', '/rest/v1/aufgaben?select=id,nr,titel,was,frist,status,zustaendig,bezug,erledigt_wie,geaendert_von,geaendert_am&or='
-      + encodeURIComponent(`(status.in.(offen,antwort_da),geaendert_am.gte.${ab})`) + '&order=id.desc&limit=1000');
-    this.fehler = '';
+    this.rows = await this.api('GET', this.FELDER+'&or=' + encodeURIComponent(`(status.in.(offen,antwort_da),geaendert_am.gte.${ab})`) + '&order=id.desc&limit=1000');
+    this.fehler = ''; this.stand = new Date(); this.voll = Date.now();
+  },
+  async neues(){
+    if(!this.rows.length || Date.now()-this.voll > 600000){ const vor = JSON.stringify(this.rows); await this.laden(); return vor !== JSON.stringify(this.rows); }
+    const letzte = Math.max(...this.rows.map(r => new Date(r.geaendert_am).getTime()));
+    const l = await this.api('GET', this.FELDER+'&geaendert_am=gte.'+encodeURIComponent(new Date(letzte-10000).toISOString())+'&order=geaendert_am.asc&limit=1000');
+    const anders = l.filter(r => { const a = this.rows.find(x => x.id === r.id); return !a || (a.geaendert_am !== r.geaendert_am && new Date(r.geaendert_am) >= new Date(a.geaendert_am)); });
+    anders.forEach(einsetzen); this.fehler = ''; this.stand = new Date(); return anders.length > 0;
   },
   abmelden(){ this.an = false; this.sitz = null; this.rows = []; localStorage.removeItem(SITZ_KEY); renderArbeit(); },
 };
@@ -879,26 +886,29 @@ function arbeitsPunkte(){
   const fach = (d, gruppe) => !d ? (/Diese Woche/i.test(gruppe||'') ? 'woche' : 'spaeter') : d <= heuteT ? 'heute' : d <= so ? 'woche' : 'spaeter';
   DB.rows.filter(r => istOffen(r) && r.zustaendig === 'romano' && vonClaude(r)).forEach(r => { benutzt.add(r.id);
     const d = datumAus(r.frist); aus.push({key:'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, claude:vonClaude(r), d, fach:fach(d), row:r, quelle:'von Claude zurück'}); });
-  D.todo.forEach(g => g.zeilen.forEach(x => {
+  if(DB.an) DB.rows.filter(r => istOffen(r) && r.zustaendig === 'romano' && !benutzt.has(r.id)).forEach(r => { benutzt.add(r.id); const d = datumAus(r.frist);
+    const k = r.bezug || 'todo:'+normT(r.titel); aus.push({key:aus.some(p => p.key === k) ? 'db:'+r.nr : k, art:'todo', titel:r.titel, was:ohneMarke(r.was), d, zeit:r.uhrzeit, fach:fach(d), row:r, quelle:'deine Liste'}); });
+  else D.todo.forEach(g => g.zeilen.forEach(x => {
     const key = 'todo:'+normT(x.titel), r = passendeZeile(x.titel, x.was, key); if(r && benutzt.has(r.id) && normT(r.titel) === normT(x.titel)) return; let d = datumAus(x.frist) || (/heute|sofort/i.test(x.frist) ? t0 : null);
     if(vonRomanoNeu(r) || (istAuftrag(r) && r.geaendert_am > abgleich)){ if(!istOffen(r) || r.zustaendig !== 'romano') return; if(r.frist) d = datumAus(r.frist); }
     if(r) benutzt.add(r.id);
     aus.push({key, art:'todo', titel:x.titel, was:x.was, d, fach:fach(d, g.gruppe), row:r, quelle:'deine Liste'+(d?'':' · '+(x.frist||'ohne Termin'))});
   }));
-  const text = D.todo.flatMap(g=>g.zeilen).map(x=>x.titel+' '+x.was).join('\n'), klein = text.toLowerCase();
+  const offene = DB.an ? DB.rows.filter(istOffen) : D.todo.flatMap(g=>g.zeilen), text = offene.map(x=>x.titel+' '+x.was).join('\n'), klein = text.toLowerCase();
   const nummern = x => String(x.eintrag||'').split(/[\/,; ]+/).filter(e => /^[A-Z]\d+$/.test(e));
   const gleich = x => { const t = String(x.titel||'').toLowerCase().trim(); if(t.length < 8) return false; if(klein.includes(t)) return true;
     const z = t.match(/\d{4,}/g)||[], w = (t.match(/[a-zäöüß]{5,}/)||[])[0]; return z.length > 0 && !!w && klein.includes(w) && z.every(q => klein.includes(q)); };
   AGENTEN.filter(m => m.id !== 'chef').forEach(m => {
     const lz = laufZeit(A(m.id)), lt = lz ? new Date(lz.getFullYear(), lz.getMonth(), lz.getDate()) : t0;
     ((A(m.id)||{}).wartet_auf_romano||[]).forEach(x => {
-      if(nummern(x).some(e => new RegExp('\\b'+e+'\\b').test(text)) || gleich(x)) return;
-      const key = 'agent:'+(nummern(x)[0] || m.id+'|'+normT(x.titel)); if(DB.rows.some(r => r.bezug === key)) return;  
+      const nt = normT(x.titel), worte = nt.split(' ').filter(w => w.length >= 5);
+      if(nummern(x).some(e => offene.some(o => new RegExp('\\b'+e+'\\b').test((o.nr||'')+' '+o.titel+' '+o.was) && worte.some(w => normT(o.titel).includes(w)))) || gleich(x)) return;
+      const key = 'agent:'+(nummern(x)[0] || m.id+'|'+normT(x.titel)); if(DB.rows.some(r => (r.bezug === key && (/\|/.test(key) || worte.some(w => normT(r.titel).includes(w)))) || (r.status !== 'verworfen' && normT(r.titel) === nt))) return;  
       const d = datumAus(x.frist) || (/heute|sofort/i.test(String(x.frist||'')) ? lt : null);
       aus.push({key, art:'agent', aid:m.id, titel:x.titel, was:x.was, d, fach: d && d <= heuteT ? 'heute' : 'frei', row:null, quelle:'Meldung: '+m.name});
     });
   });
-  DB.rows.filter(r => !benutzt.has(r.id) && r.zustaendig==='romano' && r.status==='offen' && (vonRomanoNeu(r) || (/^agent:/.test(r.bezug||'') && r.geaendert_am > abgleich)))
+  if(!DB.an) DB.rows.filter(r => !benutzt.has(r.id) && r.zustaendig==='romano' && r.status==='offen' && (vonRomanoNeu(r) || (/^agent:/.test(r.bezug||'') && r.geaendert_am > abgleich)))
     .forEach(r => { const d = datumAus(r.frist); aus.push({key:r.bezug || 'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, d, fach:fach(d), row:r, quelle:'deine Liste'}); });
   const da = new Set(); return aus.filter(p => !da.has(p.key) && da.add(p.key)).sort((a,b) => (a.d?a.d.getTime():9e15)-(b.d?b.d.getTime():9e15));
 }
@@ -918,6 +928,7 @@ function gruppen(){
   return [['zurueck','Antwort von Claude'],['alt','Überfällig'],['heute','Heute'],['nah','Nächste 7 Tage'],['frei','Zu entscheiden'],['spaeter','Später']].map(([id,t]) => [id,t,g[id]])
     .concat(DB.an ? [['claude','Bei Claude',db(beiClaude(),'claude')],['erledigt','Erledigt, letzte 7 Tage',db(abgehakt(),'erledigt')]] : []).filter(x => x[2].length);
 }
+const ohneMarke = s => String(s||'').replace(/\s*\[Mail: [^\]]+\]/g,'');
 const nurText = html => html.replace(/<\/?a\b[^>]*>/g,'');  
 function alZeile(p){
   const an = wahl === p.key, d = p.r ? new Date(p.r.geaendert_am) : p.d;
@@ -933,25 +944,25 @@ function einzelheiten(p){
       ${p.f === 'erledigt' || wartet ? `<div class="tun"><button type="button" class="btn btn-o" data-tun="zurueckholen">${p.f === 'erledigt' ? 'Zurückholen' : 'Doch selbst machen'}</button></div>` : ''}`;
   }
   const tx = txAgent(p.aid), z = aktionZiel(p.titel, p.was, p.aid), link = z ? `<a class="btn btn-o" href="${esc(z[1])}"${z[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(z[0])}</a>` : '';
-  const knopfe = p.art === 'agent' ? '<button type="button" class="btn btn-p" data-tun="ja">Ja, so machen</button><button type="button" class="btn btn-o" data-tun="nein">Nein, nicht nötig</button><button type="button" class="btn btn-o" data-tun="liste">Auf meine Liste</button>'
-    : (p.claude ? '' : '<button type="button" class="btn btn-p" data-tun="mach">Claude, mach das</button>')+'<button type="button" class="btn btn-o" data-tun="erledigt">Ist schon erledigt</button>';
+  const knopfe = (p.claude ? '' : '<button type="button" class="btn btn-p" data-tun="mach">Claude, mach das</button>')+'<button type="button" class="btn btn-o" data-tun="erledigt">Ist schon erledigt</button>'+(p.art === 'agent' ? '<button type="button" class="btn btn-o" data-tun="nein">Nicht nötig</button>' : '');
   return `${p.claude ? `<div class="antwort"><b>${p.claude.art === 'Rückfrage' ? 'Rückfrage von Claude' : 'Claude'}, ${esc(p.claude.wann)} Uhr:</b> ${esc(p.claude.text)}</div>` : ''}<div style="white-space:pre-line">${tx(p.claude ? p.was.slice(0, p.was.lastIndexOf('\nCLAUDE ')).trim() : p.was)||'<span class="neben">keine Einzelheiten</span>'}</div><div class="quelle">${esc(p.quelle)}${p.row?' · '+esc(p.row.nr):''}</div>
     <div class="tun">${knopfe}${link}</div>
     <form class="tun" data-tun="claude"><input type="text" maxlength="1000" placeholder="${p.claude ? 'Antwort an Claude' : 'Oder genau sagen, was zu tun ist'}" aria-label="Auftrag an Claude"><button class="btn btn-o">An Claude geben</button></form>
     <p class="al-erkl">Claude bereitet vor und meldet sich hier zurück. Er sendet und bezahlt nichts.</p>
-    ${p.art === 'todo' ? `<div class="tun"><span class="neben">Verschieben auf</span><button type="button" class="btn btn-o" data-tun="morgen">Morgen</button><button type="button" class="btn btn-o" data-tun="montag">Montag</button><input type="date" aria-label="Anderes Datum" min="${isoTag(jetztTag())}" data-tun="datum"></div>` : ''}`;
+    <div class="tun"><span class="neben">Verschieben auf</span><button type="button" class="btn btn-o" data-tun="morgen">Morgen</button><button type="button" class="btn btn-o" data-tun="montag">Montag</button><input type="date" aria-label="Anderes Datum" min="${isoTag(jetztTag())}" data-tun="datum"></div>`;
 }
+const standText = () => DB.stand ? ' · Stand '+DB.stand.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) : '';
 function renderArbeit(){
   renderNeu();  
   if(typeof renderGFrei === 'function' && $('g-frei')){ renderGeldKopf(); renderGFrei(); }  
-  $('anmeldung').innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Angemeldet'}</span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
+  $('anmeldung').innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Live'}<span id="db-stand">${standText()}</span></span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
   const g = gruppen(), sicht = g.flatMap(([id,,l]) => !gruppenAuf.has(id) ? [] : gruppenGanz.has(id) ? l : l.slice(0, GRENZE)), da = k => sicht.some(p => p.key === k);
   if(!da(wahl)){ const i = reihe.indexOf(wahl); wahl = schmal.matches ? null : (i < 0 ? null : reihe.slice(i+1).find(da) || reihe.slice(0,i).reverse().find(da)) || (sicht[0]||{}).key || null; }
   reihe = sicht.map(p => p.key); try { wahl ? sessionStorage.setItem(WAHL_KEY, wahl) : sessionStorage.removeItem(WAHL_KEY); } catch(e){}  
   const p = sicht.find(x => x.key === wahl), farbe = {zurueck:'blau', alt:'rot'};
   $('arbeit-liste').innerHTML = !g.length ? '<div class="karte leer">Für dich ist nichts offen.</div>' : '<div class="al-zwei"><div class="al">' + g.map(([id,t,l]) => { const auf = gruppenAuf.has(id), z = gruppenGanz.has(id) ? l : l.slice(0, GRENZE);
       return `<button type="button" class="al-gr ${farbe[id]||''}" data-g="${id}" aria-expanded="${auf}">${t} <span>${l.length}</span>${ikon('chevron-right')}</button>` + (auf ? z.map(alZeile).join('') + (l.length > z.length ? `<button type="button" class="al-rest" data-rest="${id}">${l.length-z.length} weitere zeigen</button>` : '') : ''); }).join('') + '</div>'
-    + (p && !schmal.matches ? `<div class="al-blatt" data-key="${esc(p.key)}">${p.r ? '' : `<div class="wann ${spaet(p)?'rot':''}">${p.d ? (spaet(p)?'überfällig seit ':'')+p.d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'}) : 'ohne Termin'}</div>`}<h3>${p.r ? esc(ohneBetrag(p.titel)) : txAgent(p.aid)(p.titel)}</h3>${einzelheiten(p)}</div>` : '') + '</div>';
+    + (p && !schmal.matches ? `<div class="al-blatt" data-key="${esc(p.key)}">${p.r ? '' : `<div class="wann ${spaet(p)?'rot':''}">${p.d ? (spaet(p)?'überfällig seit ':'')+p.d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'})+(p.zeit?', '+esc(p.zeit)+' Uhr':'') : 'ohne Termin'}</div>`}<h3>${p.r ? esc(ohneBetrag(p.titel)) : txAgent(p.aid)(p.titel)}</h3>${einzelheiten(p)}</div>` : '') + '</div>';
 }
 
 let meldungUhr = null;
@@ -991,10 +1002,8 @@ function tun(p, was, wert){
     case 'morgen':   return auf(tag(1));
     case 'montag':   return auf(tag((8-jetztTag().getDay())%7 || 7));
     case 'datum':    return wert && auf(datumAus(wert));
-    case 'ja':       return schreiben(p, anClaude(p, 'Ja, so machen.'), uebergeben());
     case 'mach':     return schreiben(p, anClaude(p, 'Bitte so erledigen, wie es dasteht.'), uebergeben());
     case 'nein':     return schreiben(p, {status:'erledigt', erledigt_wie:'Romano im Dashboard: nein, nicht nötig'}, 'Weggelegt');
-    case 'liste':    return schreiben(p, {frist:p.d?isoTag(p.d):isoTag(jetztTag())}, 'Steht auf deiner Liste');
     case 'claude':   return wert ? schreiben(p, anClaude(p, wert), uebergeben()) : meldung('Bitte kurz schreiben, was zu tun ist.');
   }
 }
@@ -1038,8 +1047,11 @@ function arbeitStarten(){
   if(DB.sitz) DB.start().then(renderArbeit, e => { renderArbeit(); meldung('Anmeldung nicht möglich: '+e.message); });
   schmal.addEventListener('change', renderArbeit);
   const tippt = () => [...k.querySelectorAll('input')].some(x => x.value || x === document.activeElement);
-  const frisch = () => { if(DB.an && !tippt()) DB.laden().catch(e => { DB.fehler = e.message; }).then(() => { if(!tippt()) renderArbeit(); }); };
-  setInterval(frisch, 120000); window.addEventListener('focus', frisch);
+  let laeuft = false, offen = false;
+  const frisch = async () => { if(!DB.an || laeuft || document.hidden) return; laeuft = true; const vorher = DB.fehler;
+    try { offen = await DB.neues() || offen; } catch(e){ DB.fehler = e.message; }
+    laeuft = false; if((offen || vorher !== DB.fehler) && !tippt()){ offen = false; renderArbeit(); } else if($('db-stand')) $('db-stand').textContent = standText(); };
+  setInterval(frisch, 20000); window.addEventListener('focus', frisch); document.addEventListener('visibilitychange', frisch);
 }
 
 
@@ -1996,7 +2008,7 @@ function seite(){
 function start(){
   const std = heute.getHours();
   $('gruss').textContent = (std<11?'Guten Morgen':std<18?'Guten Tag':'Guten Abend') + ', Romano';
-  $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Seite erzeugt um ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Zahlen der Bereiche von ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   $('fuss').innerHTML = `Erzeugt ${heute.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}`;
   renderWarnband(); renderBesuch(); renderAgenten(); arbeitStarten(); renderGeld();
   kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten(); winterStarten();
