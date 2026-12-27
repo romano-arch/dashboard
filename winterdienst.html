@@ -407,6 +407,11 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 });
 
 const SB_URL="https://hdcvzfljwhjepeceigfk.supabase.co",SB_KEY="sb_publishable_BWyqcnc30a6ZpO3WpWCbNQ_QxzAdPdb";
+const dashSenden=x=>{if(parent!==window)try{parent.postMessage(x,location.origin)}catch(e){}};
+const dashMelden=()=>dashSenden({typ:"acs-winter-stand",einsaetze:E.map(({d,t,p,a})=>({d,t,p,a})),stufen:{...ST}});
+window.addEventListener("message",ev=>{const w=ev.data;if(ev.source!==parent||ev.origin!==location.origin||!w||w.typ!=="acs-winter-zeige")return;
+  if(/^\d{4}-\d{2}$/.test(w.monat||""))$("#monat1").value=$("#monat2").value=w.monat;
+  const r=["erf","ein","rech"].includes(w.reiter)&&document.querySelector('.tab[data-t="'+w.reiter+'"]');if(r)r.click()});
 const uhr=()=>new Date().toTimeString().slice(0,5);
 function zeichnen(){
   $("#cnt").textContent="("+E.length+")";renderErf();
@@ -420,7 +425,7 @@ const Z={an:false,wer:"",sitz:null,snapE:new Map(),snapST:{},lauf:Promise.resolv
     if(!this.an){s.className="badge by";s.textContent="verbindet …";b.textContent="Abmelden";return}
     s.className="badge "+(this.fehler?"br":this.offen?"by":"bg");
     s.textContent=this.fehler?"Speichern fehlgeschlagen":this.offen?"speichert …":`zentral gespeichert · ${this.wer} · Stand ${this.stand}`;
-    s.title=this.fehler||"";b.textContent="Abmelden"},
+    s.title=this.fehler||"";b.textContent="Abmelden";if(!this.fehler&&!this.offen)dashMelden()},
   async roh(pfad,opt){const r=await fetch(SB_URL+pfad,opt),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
     if(!r.ok){const er=new Error((j&&(j.message||j.msg||j.error_description||j.error))||("Fehler "+r.status));er.status=r.status;er.code=j&&(j.code||j.error_code);throw er}
     return j},

@@ -175,9 +175,9 @@ td.r,th.r{text-align:right}
 .gt-reiter a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--neben);font-weight:600;text-decoration:none;white-space:nowrap}
 .gt-reiter a:hover{color:var(--text)} .gt-reiter a.an{color:var(--text);border-bottom-color:var(--firma)}
 .gt-reiter .zahl{font-size:12px;background:var(--orange-h);color:var(--orange);border-radius:999px;padding:1px 8px}
-:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
-:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .g2>.geld-karte{margin-bottom:0}
-:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .geld-karte{padding:16px;margin-bottom:16px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .geld-karte>h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .geld-karte>h2 small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--neben)}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .kpi .wert{font-size:26px;letter-spacing:-.02em} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .g2{align-items:start} :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .g2>.geld-karte{margin-bottom:0}
+:is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .verdeckt-knopf{min-width:168px;justify-content:center;min-height:40px;font-weight:600}
 .verdeckt .gb{filter:blur(8px);user-select:none;pointer-events:none} .verdeckt svg .gb{filter:blur(5px)}
 #g-saeulen,#g-saeulen2{position:relative} [data-gs]{fill:transparent;cursor:pointer;outline:none} [data-gs].an{fill:rgba(15,23,42,.06)}
 .gt-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;background:#fff;border:1px solid var(--rand);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;white-space:nowrap} .gt-tip[hidden]{display:none}
@@ -205,7 +205,7 @@ td.r,th.r{text-align:right}
   .gt-breit td.gt-kn{justify-content:stretch} .gt-breit td.gt-kn::before{content:none} .gt-breit td.gt-kn .aktion,.gt-breit td.gt-kn .gt-knoepfe{flex:1;max-width:none;width:auto;min-width:0}
 }
 @media (max-width:767px){ .gt-t:not(.gt-karten):not(.gt-breit) :is(th,td){padding-left:5px;padding-right:5px} }
-@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal) .g2{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1279px){ :is(#s-geld,#s-lieferanten,#s-kunden,#s-vertrieb,#s-personal,#s-auftraege,#s-winter) .g2{grid-template-columns:minmax(0,1fr)} }
 
 .wo-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px} .wo-nav .btn{min-height:34px;min-width:36px;justify-content:center}
 .wo-summe{padding:10px 14px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--neben);border-bottom:1px solid var(--rand)}
@@ -259,6 +259,7 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
 .v-kachel .was{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere} .v-kachel .unten{justify-content:flex-start} .v-kachel .ort.ganz{white-space:normal}
 .v-kachel .name a{color:inherit;text-decoration:none} .v-kachel .name a:hover{text-decoration:underline} div.v-kachel:hover{border-color:var(--rand);box-shadow:none} .v-kachel .badge{white-space:normal;text-align:left;max-width:100%} .v-titel{margin-top:22px} .v-schritte{list-style:none;margin:0;padding:0;font-size:12.5px;display:grid;gap:5px} .v-schritte li{display:flex;gap:8px;justify-content:space-between} .v-schritte .ok{color:#15803d;font-weight:600}
 .v-knopf{font:inherit;font-weight:500;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .v-knopf:hover{text-decoration:underline} .lg-karte li>span:last-child{flex:none}
+.wi-lang li>span:first-child{min-width:0;overflow-wrap:anywhere}
 .v-tage{margin:0;font-size:12.5px;line-height:1.5} .v-tage b{display:block;font-weight:600}
 .v-tun{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0} .v-akt{margin:0;padding:0;list-style:none} .v-akt li{padding:8px 0;border-top:1px solid var(--rand);overflow-wrap:anywhere}
 .ob-kachel{position:relative} .ob-kachel .bild{background:var(--firma)} .ob-kachel.leer-rev .bild{background:#b91c1c}
@@ -300,7 +301,7 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
 @media (max-width:1023px){ .kd-zwei{grid-template-columns:1fr} .kd-seite{order:-1} }
 
 .seite{display:none}
-#winter-rahmen{display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--rand);border-radius:8px;background:var(--card)}
+#winter-rahmen{display:block;width:100%;height:calc(100vh - 235px);min-height:520px;border:1px solid var(--rand);border-radius:8px;background:var(--card)}
 .seite.an{display:block}
 
 #neu{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -350,12 +351,8 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
 .au-schritt.ja{border-color:var(--gruen)} .au-schritt.jetzt{border-color:var(--orange)} .au-schritt.jetzt b{color:var(--orange)}
 .au-weg{background:var(--bg);border:1px solid var(--rand);border-radius:6px;padding:8px 10px;margin-top:10px}
 .au-hinweis{background:var(--gelb-h);border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin:0 0 10px;color:#713f12}
-#s-auftraege .zeile > button{align-items:flex-start} #s-auftraege .zeile .pfeil{margin-top:2px}
-#s-auftraege .zeile .titel{white-space:normal;overflow-wrap:anywhere}
-.au-rechts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:none}
-.au-sub{display:block;font-weight:400;font-size:12px;color:var(--neben);margin-top:1px}
-.au-filter{padding:0;border:0;margin-bottom:16px}
-@media (max-width:639px){ .au-schritte{grid-template-columns:repeat(3,minmax(0,1fr))} #s-auftraege .zeile .mehr{padding-left:14px} .au-rechts{flex-direction:column;align-items:flex-end} .au-filter button{padding:8px 10px;min-height:40px} }
+.au-balken{display:grid;grid-template-columns:repeat(6,1fr);gap:3px} .au-balken i{height:5px;border-radius:3px;background:var(--rand)} .au-balken i.ja{background:#15803d} .au-balken i.jetzt{background:#ea580c}
+@media (max-width:639px){ .au-schritte{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:639px){ .nav a{flex:1 1 0;min-width:0;padding:6px 1px;font-size:10px} }
 
 #tor{position:fixed;inset:0;z-index:100;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -470,19 +467,23 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
     <div id="lf-inhalt"></div>
   </section>
 
-<section class="seite" id="s-auftraege">
-  <div class="kopf"><div><h1>Aufträge bis Rechnung</h1><p id="au-stand"></p></div></div>
-  <div class="gitter g4 abschnitt" id="au-kpi"></div>
-  <div class="reiter au-filter" id="au-filter" role="tablist"></div>
-  <div id="au-listen"></div>
-  <p class="neben klein" id="au-grenze"></p>
+<section class="seite verdeckt" id="s-auftraege">
+  <div class="kopf"><div><h1>Aufträge bis Rechnung</h1><p id="au-stand"></p></div>
+    <div class="knopfleiste"><button type="button" class="btn btn-o verdeckt-knopf" data-auge aria-pressed="true">Beträge zeigen</button></div></div>
+  <nav class="gt-reiter" id="au-reiter" aria-label="Bereiche der Seite Aufträge"></nav>
+  <div id="au-inhalt"></div>
 </section>
   <!-- WINTERDIENST: das Blatt winterdienst.html (gleicher Ordner) läuft hier im Rahmen, wird erst beim ersten Öffnen geladen.
        Gleiche Herkunft wie das Dashboard, also derselbe Browser-Speicher und dieselbe Anmeldung wie im eigenen Fenster. -->
-  <section class="seite" id="s-winter">
-    <div class="kopf"><div><h1>Winterdienst</h1><p>Einsätze erfassen, Monatsrechnung prüfen. Gespeichert wird zentral.</p></div>
-      <div class="knopfleiste"><a class="btn" href="winterdienst.html" target="_blank" rel="noopener"><i data-lucide="external-link"></i>In eigenem Fenster öffnen</a></div></div>
-    <iframe id="winter-rahmen" title="Winterdienst-Blatt" data-src="winterdienst.html"></iframe>
+  <section class="seite verdeckt" id="s-winter">
+    <div class="kopf"><div><h1>Winterdienst</h1><p id="wi-stand"></p></div>
+      <div class="knopfleiste"><a class="btn btn-p" href="#winter/blatt" data-wiblatt="erf|">Einsatz erfassen</a><button type="button" class="btn btn-o verdeckt-knopf" data-auge aria-pressed="true">Beträge zeigen</button></div></div>
+    <nav class="gt-reiter" id="wi-reiter" aria-label="Bereiche der Seite Winterdienst"></nav>
+    <div id="wi-inhalt"></div>
+    <div id="wi-blatt" hidden>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="neben klein">Hier trägst du ein und änderst. Gespeichert wird zentral.</span><a class="btn btn-o" href="winterdienst.html" target="_blank" rel="noopener"><i data-lucide="external-link"></i>In eigenem Fenster öffnen</a></div>
+      <iframe id="winter-rahmen" title="Winterdienst-Blatt" data-src="winterdienst.html"></iframe>
+    </div>
   </section>
 </main>
 
@@ -1492,7 +1493,7 @@ function renderGeld(){
 }
 const summeB = l => (l||[]).reduce((s,x)=>s+(Number(x.brutto)||0),0);
 function geldStarten(){
-  document.querySelectorAll('[data-auge]').forEach(k => k.addEventListener('click', () => { gVerdeckt = !gVerdeckt; ['s-geld','s-lieferanten','s-kunden'].forEach(id => $(id).classList.toggle('verdeckt', gVerdeckt));
+  document.querySelectorAll('[data-auge]').forEach(k => k.addEventListener('click', () => { gVerdeckt = !gVerdeckt; ['s-geld','s-lieferanten','s-kunden','s-auftraege','s-winter'].forEach(id => { if($(id)) $(id).classList.toggle('verdeckt', gVerdeckt); });
     document.querySelectorAll('[data-auge]').forEach(x => { x.textContent = gVerdeckt ? 'Beträge zeigen' : 'Beträge verbergen'; x.setAttribute('aria-pressed', gVerdeckt); }); if(G) renderGUmsatz(); }));
   $('s-geld').addEventListener('pointerover', e => { if(e.pointerType === 'mouse') gTip(e.target.closest('[data-gs]')); });
   $('s-geld').addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') gTip(null); });
@@ -1859,6 +1860,130 @@ function liefStarten(){
     else if(e.target.closest('[data-lfalle]')){ LF.alle = true; if($('lf-liste')) lNurListe(); else renderLief(); } });
 }
 
+const WI = D.winterBlatt || null, WIT = [['uebersicht','Übersicht'],['blatt','Erfassen und ändern'],['einsaetze','Einsätze'],['rechnungen','Rechnungen'],['objekte','Objekte und Preise']];
+const WIF = {teil:'uebersicht', monat:isoTag(jetztTag()).slice(0,7), gruppe:'', stufe:'', wort:''};
+let wiE = WI ? WI.einsaetze : [], wiST = WI ? WI.stufen : {}, wiZeit = WI ? WI.stand : '', wiLive = false, wiWunsch = null;
+const wiObj = [], wiPos = new Map(); (WI ? WI.kunden : []).forEach(k => k.objekte.forEach(o => { const x = {...o, k, name:o.kurz || o.titel.split(' / ')[0]}; wiObj.push(x); o.pos.forEach(p => wiPos.set(p.id, {...p, o:x})); }));
+const wiPreis = (p, d, art) => { let x = null; p.preise.forEach(e => { if(e.ab <= d) x = e; }); return x ? x[art] ?? null : null; };
+const wiArt = {rs:'räumen und streuen', s:'streuen', r:'räumen'}, wiMon = m => MON[+m.slice(5)-1]+' '+m.slice(0,4), wiSys = m => m >= '2027-01' ? 'Lexware' : 'Sky', wiRund = n => Math.round(n*100)/100;
+const wiPlus = (m, n) => { const [j,x] = m.split('-').map(Number), d = new Date(j, x-1+n, 1); return isoTag(d).slice(0,7); }, wiVorbei = m => gPlus(wiPlus(m,1)+'-01', -1) <= vHeute();
+function wiRech(m){
+  return wiObj.map(o => {
+    const x = wiE.filter(e => e.d.startsWith(m) && (wiPos.get(e.p)||{}).o === o).sort((a,b) => (a.d+a.t).localeCompare(b.d+b.t)), pa = o.pauschale && (!o.pauschale.bis || m <= o.pauschale.bis) && o.pauschale.monate.includes(+m.slice(5)) && (!o.ab || o.ab <= m+'-01') ? o.pauschale : null;
+    const pr = x.map(e => wiPreis(wiPos.get(e.p), e.d, e.a)), roh = (pa ? pa.betrag : 0)+gSumme(pr, n => n), nl = o.nachlass ? wiRund(roh*o.nachlass) : 0;
+    return {o, m, x, pa, pr, nl, netto:wiRund(roh-nl), fehlt:pr.filter(n => n == null).length, st:wiST[o.id+'|'+m] || 'offen'};
+  }).filter(r => r.x.length || r.pa);
+}
+function wiLaeufe(m){
+  const je = new Map(); wiE.filter(e => e.d.startsWith(m) && wiPos.has(e.p)).forEach(e => { const k = wiPos.get(e.p).o.k, id = e.d+'|'+e.t+'|'+k.grp; if(!je.has(id)) je.set(id, {id, d:e.d, t:e.t, k, x:[]}); je.get(id).x.push(e); });
+  const l = [...je.values()].sort((a,b) => a.id.localeCompare(b.id)), n = {}; l.forEach(r => { const s = r.d+r.k.grp; r.nr = n[s] = (n[s]||0)+1; r.betrag = gSumme(r.x, e => wiPreis(wiPos.get(e.p), e.d, e.a)); }); l.forEach(r => { r.von = n[r.d+r.k.grp]; }); return l;
+}
+const wiUhr = t => +t.split(':')[0]+':'+t.split(':')[1]+' Uhr', wiArten = x => [...new Set(x.map(e => e.a))].map(a => badge(wiArt[a]||a, a === 's' ? 'blau' : 'grau')).join('');
+const wiStufe = r => r.st === 'ausgestellt' ? badge('ausgestellt','gruen') : r.st === 'entwurf' ? badge('Entwurf in '+wiSys(r.m),'blau') : wiVorbei(r.m) ? badge('noch zu schreiben','orange') : badge('Monat läuft','grau');
+const wiKnopf = (reiter, m, t, art) => '<a class="'+(art||'mm-link')+'" href="#winter/blatt" data-wiblatt="'+reiter+'|'+m+'">'+t+'</a>';
+const wiMonatsLeiste = rechts => '<div class="kd-leiste" style="justify-content:space-between"><div class="wo-nav"><button type="button" class="btn btn-o" data-wimon="-1" aria-label="Monat zurück">‹</button><b>'+wiMon(WIF.monat)+'</b><button type="button" class="btn btn-o" data-wimon="1" aria-label="Monat vor">›</button>'+(WIF.monat === vHeute().slice(0,7) ? '' : '<button type="button" class="btn btn-o" data-wimon="0">Dieser Monat</button>')+'</div>'+(rechts||'')+'</div>';
+const wiKnoepfe = (feld, l, basis) => '<div class="lg-knoepfe" role="group" aria-label="Auswahl">'+l.map(([id,t,f]) => '<button type="button" data-wiwahl="'+feld+'|'+esc(id)+'" aria-pressed="'+(WIF[feld] === id)+'"><span>'+esc(t)+'</span><span>'+basis.filter(f).length+'</span></button>').join('')+'</div>';
+const wiGruppen = f => [['','Alle',() => true], ...WI.kunden.map(k => [k.grp, k.name, x => f(x) === k.grp])];
+function wiBald(){
+  const h = vHeute(), bis = gPlus(h,60), l = [];
+  WI.kunden.forEach(k => { if(k.bestellnrBis && k.bestellnrBis <= bis) l.push([k.name+': neue Bestellnummer nötig', k.bestellnrBis < h ? badge('abgelaufen','rot') : 'nach '+gKurz(k.bestellnrBis)]); });
+  wiObj.forEach(o => { const neu = o.ab && o.ab > h && o.ab <= bis, preis = o.pos.map(p => p.preise.find((e,i) => i && e.ab > h && e.ab <= bis)).find(Boolean);
+    if(neu) l.push([o.name+': neues Objekt','ab '+gKurz(o.ab)]); if(preis) l.push([o.name+': neue Preise','ab '+gKurz(preis.ab)]);
+    if(o.pauschale && o.pauschale.bis && o.pauschale.bis >= h.slice(0,7) && o.pauschale.bis <= bis.slice(0,7)) l.push([o.name+': Pauschale endet','nach '+o.pauschale.bis.split('-').reverse().join('/')]); if(o.pruefen) l.push([o.name+': '+o.pruefen, badge('klären','gelb')]); });
+  return l;
+}
+function wiUebersicht(){
+  const m = WIF.monat, re = wiRech(m), la = wiLaeufe(m), tage = new Set(la.map(r => r.d)).size, letzter = wiE.map(e => e.d).filter(d => d <= vHeute()).sort().pop(), offen = re.filter(r => r.st === 'offen').length, entw = re.filter(r => r.st === 'entwurf').length, farbe = ['#0b2a5b','#0369a1','#b45309','#64748b'], alt = [], bald = wiBald();
+  const jetzt = vHeute().slice(0,7); for(let x = wiE.map(e => e.d.slice(0,7)).sort()[0] || jetzt; x < jetzt; x = wiPlus(x,1)){ const n = wiRech(x).filter(r => r.st !== 'ausgestellt').length; if(n) alt.push([x,n]); }
+  const karte = (k,i) => { const r = re.filter(x => x.o.k === k), l = la.filter(x => x.k === k);
+    return '<div class="karte lg-karte" style="--lg:'+farbe[i%4]+'"><h2>'+esc(k.name)+'</h2><span class="neben klein">'+esc(k.nachweis)+'</span><div class="zahlen"><b>'+l.length+'</b><span>'+(l.length === 1 ? 'Einsatz' : 'Einsätze')+'</span></div>'+(r.length ? '<ul>'+[...r].sort((a,b) => b.netto-a.netto).slice(0,5).map(x => '<li><button type="button" class="v-knopf" data-wirech="'+esc(x.o.id)+'" title="'+esc(x.o.name)+'">'+esc(x.o.name)+'</button><span>'+geur(x.netto)+'</span></li>').join('')+'</ul>' : '<p class="neben klein">Nichts abzurechnen.</p>')+'<div class="fussz"><a class="mm-link" href="#winter/rechnungen" data-wizu="'+esc(k.grp)+'">'+(r.length === 1 ? '1 Rechnung' : 'Alle '+r.length+' Rechnungen')+' · '+geur(gSumme(r,x => x.netto))+'</a></div></div>'; };
+  return wiMonatsLeiste()+(alt.length ? '<div class="abschnitt karte" style="padding:12px 14px">'+badge('noch nicht ausgestellt','rot')+' '+alt.map(([x,n]) => '<a class="mm-link" href="#winter/rechnungen" data-wimonat="'+x+'">'+wiMon(x)+': '+n+(n === 1 ? ' Rechnung' : ' Rechnungen')+'</a>').join(' · ')+'</div>' : '')
+    + '<div class="gitter g4 abschnitt">'+gKpi('Einsatztage', tage, la.length+(la.length === 1 ? ' Einsatz' : ' Einsätze')+' im '+MON[+m.slice(5)-1])+gKpi('Letzter Einsatz', letzter ? vTagKurz(letzter) : '–', letzter ? (gTage(letzter) === 0 ? 'heute' : gTage(letzter) === 1 ? 'gestern' : 'vor '+gTage(letzter)+' Tagen') : 'noch keiner')
+    + gKpi('Rechnungen offen', offen, wiVorbei(m) ? 'jetzt in '+wiSys(m)+' schreiben'+(entw ? ', '+entw+' als Entwurf' : '') : 'schreiben am '+gKurz(gPlus(wiPlus(m,1)+'-01',-1))+' in '+wiSys(m))+gKpi('Umsatz '+MON[+m.slice(5)-1], geur(gSumme(re,r => r.netto)), 'netto, '+re.length+' Rechnungen')+'</div>'
+    + '<div class="abschnitt lg-karten">'+WI.kunden.map(karte).join('')
+    + '<div class="karte lg-karte" style="--lg:#0f766e"><h2>Letzte Einsätze</h2><span class="neben klein">'+wiMon(m)+'</span>'+(la.length ? '<ul>'+[...la].reverse().slice(0,6).map(r => '<li><button type="button" class="v-knopf" data-wilauf="'+esc(r.id)+'">'+vTagKurz(r.d)+' '+wiUhr(r.t)+' · '+esc(r.k.name)+'</button><span>'+r.x.length+'</span></li>').join('')+'</ul>' : '<p class="neben klein">In diesem Monat noch kein Einsatz.</p>')+'<div class="fussz"><a class="mm-link" href="#winter/einsaetze" data-wizu="">Alle Einsätze ansehen</a></div></div>'
+    + '<div class="karte lg-karte" style="--lg:#7c3aed"><h2>Ändert sich bald oder ist offen</h2><span class="neben klein">nächste 60 Tage</span>'+(bald.length ? '<ul class="wi-lang">'+bald.map(([a,b]) => '<li><span>'+esc(a)+'</span><span>'+b+'</span></li>').join('')+'</ul>' : '<p class="neben klein">Nichts.</p>')+'</div></div>';
+}
+function wiLaufKachel(r){
+  const ob = new Set(r.x.map(e => wiPos.get(e.p).o)).size;
+  return '<button type="button" class="kk-kachel v-kachel" data-wilauf="'+esc(r.id)+'"><span class="oben"><span class="bild" style="font-size:13px" aria-hidden="true">'+(+r.t.slice(0,2))+r.t.slice(2,5)+'</span><span class="name">'+esc(r.k.name)+'</span></span><span class="was">'+wiUhr(r.t)+(r.von > 1 ? ' · '+r.nr+'. Einsatz' : '')+'</span><span class="ort">'+r.x.length+(r.x.length === 1 ? ' Fläche' : ' Flächen')+' an '+ob+(ob === 1 ? ' Objekt' : ' Objekten')+'</span><span class="unten" style="justify-content:space-between"><b>'+geur(r.betrag)+'</b>'+wiArten(r.x)+'</span></button>';
+}
+function wiEinsaetze(){
+  const basis = wiLaeufe(WIF.monat), l = basis.filter(r => !WIF.gruppe || r.k.grp === WIF.gruppe), tage = [...new Set(l.map(r => r.d))].reverse();
+  return wiMonatsLeiste(wiKnopf('ein', WIF.monat, 'Im Blatt ändern', 'btn btn-o'))+wiKnoepfe('gruppe', wiGruppen(r => r.k.grp), basis)+(tage.map((d,i) => { const x = l.filter(r => r.d === d); return vTitel(new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}), x.length+(x.length === 1 ? ' Einsatz' : ' Einsätze'), i ? 'v-titel' : '')+'<div class="kk-gitter">'+x.map(wiLaufKachel).join('')+'</div>'; }).join('') || '<div class="karte leer">Keine Einsätze in dieser Auswahl.</div>')
+    + '<p class="gt-hinweis">Beträge netto je Einsatz, ohne Pauschalen und vor Nachlass.</p>';
+}
+function wiRechKachel(r){
+  return '<button type="button" class="kk-kachel v-kachel '+(r.fehlt ? 'rot' : r.st === 'ausgestellt' ? 'gruen' : r.st === 'offen' && wiVorbei(r.m) ? 'gelb' : '')+'" data-wirech="'+esc(r.o.id)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(r.o.name))+'</span><span class="name" title="'+esc(r.o.name)+'">'+esc(r.o.name)+'</span></span><span class="was">'+esc(r.o.firma)+'</span><span class="ort">'+[r.pa ? 'Pauschale' : '', r.x.length ? r.x.length+' Flächen-Einsätze' : ''].filter(Boolean).join(' + ')+'</span><span class="unten" style="justify-content:space-between"><b>'+geur(r.netto)+'</b>'+(r.fehlt ? badge('Preis fehlt','rot') : wiStufe(r))+'</span></button>';
+}
+function wiRechnungen(){
+  const m = WIF.monat, alle = wiRech(m), basis = alle.filter(r => !WIF.gruppe || r.o.k.grp === WIF.gruppe), l = basis.filter(r => !WIF.stufe || r.st === WIF.stufe);
+  return wiMonatsLeiste(wiKnopf('rech', m, 'Monatsrechnung im Blatt', 'btn btn-o'))+wiKnoepfe('gruppe', wiGruppen(r => r.o.k.grp), alle)+wiKnoepfe('stufe', [['','Alle Stände',() => true],['offen','Offen',r => r.st === 'offen'],['entwurf','Entwurf',r => r.st === 'entwurf'],['ausgestellt','Ausgestellt',r => r.st === 'ausgestellt']], basis)
+    + vTitel('Rechnungen '+wiMon(m), l.length+' · '+geur(gSumme(l,r => r.netto))+' netto')+(l.length ? '<div class="kk-gitter">'+l.map(wiRechKachel).join('')+'</div>' : '<div class="karte leer">Keine Rechnung in dieser Auswahl.</div>')
+    + '<p class="gt-hinweis">Gerechnet wie die Monatsrechnung im Blatt. Ob eine Rechnung geschrieben oder ausgestellt ist, stellst du dort um.</p>';
+}
+function wiObjekte(){
+  const w = WIF.wort.trim(), h = vHeute(), basis = wiObj.filter(o => !w || lWort([o.name,o.firma,o.titel,o.kd,...o.pos.map(p => p.n)].join(' '), w)), l = basis.filter(o => !WIF.gruppe || o.k.grp === WIF.gruppe);
+  return wiKnoepfe('gruppe', wiGruppen(o => o.k.grp), basis)+vTitel('Objekte im Winterdienst', l.length+(l.length === 1 ? ' Objekt' : ' Objekte'))+(l.length ? '<div class="kk-gitter">'+l.map(o => { const neu = o.ab && o.ab > h;
+    return '<button type="button" class="kk-kachel v-kachel '+(o.pruefen ? 'gelb' : neu ? 'grau' : '')+'" data-wiobj="'+esc(o.id)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(o.name))+'</span><span class="name" title="'+esc(o.name)+'">'+esc(o.name)+'</span></span><span class="was">'+esc(o.firma)+'</span><span class="ort">Kunde '+esc(o.kd)+' · '+o.pos.length+(o.pos.length === 1 ? ' Fläche' : ' Flächen')+'</span><span class="unten">'+(neu ? badge('neu ab '+gKurz(o.ab),'gruen') : '')+(o.pauschale ? badge('Pauschale','blau') : '')+(o.nachlass ? badge(o.nachlass*100+' % Nachlass','grau') : '')+(o.pruefen ? badge(o.pruefen,'gelb') : '')+'</span></button>'; }).join('')+'</div>' : '<div class="karte leer">Kein Objekt gefunden.</div>');
+}
+function wiFenster(titel, inhalt){
+  $('f-ikon').innerHTML = ikon('snowflake'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = titel; $('f-reiter').innerHTML = '';
+  $('f-inhalt').innerHTML = '<div style="padding:16px"'+(gVerdeckt ? ' class="verdeckt"' : '')+'>'+inhalt+'</div>'; $('schleier').classList.add('an');
+}
+const wiZeile = (a, b, r) => '<li style="display:flex;gap:12px;justify-content:space-between"><span style="min-width:0"><b>'+a+'</b>'+(b ? '<br><span class="neben">'+b+'</span>' : '')+'</span><span style="flex:none;text-align:right">'+r+'</span></li>';
+function wiLaufFenster(id){
+  const r = wiLaeufe(id.slice(0,7)).find(x => x.id === id); if(!r) return; const je = new Map(); r.x.forEach(e => { const o = wiPos.get(e.p).o; if(!je.has(o)) je.set(o,[]); je.get(o).push(e); });
+  wiFenster(r.k.name+', '+vTagKurz(r.d)+' '+wiUhr(r.t), '<p style="margin:0 0 10px">'+wiArten(r.x)+' '+r.x.length+' Flächen · '+geur(r.betrag)+' netto</p><ul class="v-akt">'+[...je].map(([o,x]) => x.map((e,i) => wiZeile(i ? '' : esc(o.name), esc(wiPos.get(e.p).n)+' · '+wiArt[e.a], geur(wiPreis(wiPos.get(e.p),e.d,e.a)))).join('')).join('')+'</ul><div class="v-tun">'+wiKnopf('ein', r.d.slice(0,7), 'Im Blatt ändern', 'btn btn-p')+'</div>');
+}
+function wiRechFenster(id){
+  const r = wiRech(WIF.monat).find(x => x.o.id === id); if(!r) return;
+  wiFenster(r.o.name, '<p style="margin:0 0 4px">'+wiStufe(r)+' '+wiMon(r.m)+' · Kunde '+esc(r.o.kd)+'</p><p class="neben" style="margin:0 0 10px;overflow-wrap:anywhere">'+esc(r.o.firma)+'<br>'+esc(r.o.titel)+'</p>'+(r.o.reHinweis ? '<p style="margin:0 0 10px">'+badge('muss auf die Rechnung','gelb')+' '+esc(r.o.reHinweis)+'</p>' : '')+'<ul class="v-akt">'+(r.pa ? wiZeile(esc(r.pa.text), 'Pauschale', geur(r.pa.betrag)) : '')
+    + r.x.map((e,i) => wiZeile(vTagKurz(e.d)+' '+wiUhr(e.t), esc(wiPos.get(e.p).n)+' · '+wiArt[e.a], r.pr[i] == null ? badge('Preis fehlt','rot') : r.pr[i] === 0 ? 'in der Pauschale' : geur(r.pr[i]))).join('')+(r.nl ? wiZeile('Nachlass '+r.o.nachlass*100+' %','', geur(-r.nl)) : '')+wiZeile('Netto','', '<b>'+geur(r.netto)+'</b>')+'</ul><div class="v-tun">'+wiKnopf('rech', r.m, 'Monatsrechnung im Blatt öffnen', 'btn btn-p')+'</div>');
+}
+function wiObjFenster(id){
+  const o = wiObj.find(x => x.id === id); if(!o) return; const h = vHeute(), pr = e => ['rs','r','s'].filter(a => e[a] !== undefined && !(a === 'r' && e[a] == null)).map(a => wiArt[a]+' '+(e[a] == null ? 'nach Absprache' : e[a] === 0 ? 'in der Pauschale' : geur(e[a]))).join('<br>');
+  wiFenster(o.name, '<p class="neben" style="margin:0 0 10px;overflow-wrap:anywhere">'+esc(o.firma)+' · Kunde '+esc(o.kd)+'<br>'+esc(o.titel)+'</p>'+(o.pauschale ? '<p style="margin:0 0 10px">'+badge('Pauschale','blau')+' '+geur(o.pauschale.betrag)+' je Monat, November bis März'+(o.pauschale.bis ? ', letztmals '+o.pauschale.bis.split('-').reverse().join('/') : '')+'</p>' : '')+(o.nachlass ? '<p style="margin:0 0 10px">'+o.nachlass*100+' % Nachlass auf die Monatsrechnung</p>' : '')
+    + '<ul class="v-akt">'+o.pos.map(p => { const g = p.preise.filter((e,i) => e.ab > h || !p.preise[i+1] || p.preise[i+1].ab > h); return '<li><b>'+esc(p.n)+'</b>'+g.map(e => '<br><span class="neben">'+(e.ab > h ? '<b>ab '+kdDatum(e.ab)+':</b> ' : '')+pr(e)+'</span>').join('')+'</li>'; }).join('')+'</ul><p class="gt-hinweis">Netto je Einsatz. Preise ändert Claude auf Zuruf im Blatt.</p>');
+}
+const WI_TEILE = {uebersicht:wiUebersicht, einsaetze:wiEinsaetze, rechnungen:wiRechnungen, objekte:wiObjekte};
+const wiNurListe = () => { $('wi-liste').innerHTML = WI ? WI_TEILE[WIF.teil]() : '<div class="karte leer">Die Einzelheiten sind in diesem Stand nicht dabei'+((D.winter||{}).fehler ? ': '+esc(D.winter.fehler) : '')+'. Das Blatt unter „Erfassen und ändern“ geht trotzdem.</div>'; };
+function renderWinter(){
+  const blatt = WIF.teil === 'blatt';
+  $('wi-stand').innerHTML = wiZeit ? (wiLive ? 'Aktuell aus dem Blatt, ' : 'Stand ')+new Date(wiZeit).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+' Uhr' : 'Einsätze erfassen, Rechnungen im Blick';
+  $('wi-reiter').innerHTML = WIT.map(([id,t]) => '<a href="#winter/'+id+'" class="'+(id === WIF.teil ? 'an' : '')+'"'+(id === WIF.teil ? ' aria-current="page"' : '')+(id === 'blatt' ? ' data-wiblatt="|"' : '')+'>'+t+'</a>').join('');
+  const an = $('wi-reiter').querySelector('.an'); if(an && an.offsetParent) $('wi-reiter').scrollLeft = an.offsetLeft-40;
+  $('wi-blatt').hidden = !blatt; $('wi-inhalt').hidden = blatt; if(blatt){ $('wi-inhalt').innerHTML = ''; return; }
+  $('wi-inhalt').innerHTML = (WIF.teil === 'objekte' && WI ? '<div class="kd-leiste"><input type="search" class="lf-suche" id="wi-suche" placeholder="Objekt, Kunde oder Fläche" aria-label="Objekt, Kunde oder Fläche" autocomplete="off" value="'+esc(WIF.wort)+'"></div>' : '')+'<div id="wi-liste"></div>'; wiNurListe();
+}
+function winterSeite(teil){
+  const r = $('winter-rahmen'); if(!r.src){ r.addEventListener('load', wiZeigeImBlatt); r.src = r.dataset.src; }
+  WIF.teil = WIT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderWinter(); wiZeigeImBlatt();
+}
+function wiZeigeImBlatt(){ if(wiWunsch && WIF.teil === 'blatt') try { $('winter-rahmen').contentWindow.postMessage({typ:'acs-winter-zeige', ...wiWunsch}, location.origin); } catch(e){} }
+function wiMeldung(e){
+  if(!WI || e.source !== $('winter-rahmen').contentWindow || e.origin !== location.origin || !e.data) return;
+  if(e.data.typ === 'acs-winter-bereit') return wiZeigeImBlatt();
+  if(e.data.typ !== 'acs-winter-stand' || !Array.isArray(e.data.einsaetze)) return;
+  const anders = JSON.stringify([wiE,wiST]) !== JSON.stringify([e.data.einsaetze,e.data.stufen]) || !wiLive; wiE = e.data.einsaetze; wiST = e.data.stufen||{}; wiZeit = new Date().toISOString(); wiLive = true;
+  if(anders && $('s-winter').classList.contains('an') && WIF.teil !== 'blatt' && document.activeElement.id !== 'wi-suche') renderWinter();
+}
+function winterStarten(){
+  window.addEventListener('message', wiMeldung);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-wiblatt]'); if(!b) return; const [reiter, monat] = b.dataset.wiblatt.split('|'); wiWunsch = reiter ? {reiter, monat} : null; fensterZu(); if(location.hash === '#winter/blatt') wiZeigeImBlatt(); });
+  const s = $('s-winter');
+  s.addEventListener('input', e => { if(e.target.id === 'wi-suche'){ WIF.wort = e.target.value; wiNurListe(); } });
+  s.addEventListener('click', e => {
+    const zu = e.target.closest('[data-wizu]'); if(zu){ WIF.gruppe = zu.dataset.wizu; WIF.stufe = ''; return; }
+    const alt = e.target.closest('[data-wimonat]'); if(alt){ WIF.monat = alt.dataset.wimonat; WIF.gruppe = WIF.stufe = ''; return; }
+    const m = e.target.closest('[data-wimon]'); if(m){ const n = m.dataset.wimon; WIF.monat = +n ? wiPlus(WIF.monat, +n) : vHeute().slice(0,7); wiNurListe(); const neu = s.querySelector('[data-wimon="'+n+'"]'); if(neu) neu.focus(); return; }
+    const w = e.target.closest('[data-wiwahl]'); if(w){ const x = w.dataset.wiwahl, [f,id] = x.split('|'); WIF[f] = id; wiNurListe(); const neu = [...s.querySelectorAll('[data-wiwahl]')].find(b => b.dataset.wiwahl === x); if(neu) neu.focus(); return; }
+    const l = e.target.closest('[data-wilauf]'); if(l) return wiLaufFenster(l.dataset.wilauf);
+    const r = e.target.closest('[data-wirech]'); if(r) return wiRechFenster(r.dataset.wirech);
+    const o = e.target.closest('[data-wiobj]'); if(o) return wiObjFenster(o.dataset.wiobj);
+  });
+}
+
 function seite(){
   const [s, teil, teil2] = (location.hash||'#uebersicht').slice(1).split('/');
   if(s==='lieferanten' && !(L && G)){ location.hash = 'uebersicht'; return; }
@@ -1870,7 +1995,8 @@ function seite(){
   if(s==='vertrieb') vertriebSeite(teil);
   if(s==='personal') personalSeite(teil);
   if(s==='lieferanten') liefSeite(teil, teil2);
-  if(s==='winter'){ const r=$('winter-rahmen'); if(!r.src) r.src=r.dataset.src; }
+  if(s==='auftraege' && typeof auSeite === 'function') auSeite(teil);
+  if(s==='winter') winterSeite(teil);
   window.scrollTo(0,0);
 }
 function start(){
@@ -1883,56 +2009,90 @@ function start(){
   $('nz-vertrieb').textContent = v? n(v.wartet_auf_romano) : '';
   $('nz-personal').textContent = o? n(o.wartet_auf_romano) : '';
   $('nz-geld').textContent = b? n(b.wartet_auf_romano) : '';
-  kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten();
+  kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten(); winterStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
 }
-const AU = D.auftraege;
-const AU_GRUPPEN = [
-  ['abrechnen','Jetzt abrechnen','Gereinigt, Rechnung nicht gefunden','receipt','orange'],
-  ['pruefen','Bitte prüfen','Termin fehlt oder etwas passt nicht zusammen','info','gelb'],
-  ['nachweis','Wartet auf den Leistungsnachweis','Gereinigt oder eingereicht, Rückmeldung vom Kunden fehlt','file-pen-line','blau'],
-  ['laeuft','Läuft oder geplant','','truck','grau'],
-  ['zahlung','Rechnung geschrieben, Zahlung offen','','wallet','grau'],
-  ['bezahlt','Bezahlt','','check','gruen'],
-];
-let auFilter = 'alle';
+const AU = D.auftraege, AU_DA = !!(AU && AU.auftraege), AUT = [['uebersicht','Übersicht'],['abrechnen','Abrechnen'],['laufend','Geplant'],['zahlung','Zahlung offen'],['bezahlt','Bezahlt']];
+const AU_GRUPPEN = {abrechnen:['Jetzt abrechnen','rot'], pruefen:['Bitte prüfen','gelb'], nachweis:['Nachweis fehlt','blau'], laeuft:['geplant','grau'], zahlung:['Zahlung offen','grau'], bezahlt:['bezahlt','gruen']};
+const AUF = {teil:'uebersicht', kunde:'', wort:'', alle:false};
 const auTag = s => !s ? '' : /^\d{4}-/.test(s) ? s.slice(8,10)+'.'+s.slice(5,7)+'.' : s;
-function auDetail(a){
+function auSchritte(a){
   const st = [['Beauftragt', a.beauftragt==='ja' ? '✓' : auTag(a.beauftragt)], ['Termin', auTag(a.termin)], ['Gereinigt', auTag(a.gereinigt)],
               ['Nachweis', a.nachweis==='entfällt' ? 'entfällt' : auTag(a.nachweis)], ['Rechnung', a.rechnung.split(' vom ')[0]], ['Bezahlt', auTag(a.bezahlt)]];
   const jetzt = {abrechnen:4, nachweis:3, zahlung:5, laeuft:a.app?2:a.termin?2:1, pruefen:a.termin?-1:1}[a.gruppe] ?? -1;
-  const schritte = `<div class="au-schritte">${st.map(([n,w],i)=>`<div class="au-schritt ${w?'ja':i===jetzt?'jetzt':''}">${n}<b>${esc(w || (i===jetzt?'offen':'–'))}</b></div>`).join('')}</div>`;
+  return st.map(([n,w],i) => [n, w, w ? 'ja' : i===jetzt ? 'jetzt' : '']);
+}
+function auDetail(a){
+  const schritte = `<div class="au-schritte">${auSchritte(a).map(([n,w,c])=>`<div class="au-schritt ${c}">${n}<b>${esc(w || (c?'offen':'–'))}</b></div>`).join('')}</div>`;
   const w = AU.wege[a.kunde], weg = ['abrechnen','nachweis','laeuft','pruefen'].includes(a.gruppe) ? `<div class="au-weg"><b>So entsteht die Rechnung:</b> ${esc(w.text)}<br><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.knopf)}</a></div>` : '';
-  return schritte + (a.hinweis?`<div class="au-hinweis">${esc(a.hinweis)}</div>`:'') + a.text.split('<br>').map(esc).join('<br>') + weg;
+  return schritte + (a.hinweis?`<div class="au-hinweis">${gText(a.hinweis)}</div>`:'') + a.text.split('<br>').map(gText).join('<br>') + weg;
 }
-function auZeile(a){
-  const sub = {abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'kein Termin im Kalender', a.nachweis && a.nachweis!=='entfällt' ? (a.app?'geprüft ':'Rückmeldung Nachweis ')+auTag(a.nachweis) : ''].filter(Boolean).join(' · '),
-    pruefen: a.termin ? 'letzter Termin '+auTag(a.termin) : 'Auftrag vom '+auTag(a.beauftragt)+' · kein Termin',
-    nachweis: a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'Auftrag vom '+auTag(a.beauftragt),
-    laeuft: a.app ? 'angefordert '+auTag(a.beauftragt) : 'fertig am '+auTag(a.termin)+(a.fortschritt && a.fortschritt[1]>1 ? ` · ${a.fortschritt[0]} von ${a.fortschritt[1]} Terminen vorbei` : ''),
-    zahlung: 'Rechnung '+a.rechnung, bezahlt: 'Rechnung '+a.rechnung.split(' vom ')[0]+' · bezahlt '+auTag(a.bezahlt)}[a.gruppe];
-  return zeile(esc(a.titel)+`<span class="au-sub">${esc(sub)}</span>`, auDetail(a),
-    `<span class="au-rechts">${a.betrag!=null?`<b>${eur(a.betrag)}</b>`:''}${badge(a.kunde, AU.wege[a.kunde].farbe)}</span>`, 'Auftrag '+esc(a.nr));
+const auRech = a => { const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(a.rechnung||''); return m ? m[3]+'-'+m[2]+'-'+m[1] : ''; };
+const auSub = a => ({abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'kein Termin im Kalender', a.nachweis && a.nachweis!=='entfällt' ? (a.app?'geprüft ':'Nachweis zurück ')+auTag(a.nachweis) : ''].filter(Boolean).join(' · '),
+  pruefen: a.termin ? 'letzter Termin '+auTag(a.termin) : 'Auftrag vom '+auTag(a.beauftragt)+' · kein Termin',
+  nachweis: a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'Auftrag vom '+auTag(a.beauftragt),
+  laeuft: a.app ? 'angefordert '+auTag(a.beauftragt) : 'fertig am '+auTag(a.termin)+(a.fortschritt && a.fortschritt[1]>1 ? ` · ${a.fortschritt[0]} von ${a.fortschritt[1]} Terminen vorbei` : ''),
+  zahlung: 'Rechnung '+a.rechnung, bezahlt: 'Rechnung '+a.rechnung.split(' vom ')[0]+' · bezahlt '+auTag(a.bezahlt)}[a.gruppe]);
+const auOrt = s => { const m = /^(.*?)(?:, \d{5} ([^(]*))?(?:\s*\((.*)\))?$/.exec(s); return m && m[1] ? [m[1], [(m[3]||''), (m[2]||'').trim()].filter(Boolean).join(' · ')] : [s,'']; };
+function auKachel(a){
+  const [t,f] = AU_GRUPPEN[a.gruppe], [strasse,ort] = auOrt(a.titel), alt = a.gruppe === 'zahlung' && auRech(a) ? gTage(auRech(a)) : null;
+  return `<button type="button" class="kk-kachel v-kachel ${f==='blau'||f==='grau'?'':f}" data-aufall="${a.i}"><span class="oben"><span class="bild" aria-hidden="true">${esc(kKuerzel(a.titel))}</span><span class="name" title="${esc(a.titel)}">${esc(strasse)}</span></span>${ort?`<span class="was">${esc(ort)}</span>`:''}`
+    + `<span class="ort">${esc(a.kunde)}${a.nr?' · '+esc(a.nr):''}</span><span class="au-balken" title="${esc(auSchritte(a).map(([n,w,c]) => n+(c==='ja'?' ✓':'')).join(', '))}">${auSchritte(a).map(x => `<i class="${x[2]}"></i>`).join('')}</span><span class="ort ganz">${esc(auSub(a))}</span>`
+    + `<span class="unten" style="justify-content:space-between">${a.betrag!=null?`<b>${geur(a.betrag)}</b>`:'<span class="neben klein">ohne Betrag</span>'}${badge(alt!=null ? (alt < 1 ? 'seit heute' : alt === 1 ? 'seit 1 Tag' : 'seit '+alt+' Tagen') : t, f==='rot'?'orange':f)}</span></button>`;
 }
-function auZeigen(){
-  const l = AU.auftraege.filter(a => auFilter==='alle' || a.kunde===auFilter), z = g => l.filter(a => a.gruppe===g);
-  const summe = g => { const m = z(g).filter(a => a.betrag!=null), o = z(g).length - m.length; return (m.length ? eur(m.reduce((s,a)=>s+a.betrag,0))+' netto' : '') + (o ? (m.length?', ':'')+o+' ohne Betrag' : ''); };
-  $('au-kpi').innerHTML = kpi('Jetzt abrechnen', z('abrechnen').length, summe('abrechnen')||'nichts offen','receipt') + kpi('Bitte prüfen', z('pruefen').length, 'Termin oder Zuordnung unklar','info')
-    + kpi('Wartet auf Nachweis', z('nachweis').length, 'danach Rechnung','file-pen-line') + kpi('Zahlung offen', z('zahlung').length, summe('zahlung')||'nichts offen','wallet');
-  $('au-filter').innerHTML = ['alle',...Object.keys(AU.wege)].map(k => `<button type="button" class="${k===auFilter?'aktiv':''}" data-au="${esc(k)}">${k==='alle'?'Alle':esc(k)}<span class="zahl">${AU.auftraege.filter(a=>(k==='alle'||a.kunde===k) && a.gruppe!=='bezahlt').length}</span></button>`).join('');
-  $('au-listen').innerHTML = AU_GRUPPEN.map(([g,t,u,ic,f]) => { const x = z(g); if(!x.length && g!=='abrechnen') return '';
-    return `<div class="abschnitt karte liste">${listeKopf(t, ic, `<span style="display:flex;gap:8px;align-items:center">${u?`<span class="neben klein nur-gross">${u}</span>`:''}${badge(x.length, f)}</span>`)}${x.length ? mitMehr(x.map(auZeile), g==='bezahlt'?0:g==='laeuft'?6:20) : '<div class="leer">Nichts offen.</div>'}</div>`; }).join('');
+const auAlle = () => AU.auftraege.map((a,i) => ({...a, i})), auG = (l, ...g) => l.filter(a => g.includes(a.gruppe));
+const auSumme = l => { const m = l.filter(a => a.betrag!=null), o = l.length-m.length; return (m.length ? geur(gSumme(m,a=>a.betrag))+' netto' : '')+(o ? (m.length?', ':'')+o+' ohne Betrag' : '') || 'nichts offen'; };
+const auGitter = (l, leer) => { const z = AUF.alle ? l : l.slice(0,48); return l.length ? '<div class="kk-gitter">'+z.map(auKachel).join('')+'</div>'+(l.length > z.length ? '<div class="karte" style="margin-top:12px;overflow:hidden"><button type="button" class="mehr-knopf" data-aualle="1">Alle '+l.length+' anzeigen</button></div>' : '') : '<div class="karte leer">'+leer+'</div>'; };
+const auZu = (teil, k, t) => `<a class="mm-link" href="#auftraege/${teil}" data-auzu="${esc(k)}">${t}</a>`;
+function auUebersicht(){
+  const l = auAlle(), tun = auG(l,'abrechnen','pruefen'), farbe = ['#0b2a5b','#0369a1','#b45309'];
+  const karte = (k,i) => { const x = l.filter(a => a.kunde===k), offen = x.filter(a => a.gruppe!=='bezahlt'), z = (t,teil,g) => { const n = auG(x,g).length; return `<li><a href="#auftraege/${teil}" data-auzu="${esc(k)}">${t}</a><span>${n && g==='abrechnen' ? badge(n,'orange') : n && g==='pruefen' ? badge(n,'gelb') : n}</span></li>`; };
+    return `<div class="karte lg-karte" style="--lg:${farbe[i%3]}"><h2>${esc(k)}</h2><span class="neben klein">${auG(x,'bezahlt').length} schon bezahlt</span><div class="zahlen"><b>${offen.length}</b><span>offen</span></div><ul>${z('Jetzt abrechnen','abrechnen','abrechnen')}${z('Bitte prüfen','abrechnen','pruefen')}${z('Nachweis fehlt','abrechnen','nachweis')}${z('Geplant','laufend','laeuft')}${z('Zahlung offen','zahlung','zahlung')}</ul><div class="fussz"><a class="mm-link" href="${esc(AU.wege[k].url)}" target="_blank" rel="noopener">${esc(AU.wege[k].knopf)}</a></div></div>`; };
+  return '<div class="gitter g4 abschnitt">'+gKpi('Jetzt abrechnen', auG(l,'abrechnen').length, auSumme(auG(l,'abrechnen')))+gKpi('Bitte prüfen', auG(l,'pruefen').length, 'Termin oder Zuordnung unklar')+gKpi('Nachweis fehlt', auG(l,'nachweis').length, 'danach Rechnung')+gKpi('Zahlung offen', auG(l,'zahlung').length, auSumme(auG(l,'zahlung')))+'</div>'
+    + '<div class="abschnitt lg-karten">'+Object.keys(AU.wege).map(karte).join('')+'</div>'
+    + vTitel('Das ist jetzt zu tun', tun.length ? auZu('abrechnen','','alle '+tun.length+' ansehen') : '')+auGitter(auG(tun,'abrechnen').concat(auG(tun,'pruefen')).slice(0,8), 'Nichts abzurechnen und nichts zu prüfen.')
+    + '<p class="gt-hinweis">Einsätze für andere Kunden stehen im <a class="mm-link" href="#geld/einsaetze">Wochenkalender auf der Seite Geld</a>. '+esc(AU.grenze)+'</p><p class="gt-hinweis">Quellen: '+Object.entries(AU.quellen).map(([k,v]) => esc(k)+' '+esc(v)).join(' · ')+'.</p>';
+}
+const AU_TEILE = {
+  abrechnen: l => [['abrechnen','Gereinigt, aber keine Rechnung gefunden'],['pruefen','Termin fehlt oder etwas passt nicht zusammen'],['nachweis','Rückmeldung vom Kunden fehlt, danach Rechnung']].map(([g,u],i) => { const x = auG(l,g).sort((a,b) => (a.gereinigt||a.beauftragt).localeCompare(b.gereinigt||b.beauftragt)); return !x.length && i ? '' : vTitel(AU_GRUPPEN[g][0], x.length+' · '+u, i ? 'v-titel' : '')+auGitter(x,'Zurzeit ist nichts abzurechnen.'); }).join(''),
+  laufend: l => { const x = auG(l,'laeuft').sort((a,b) => (a.termin||'9999').localeCompare(b.termin||'9999')); return vTitel('Geplant oder in Arbeit', x.length+(x.length===1?' Auftrag':' Aufträge')+', nächster Termin zuerst')+auGitter(x,'Kein laufender Auftrag.'); },
+  zahlung: l => { const x = auG(l,'zahlung').sort((a,b) => auRech(a).localeCompare(auRech(b))); return vTitel('Rechnung geschrieben, Zahlung offen', auSumme(x)+', älteste zuerst')+auGitter(x,'Alles bezahlt.')+'<p class="gt-hinweis">„seit … Tagen“ zählt ab Rechnungsdatum, nicht ab Fälligkeit. Gemahnt wird auf der Seite Geld.</p>'; },
+  bezahlt: l => { const x = auG(l,'bezahlt').sort((a,b) => (b.bezahlt||'').localeCompare(a.bezahlt||'')); return vTitel('Bezahlt', x.length+', neueste zuerst')+auGitter(x,'Noch nichts bezahlt.'); }};
+const AU_IN = {abrechnen:['abrechnen','pruefen','nachweis'], laufend:['laeuft'], zahlung:['zahlung'], bezahlt:['bezahlt']};
+function auNurListe(){
+  if(AUF.teil === 'uebersicht'){ $('au-liste').innerHTML = auUebersicht(); return; }
+  const w = AUF.wort.trim(), basis = auG(auAlle(), ...AU_IN[AUF.teil]).filter(a => !w || lWort([a.titel,a.ort,a.nr,a.kunde,a.rechnung,a.text].join(' '), w));
+  $('au-liste').innerHTML = '<div class="lg-knoepfe" role="group" aria-label="Kunde">'+['',...Object.keys(AU.wege)].map(k => `<button type="button" data-aukunde="${esc(k)}" aria-pressed="${AUF.kunde===k}"><span>${k?esc(k):'Alle'}</span><span>${basis.filter(a => !k || a.kunde===k).length}</span></button>`).join('')+'</div>'+AU_TEILE[AUF.teil](basis.filter(a => !AUF.kunde || a.kunde===AUF.kunde));
+}
+function auSeite(teil){
+  if(!AU_DA) return;
+  AUF.alle = false; AUF.teil = AUT.some(([id]) => id === teil) ? teil : 'uebersicht';
+  const zahl = {abrechnen:auG(AU.auftraege,'abrechnen','pruefen').length};
+  $('au-reiter').innerHTML = AUT.map(([id,t]) => '<a href="#auftraege/'+id+'" class="'+(id === AUF.teil ? 'an' : '')+'"'+(id === AUF.teil ? ' aria-current="page"' : '')+'>'+t+(zahl[id] ? '<span class="zahl">'+zahl[id]+'</span>' : '')+'</a>').join('');
+  const an = $('au-reiter').querySelector('.an'); if(an && an.offsetParent) $('au-reiter').scrollLeft = an.offsetLeft-40;
+  const alt = [AU.fehler ? 'Die Aufträge konnten beim letzten Bau nicht neu gelesen werden, gezeigt wird der letzte Stand. Grund: '+AU.fehler : '', AU.kalender_tage > 4 ? `Der Kalender wurde seit ${AU.kalender_tage} Tagen nicht aufgefrischt, neue Termine fehlen.` : ''].filter(Boolean);
+  $('au-inhalt').innerHTML = (alt.length ? `<div class="au-hinweis">${alt.map(esc).join('<br>')}</div>` : '')+(AUF.teil === 'uebersicht' ? '' : '<div class="kd-leiste"><input type="search" class="lf-suche" id="au-suche" placeholder="Straße, Auftrag oder Rechnung" aria-label="Straße, Auftrag oder Rechnung" autocomplete="off" value="'+esc(AUF.wort)+'"></div>')+'<div id="au-liste"></div>';
+  auNurListe();
+}
+function auFenster(i){
+  const a = AU.auftraege[i]; if(!a) return; const [t,f] = AU_GRUPPEN[a.gruppe];
+  $('f-ikon').innerHTML = ikon('truck'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = a.titel; $('f-reiter').innerHTML = '';
+  $('f-inhalt').innerHTML = `<div class="wo-detail${gVerdeckt?' verdeckt':''}"><p>${badge(t,f==='rot'?'orange':f)} ${esc(a.kunde)}${a.nr?' · Auftrag '+esc(a.nr):''}${a.betrag!=null?' · '+geur(a.betrag)+' netto':''}${a.rechnung?' · Rechnung '+esc(a.rechnung):''}</p>`+auDetail(a)+'</div>';
+  $('schleier').classList.add('an');
 }
 function auStarten(){
-  if(!AU || !AU.auftraege){ $('au-listen').innerHTML = `<div class="karte leer">Keine Daten: ${esc((AU||{}).fehler||'nicht gebaut')}</div>`; return; }
-  $('au-stand').textContent = Object.keys(AU.wege).join(', ') + ' · Stand ' + new Date(AU.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}) + ' · nur ansehen, die Seite ändert nichts';
-  const alt = [AU.fehler ? 'Die Aufträge konnten beim letzten Bau nicht neu gelesen werden, gezeigt wird der letzte Stand. Grund: '+AU.fehler : '', AU.kalender_tage > 4 ? `Der Kalender wurde seit ${AU.kalender_tage} Tagen nicht aufgefrischt, neue Termine fehlen.` : ''].filter(Boolean);
-  if(alt.length) $('au-kpi').insertAdjacentHTML('beforebegin', `<div class="au-hinweis">${alt.map(esc).join('<br>')}</div>`);
-  $('au-grenze').innerHTML = 'Quellen: ' + Object.entries(AU.quellen).map(([k,v]) => esc(k)+' '+esc(v)).join(' · ') + '.<br>' + esc(AU.grenze);
-  $('s-auftraege').addEventListener('click', e => { const b = e.target.closest('[data-au]'); if(b){ auFilter = b.dataset.au; auZeigen(); } });
+  if(!AU_DA){ $('au-inhalt').innerHTML = `<div class="karte leer">Keine Daten: ${esc((AU||{}).fehler||'nicht gebaut')}</div>`; return; }
+  $('au-stand').textContent = 'Von der Beauftragung bis zum Geldeingang · Stand ' + new Date(AU.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
   $('nz-auftraege').textContent = AU.auftraege.filter(a => a.gruppe==='abrechnen').length || '';
-  auZeigen();
+  const s = $('s-auftraege');
+  s.addEventListener('input', e => { if(e.target.id === 'au-suche'){ AUF.wort = e.target.value; AUF.alle = false; auNurListe(); } });
+  s.addEventListener('click', e => {
+    const zu = e.target.closest('[data-auzu]'); if(zu){ AUF.kunde = zu.dataset.auzu; AUF.wort = ''; return; }
+    const a = e.target.closest('[data-aufall]'); if(a) return auFenster(+a.dataset.aufall);
+    const k = e.target.closest('[data-aukunde]'); if(k){ AUF.kunde = k.dataset.aukunde; AUF.alle = false; auNurListe(); const neu = [...s.querySelectorAll('[data-aukunde]')].find(b => b.dataset.aukunde === AUF.kunde); if(neu) neu.focus(); return; }
+    if(e.target.closest('[data-aualle]')){ AUF.alle = true; auNurListe(); }
+  });
 }
 auStarten();
 const WO_STAND = {abrechnen:['Jetzt abrechnen','orange'], pruefen:['Rechnung prüfen','gelb'], nachweis:['Nachweis fehlt','blau'], teil:['Teiltermin','grau'],
@@ -1981,7 +2141,7 @@ DB.start().then(renderArbeit, e => { renderArbeit(); meldung('Aufgaben nicht err
 Sitz.fertig();
 setInterval(async () => {
   try { const [k] = await Sitz.api('GET', '/rest/v1/dashboard_stand?select=gebaut&quelle=eq.kern');
-    const beschaeftigt = offeneZeilen.size || document.querySelector('.schleier.an, .kk-form') || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || location.hash === '#winter';
+    const beschaeftigt = offeneZeilen.size || document.querySelector('.schleier.an, .kk-form') || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || location.hash === '#winter/blatt';
     if(k && k.gebaut !== window.__GEBAUT && !beschaeftigt) location.reload(); } catch(e){}
 }, 300000);
 </script>
