@@ -124,7 +124,9 @@ button:focus:not(:focus-visible){outline:none}
 .mehr-knopf:hover{color:var(--text);background:#fbfcfd}
 
 .arbeit-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 12px}
-#arbeit .btn-p{background:var(--firma);border-color:var(--firma)} #arbeit .btn-p:hover{background:var(--firma-h)}
+#arbeit .btn-p,[data-wartet] .btn-p{background:var(--firma);border-color:var(--firma)} #arbeit .btn-p:hover,[data-wartet] .btn-p:hover{background:var(--firma-h)}
+[data-wartet] .al-z{border-top:1px solid var(--rand);padding:11px 14px;align-items:center} [data-wartet] .al-z svg{width:16px;height:16px;color:var(--neben);transition:transform .15s} [data-wartet] .al-z.an svg{transform:rotate(90deg)} [data-wartet] .al-innen{padding-left:68px} .wartet-erkl{margin:0;padding:8px 14px}
+@media (max-width:767px){ [data-wartet] .al-innen{padding-left:14px} }
 .al-zwei{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
 .al{background:var(--card);border:1px solid var(--rand);border-radius:10px;overflow:hidden}
 .al-gr{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px 7px;font-size:13px;font-weight:700;border-top:1px solid var(--rand)} .al-gr:first-child{border-top:0} .al-gr[aria-expanded=false]{padding-bottom:12px}
@@ -675,11 +677,11 @@ function renderAgenten(){
   $('agenten-kurz').innerHTML = schlecht.length ? schlecht.map(x => badge(x.m.name+': '+x.l.kurz,'rot')).join('') : badge('alle '+lagen.length+' gelaufen','gruen');
   $('agenten').innerHTML = AGENTEN.map(m => {
     const a = A(m.id), l = agentLage(m.id), ist = laufZeit(a);
-    const w = a ? n(a.wartet_auf_romano) : 0;
+    const w = a ? wartetPunkte(m.id).length : 0;
     const wann = !a ? `geplant ${m.zeit}` : `zuletzt ${ist ? kurzZeit(ist) : esc(a.lauf||'?')}`;
     return `<button class="agent kompakt ${l.art!=='ok'?'problem':''}" onclick="agentFenster('${m.id}')">
       <div class="zeile1"><div class="ikon">${ikon(m.ic)}</div><div style="flex:1;min-width:0"><div class="name">${m.name}</div><div class="wann">${wann}</div></div></div>
-      <div class="marken">${lageBadge(l)}${l.art==='ok' ? (w ? badge(w+' warten auf dich','orange') : badge('nichts wartet','grau')) : ''}</div>
+      <div class="marken">${lageBadge(l)}${l.art==='ok' && m.id !== 'chef' ? (w ? badge(w+' warten auf dich','orange') : badge('nichts wartet','grau')) : ''}</div>
     </button>`;
   }).join('');
   const offen = postOffen();
@@ -725,7 +727,7 @@ function agentFenster(id){
       reiter.push({t:'Termine', l:a.termine||[], f:x=>textZeile(x,'titel')});
     }
     const tx = txAgent(id);
-    reiter.push({t:'Wartet auf dich', l:a.wartet_auf_romano||[], f:x=>zeile(tx(x.titel), tx(x.was), fristBadge(x.frist), x.eintrag?'Eintrag '+esc(x.eintrag):'')});
+    if(id !== 'chef') reiter.push({t:'Wartet auf dich', l:wartetPunkte(id), html:`<div data-wartet="${esc(id)}" data-kopf="nein"></div>`});
     reiter.push({t:'Hinweise', l:a.hinweise||[], f:x=>zeile(tx(x.titel), tx(x.was), x.art?badge(x.art,'grau'):'')});
     if(a.faellig) reiter.push({t:'Fällig', l:teile(a.faellig), f:x=>textZeile(x,'vorgang')});
     if(a.erledigt_erkannt) reiter.push({t:'Erledigt erkannt', l:a.erledigt_erkannt, f:x=>textZeile(x,'was')});
@@ -739,7 +741,7 @@ function agentFenster(id){
 function reiterWahl(i){
   $('f-reiter').innerHTML = fensterDaten.map((r,k)=>`<button class="${k===i?'aktiv':''}" onclick="reiterWahl(${k})">${esc(r.t)}${r.t==='Zusammenfassung'||r.t==='Stand'?'':`<span class="zahl">${r.l.length}</span>`}</button>`).join('');
   const r = fensterDaten[i];
-  $('f-inhalt').innerHTML = r.l.length ? r.l.map(r.f).join('') : '<div class="leer">Nichts offen.</div>';
+  $('f-inhalt').innerHTML = r.html ? r.html : r.l.length ? r.l.map(r.f).join('') : '<div class="leer">Nichts offen.</div>'; if(r.html) renderWartet();
 }
 function fensterZu(){ $('schleier').classList.remove('an'); }
 document.addEventListener('keydown', e => { if(e.key==='Escape') fensterZu(); });
@@ -885,25 +887,27 @@ function arbeitsPunkte(){
   const vonRomanoNeu = r => r && r.geaendert_von === 'romano' && r.geaendert_am > abgleich;
   const fach = (d, gruppe) => !d ? (/Diese Woche/i.test(gruppe||'') ? 'woche' : 'spaeter') : d <= heuteT ? 'heute' : d <= so ? 'woche' : 'spaeter';
   DB.rows.filter(r => istOffen(r) && r.zustaendig === 'romano' && vonClaude(r)).forEach(r => { benutzt.add(r.id);
-    const d = datumAus(r.frist); aus.push({key:'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, claude:vonClaude(r), d, fach:fach(d), row:r, quelle:'von Claude zurück'}); });
+    const d = datumAus(r.frist); aus.push({key:'todo:'+normT(r.titel), art:'todo', titel:r.titel, was:r.was, claude:vonClaude(r), d, fach:fach(d), row:r, z0:r, quelle:'von Claude zurück'}); });
   if(DB.an) DB.rows.filter(r => istOffen(r) && r.zustaendig === 'romano' && !benutzt.has(r.id)).forEach(r => { benutzt.add(r.id); const d = datumAus(r.frist);
-    const k = r.bezug || 'todo:'+normT(r.titel); aus.push({key:aus.some(p => p.key === k) ? 'db:'+r.nr : k, art:'todo', titel:r.titel, was:ohneMarke(r.was), d, zeit:r.uhrzeit, fach:fach(d), row:r, quelle:'deine Liste'}); });
+    const k = r.bezug || 'todo:'+normT(r.titel); aus.push({key:aus.some(p => p.key === k) ? 'db:'+r.nr : k, art:'todo', titel:r.titel, was:ohneMarke(r.was), d, zeit:r.uhrzeit, fach:fach(d), row:r, z0:r, quelle:'deine Liste'}); });
   else D.todo.forEach(g => g.zeilen.forEach(x => {
     const key = 'todo:'+normT(x.titel), r = passendeZeile(x.titel, x.was, key); if(r && benutzt.has(r.id) && normT(r.titel) === normT(x.titel)) return; let d = datumAus(x.frist) || (/heute|sofort/i.test(x.frist) ? t0 : null);
     if(vonRomanoNeu(r) || (istAuftrag(r) && r.geaendert_am > abgleich)){ if(!istOffen(r) || r.zustaendig !== 'romano') return; if(r.frist) d = datumAus(r.frist); }
     if(r) benutzt.add(r.id);
-    aus.push({key, art:'todo', titel:x.titel, was:x.was, d, fach:fach(d, g.gruppe), row:r, quelle:'deine Liste'+(d?'':' · '+(x.frist||'ohne Termin'))});
+    aus.push({key, art:'todo', titel:x.titel, was:x.was, d, fach:fach(d, g.gruppe), row:r, z0:x, quelle:'deine Liste'+(d?'':' · '+(x.frist||'ohne Termin'))});
   }));
   const offene = DB.an ? DB.rows.filter(istOffen) : D.todo.flatMap(g=>g.zeilen), text = offene.map(x=>x.titel+' '+x.was).join('\n'), klein = text.toLowerCase();
   const nummern = x => String(x.eintrag||'').split(/[\/,; ]+/).filter(e => /^[A-Z]\d+$/.test(e));
-  const gleich = x => { const t = String(x.titel||'').toLowerCase().trim(); if(t.length < 8) return false; if(klein.includes(t)) return true;
+  const merken = (o, id) => { const p = o && aus.find(p => p.z0 === o); if(p) (p.bei = p.bei||[]).push(id); };
+  const gleich = (x, klein) => { const t = String(x.titel||'').toLowerCase().trim(); if(t.length < 8) return false; if(klein.includes(t)) return true;
     const z = t.match(/\d{4,}/g)||[], w = (t.match(/[a-zäöüß]{5,}/)||[])[0]; return z.length > 0 && !!w && klein.includes(w) && z.every(q => klein.includes(q)); };
   AGENTEN.filter(m => m.id !== 'chef').forEach(m => {
     const lz = laufZeit(A(m.id)), lt = lz ? new Date(lz.getFullYear(), lz.getMonth(), lz.getDate()) : t0;
     ((A(m.id)||{}).wartet_auf_romano||[]).forEach(x => {
       const nt = normT(x.titel), worte = nt.split(' ').filter(w => w.length >= 5);
-      if(nummern(x).some(e => offene.some(o => new RegExp('\\b'+e+'\\b').test((o.nr||'')+' '+o.titel+' '+o.was) && worte.some(w => normT(o.titel).includes(w)))) || gleich(x)) return;
-      const key = 'agent:'+(nummern(x)[0] || m.id+'|'+normT(x.titel)); if(DB.rows.some(r => (r.bezug === key && (/\|/.test(key) || worte.some(w => normT(r.titel).includes(w)))) || (r.status !== 'verworfen' && normT(r.titel) === nt))) return;  
+      const o = offene.find(o => nummern(x).some(e => new RegExp('\\b'+e+'\\b').test((o.nr||'')+' '+o.titel+' '+o.was)) && worte.some(w => normT(o.titel).includes(w)));
+      if(o || gleich(x, klein)){ merken(o || offene.find(o => gleich(x, (o.titel+' '+o.was).toLowerCase())), m.id); return; }
+      const key = 'agent:'+(nummern(x)[0] || m.id+'|'+normT(x.titel)); const schon = DB.rows.filter(r => (r.bezug === key && (/\|/.test(key) || worte.some(w => normT(r.titel).includes(w)))) || (r.status !== 'verworfen' && normT(r.titel) === nt)); if(schon.length){ merken(schon.find(istOffen), m.id); return; }  
       const d = datumAus(x.frist) || (/heute|sofort/i.test(String(x.frist||'')) ? lt : null);
       aus.push({key, art:'agent', aid:m.id, titel:x.titel, was:x.was, d, fach: d && d <= heuteT ? 'heute' : 'frei', row:null, quelle:'Meldung: '+m.name});
     });
@@ -951,9 +955,17 @@ function einzelheiten(p){
     <p class="al-erkl">Claude bereitet vor und meldet sich hier zurück. Er sendet und bezahlt nichts.</p>
     <div class="tun"><span class="neben">Verschieben auf</span><button type="button" class="btn btn-o" data-tun="morgen">Morgen</button><button type="button" class="btn btn-o" data-tun="montag">Montag</button><input type="date" aria-label="Anderes Datum" min="${isoTag(jetztTag())}" data-tun="datum"></div>`;
 }
+let wartetAuf = null;
+const wartetPunkte = id => arbeitsPunkte().filter(p => p.aid === id || (p.bei||[]).includes(id));
+function renderWartet(){
+  document.querySelectorAll('[data-wartet]').forEach(k => { const l = wartetPunkte(k.dataset.wartet);
+    k.innerHTML = (k.dataset.kopf === 'nein' ? '' : listeKopf('Wartet auf dich','hand',badge(l.length, l.length ? 'orange' : 'grau'))) + (l.length ? '<p class="al-erkl wartet-erkl">Zeile antippen, dann erledigen, verschieben oder an Claude geben. Dieselben Aufgaben stehen auf der Übersicht.</p>' : '<div class="leer">Nichts offen.</div>')
+      + l.map(p => { const an = wartetAuf === p.key; return `<button type="button" class="al-z ${an?'an':''}" data-ww="${esc(p.key)}" aria-expanded="${an}"><span class="dt ${spaet(p)?'rot':''}">${p.d ? tagKurz(p.d) : '–'}</span><span class="ti">${nurText(txAgent(p.aid)(p.titel))}</span>${ikon('chevron-right')}</button>${an ? `<div class="al-innen" data-key="${esc(p.key)}">${einzelheiten(p)}</div>` : ''}`; }).join(''); });
+}
 const standText = () => DB.stand ? ' · Stand '+DB.stand.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) : '';
 function renderArbeit(){
   renderNeu();  
+  renderAgenten(); renderWartet();
   if(typeof renderGFrei === 'function' && $('g-frei')){ renderGeldKopf(); renderGFrei(); }  
   $('anmeldung').innerHTML = DB.an ? `<span class="badge ${DB.fehler?'b-rot':'b-gruen'}">${DB.fehler?'Keine Verbindung':'Live'}<span id="db-stand">${standText()}</span></span>` : '<button class="btn btn-p" data-anmeldung="an">Neu verbinden</button>';
   const g = gruppen(), sicht = g.flatMap(([id,,l]) => !gruppenAuf.has(id) ? [] : gruppenGanz.has(id) ? l : l.slice(0, GRENZE)), da = k => sicht.some(p => p.key === k);
@@ -1028,13 +1040,22 @@ function arbeitStarten(){
       if(w && ziel && schmal.matches && ziel.getBoundingClientRect().top < 0) ziel.scrollIntoView({block:'start'});  
       return;
     }
+    knopfGedrueckt(e);
+  });
+  const knopfGedrueckt = e => {
     const b = e.target.closest('button[data-tun]'); if(!b) return;
     const key = b.closest('[data-key]').dataset.key;
     if(b.dataset.tun === 'zurueckholen'){ b.disabled = true; zurueckholen(key.slice(3)).finally(() => { b.disabled = false; }); return; }
     const p = arbeitsPunkte().find(x => x.key === key); if(p){ b.disabled = true; Promise.resolve(tun(p, b.dataset.tun)).finally(() => { b.disabled = false; }); }
-  });
-  k.addEventListener('submit', e => { e.preventDefault(); const p = arbeitsPunkte().find(x => x.key === e.target.closest('[data-key]').dataset.key); if(p) tun(p, 'claude', e.target.querySelector('input').value.trim()); });
-  k.addEventListener('change', e => { if(e.target.dataset.tun !== 'datum') return; const p = arbeitsPunkte().find(x => x.key === e.target.closest('[data-key]').dataset.key); if(p) tun(p, 'datum', e.target.value); });
+  };
+  const gesagt = e => { e.preventDefault(); const p = arbeitsPunkte().find(x => x.key === e.target.closest('[data-key]').dataset.key); if(p) tun(p, 'claude', e.target.querySelector('input').value.trim()); };
+  const datumGewaehlt = e => { if(e.target.dataset.tun !== 'datum') return; const p = arbeitsPunkte().find(x => x.key === e.target.closest('[data-key]').dataset.key); if(p) tun(p, 'datum', e.target.value); };
+  k.addEventListener('submit', gesagt); k.addEventListener('change', datumGewaehlt);
+  const inWartet = f => e => { if(e.target.closest('[data-wartet]')) f(e); };
+  document.addEventListener('submit', inWartet(gesagt)); document.addEventListener('change', inWartet(datumGewaehlt));
+  document.addEventListener('click', inWartet(e => { const w = e.target.closest('[data-ww]'); if(!w) return knopfGedrueckt(e);
+    const box = w.closest('[data-wartet]'); wartetAuf = wartetAuf === w.dataset.ww ? null : w.dataset.ww; renderWartet();
+    const ziel = [...box.querySelectorAll('[data-ww]')].find(x => x.dataset.ww === w.dataset.ww); if(ziel){ ziel.focus({preventScroll:true}); if(ziel.getBoundingClientRect().top < 0) ziel.scrollIntoView({block:'start'}); } }));
   $('anmeldung').addEventListener('click', e => { const b = e.target.closest('[data-anmeldung]'); if(!b) return; if(b.dataset.anmeldung === 'an') anmeldeFenster(); });
   document.addEventListener('click', e => { if(e.target.closest('[data-abmelden]') && confirm('Abmelden? Gilt für alle ACS-Seiten in diesem Browser.')) DB.abmelden(); });
   $('an-form').addEventListener('submit', async e => { e.preventDefault(); const b = $('an-ok'); b.disabled = true; b.textContent = 'Anmelden …';
@@ -1046,7 +1067,7 @@ function arbeitStarten(){
   try { DB.sitz = JSON.parse(localStorage.getItem(SITZ_KEY)||'null'); } catch(e){ DB.sitz = null; }
   if(DB.sitz) DB.start().then(renderArbeit, e => { renderArbeit(); meldung('Anmeldung nicht möglich: '+e.message); });
   schmal.addEventListener('change', renderArbeit);
-  const tippt = () => [...k.querySelectorAll('input')].some(x => x.value || x === document.activeElement);
+  const tippt = () => [...document.querySelectorAll('#arbeit input, [data-wartet] input')].some(x => x.value || x === document.activeElement);
   let laeuft = false, offen = false;
   const frisch = async () => { if(!DB.an || laeuft || document.hidden) return; laeuft = true; const vorher = DB.fehler;
     try { offen = await DB.neues() || offen; } catch(e){ DB.fehler = e.message; }
@@ -1122,7 +1143,7 @@ function vUebersicht(){
   const gew = vArt('gewonnen').length, ver = vArt('verloren').length, ruf = ag.filter(vRuf).length, kommt = ag.filter(v => v.wv && !vRuf(v)).sort((a,b) => a.wv.localeCompare(b.wv)), ue = vUeberg();
   const punkt = (v, r) => '<li><button type="button" class="v-knopf" data-vid="'+esc(v.id)+'" title="'+esc(v.f+(v.t ? ', '+v.t : ''))+'">'+esc(v.f)+'</button><span>'+r+'</span></li>';
   const karte = (farbe, t, sub, zahl, rechts, l, fuss) => '<div class="karte lg-karte" style="--lg:'+farbe+'"><h2>'+t+'</h2><span class="neben klein">'+sub+'</span><div class="zahlen"><b>'+zahl+'</b><span>'+rechts+'</span></div>'+(l ? '<ul>'+l+'</ul>' : '<p class="neben klein">Nichts offen.</p>')+'<div class="fussz">'+fuss+'</div></div>';
-  const q = A('aqt'), wa = VA.wartet_auf_romano||[];
+  const q = A('aqt');
   return '<div class="gitter g4 abschnitt">'+gKpi('Angebote zu schreiben', an.length, vorbei ? vorbei+(vorbei === 1 ? ' Frist' : ' Fristen')+' vorbei, '+knapp+' in 7 Tagen' : knapp ? knapp+' mit Frist in 7 Tagen' : mitFrist.length ? 'nächste Frist '+vTagKurz(mitFrist[0].fr) : 'keine Frist eingetragen')
     + gKpi('Offene Angebote', V ? ag.length : (VA.zahlen||{}).offene_angebote ?? '–', 'warten auf Entscheidung') + gKpi('Jetzt nachfassen', jetzt.length, V && ruf > jetzt.length ? ruf+' Wiedervorlagen in AQT fällig' : 'nach Mailverlauf geprüft')
     + gKpi('Gewonnen', V ? gew : (VA.zahlen||{}).gewonnen ?? '–', V && gew+ver ? 'von '+(gew+ver)+' entschiedenen Anfragen' : 'laut AQT')+'</div>'
@@ -1131,7 +1152,7 @@ function vUebersicht(){
     + karte('#b91c1c','Jetzt nachfassen','Kunde hat noch nicht geantwortet', jetzt.length, '', jetzt.slice(0,5).map(v => punkt(v, 'seit '+vTagKurz(v.wv||v.ang))).join(''), '<a class="mm-link" href="#vertrieb/angebote" data-vzu="'+(ag.some(vNotiz) ? 'jetzt' : 'ruf')+'">Alle '+jetzt.length+' ansehen</a>')
     + karte('#0f766e','Kommt als Nächstes','geplante Wiedervorlagen', kommt.length, '', kommt.slice(0,5).map(v => punkt(v, vTagKurz(v.wv))).join(''), '<a class="mm-link" href="#vertrieb/angebote" data-vzu="kommt">Alle '+kommt.length+' ansehen</a>')+'</div>'
     + (ue.length ? '<div class="abschnitt">'+vTitel('Gewonnene Aufträge werden eingerichtet', ue.length+' laufen')+'<div class="kk-gitter">'+ue.map(vUebergabe).join('')+'</div></div>' : '')
-    + '<div class="abschnitt karte liste">'+listeKopf('Wartet auf dich','hand',badge(wa.length,'orange'))+(mitMehr(wa.map(x => zeile(esc(ohneBetrag(x.titel)), esc(ohneBetrag(x.was)), fristBadge(x.frist), x.eintrag ? 'Eintrag '+esc(x.eintrag) : '')),5) || '<div class="leer">Nichts offen.</div>')+'</div>'
+    + '<div class="abschnitt karte liste" data-wartet="angebote"></div>'
     + (q ? '<div class="abschnitt karte liste">'+listeKopf('Automatisch in AQT eingetragen','inbox','<span class="neben klein">'+esc(q.lauf||'')+'</span>')+(mitMehr((q.eingetragen||[]).map(x => zeile(esc(x.firma||'')+' <span class="neben">· '+esc(ohneBetrag(x.was||''))+'</span>', esc(ohneBetrag(x.ergebnis||'')), badge(x.status === 'fehler' ? 'Fehler' : 'eingetragen', x.status === 'fehler' ? 'rot' : 'gruen'))),6) || '<div class="leer">Im letzten Lauf war nichts einzutragen.</div>')+'</div>' : '');
 }
 function vUebergabe(x){
@@ -1176,6 +1197,7 @@ function renderVertrieb(){
   $('v-reiter').innerHTML = VT.map(([id,t]) => '<a href="#vertrieb/'+id+'" class="'+(id === VF.teil ? 'an' : '')+'"'+(id === VF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
   const an = $('v-reiter').querySelector('.an'); if(an && an.offsetParent) $('v-reiter').scrollLeft = an.offsetLeft-40;
   $('v-inhalt').innerHTML = (V_SUCHE.includes(VF.teil) ? '<div class="kd-leiste"><input type="search" class="lf-suche" id="v-suche" placeholder="Firma, Objekt oder Ansprechpartner" aria-label="Firma, Objekt oder Ansprechpartner" autocomplete="off" value="'+esc(VF.wort[VF.teil]||'')+'"></div>' : '')+'<div id="v-liste"></div>'; vNurListe();
+  renderWartet();
 }
 function vFenster(id){
   const v = V_ALLE.find(x => x.id === id); if(!v) return;
@@ -1260,7 +1282,7 @@ function pNachunternehmer(){
 }
 function pUebersicht(){
   const ov = ohneVertretung(PA), rot = ov.filter(x => !x.nur_hinweis), z = PA.zahlen||{}, leer = pObj.filter(pLeer), nLeer = gSumme(leer,pLeer), ein = pEinsaetze(), offen = ein.filter(w => w.z && w.z !== 'accepted'), std = gSumme(pObj,o => o.std), weg = pLeute.filter(pWeg), oh = pLeute.filter(m => !m.l.length).length;
-  const farbe = ['#0b2a5b','#0369a1','#b45309'], wa = PA.wartet_auf_romano||[], hi = PA.hinweise||[];
+  const farbe = ['#0b2a5b','#0369a1','#b45309'], hi = PA.hinweise||[];
   const leit = (k,i) => { const m = pLeute.filter(x => x.ol === k), o = pObj.filter(x => x.ol === k), v = ov.filter(x => x.ol === k), lr = gSumme(o,pLeer);
     return '<div class="karte lg-karte" style="--lg:'+farbe[i%3]+'"><h2>'+esc(pOL(k))+'</h2><span class="neben klein">Objektleitung</span><div class="zahlen"><b>'+m.length+'</b><span>Mitarbeiter</span></div><ul>'
       + '<li><a href="#personal/objekte" data-pzu="objekte|'+esc(k)+'">Objekte</a><span>'+o.length+'</span></li><li><span>Std. je Woche, ihre Mitarbeiter</span><span>'+kdStd(gSumme(m,x => x.std))+'</span></li><li><a href="#personal/vertretung" data-pzu="vertretung|'+esc(k)+'">Ohne Vertretung</a><span>'+(v.length ? badge(v.length, v.some(x => !x.nur_hinweis) ? 'rot' : 'gelb') : '0')+'</span></li><li><span>Reviere ohne Mitarbeiter</span><span>'+(lr ? badge(lr,'rot') : '0')+'</span></li></ul><div class="fussz"><a class="mm-link" href="#personal/mitarbeiter" data-pzu="mitarbeiter|'+esc(k)+'">Mitarbeiter ansehen</a></div></div>'; };
@@ -1268,7 +1290,7 @@ function pUebersicht(){
     + gKpi('Ohne Vertretung', PA.lauf ? ov.length : '–', '<a class="mm-link" href="#personal/vertretung" data-pzu="vertretung|">'+rot.length+' davon prüfen</a>') + gKpi('Reviere ohne Mitarbeiter', P ? nLeer : '–', P ? '<a class="mm-link" href="#personal/objekte" data-pzu="objekte|leer">in '+leer.length+' Objekten</a>' : 'laut MM')+'</div>'
     + (weg.length ? '<div class="abschnitt karte" style="padding:12px 14px">'+badge('prüfen','rot')+' <a class="mm-link" href="#personal/mitarbeiter" data-pzu="mitarbeiter|weg">'+weg.length+' Mitarbeiter mit abgelaufenem Austrittsdatum, im MM noch als aktiv geführt</a></div>' : '')
     + '<div class="abschnitt lg-karten">'+pLeiter().map(leit).join('')+'<div class="karte lg-karte" style="--lg:#0f766e"><h2>Nachunternehmer</h2><span class="neben klein">nächste Einsätze</span><div class="zahlen"><b>'+ein.length+'</b><span>'+(offen.length ? badge(offen.length+(offen.length === 1 ? ' Zusage fehlt' : ' Zusagen fehlen'),'rot') : 'geplant')+'</span></div><ul>'+ein.slice(0,4).map(w => '<li><a href="#personal/nachunternehmer" data-pzu="nachunternehmer|">'+esc(w.nu+': '+ohneBetrag(w.titel))+'</a><span>'+(w.d ? vTagKurz(w.d) : '')+'</span></li>').join('')+'</ul><div class="fussz"><a class="mm-link" href="#personal/nachunternehmer" data-pzu="nachunternehmer|">Alle '+ein.length+' ansehen</a></div></div></div>'
-    + '<div class="abschnitt karte liste">'+listeKopf('Wartet auf dich','hand',badge(wa.length,'orange'))+(mitMehr(wa.map(x => zeile(mmText(ohneBetrag(x.titel)), mmText(ohneBetrag(x.was)), fristBadge(x.frist)||badge('prüfen','orange'))),6) || '<div class="leer">Nichts offen.</div>')+'</div>'
+    + '<div class="abschnitt karte liste" data-wartet="objekte"></div>'
     + '<div class="abschnitt karte liste">'+listeKopf('Hinweise','info',badge(hi.length,'grau'))+(mitMehr(hi.map(x => zeile(mmText(ohneBetrag(x.titel)), mmText(ohneBetrag(x.was)), badge(x.art,'grau'))),4) || '<div class="leer">Keine Hinweise.</div>')+'</div>';
 }
 function pMaFenster(id){
@@ -1295,6 +1317,7 @@ function renderPersonal(){
   $('p-reiter').innerHTML = PT.map(([id,t]) => '<a href="#personal/'+id+'" class="'+(id === PF.teil ? 'an' : '')+'"'+(id === PF.teil ? ' aria-current="page"' : '')+'>'+t+'</a>').join('');
   const an = $('p-reiter').querySelector('.an'); if(an && an.offsetParent) $('p-reiter').scrollLeft = an.offsetLeft-40;
   const su = P_SUCHE[PF.teil]; $('p-inhalt').innerHTML = (su ? '<div class="kd-leiste"><input type="search" class="lf-suche" id="p-suche" placeholder="'+su+'" aria-label="'+su+'" autocomplete="off" value="'+esc(PF.wort[PF.teil]||'')+'"></div>' : '')+'<div id="p-liste"></div>'; pNurListe();
+  renderWartet();
 }
 function personalSeite(teil){ PF.alle = false; PF.teil = PT.some(([id]) => id === teil) ? teil : 'uebersicht'; renderPersonal(); }
 function personalStarten(){
@@ -2010,7 +2033,7 @@ function start(){
   $('gruss').textContent = (std<11?'Guten Morgen':std<18?'Guten Tag':'Guten Abend') + ', Romano';
   $('datumzeile').textContent = heute.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Zahlen der Bereiche von ' + heute.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   $('fuss').innerHTML = `Erzeugt ${heute.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}`;
-  renderWarnband(); renderBesuch(); renderAgenten(); arbeitStarten(); renderGeld();
+  renderWarnband(); renderBesuch(); arbeitStarten(); renderGeld();
   kundenStarten(); geldStarten(); liefStarten(); vertriebStarten(); personalStarten(); winterStarten();
   window.addEventListener('hashchange', seite); seite();
   iconsFuellen();
