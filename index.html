@@ -189,7 +189,7 @@ td.r,th.r{text-align:right}
 .gt-monat{all:unset;cursor:pointer;font-weight:600;color:var(--firma);text-decoration:underline;text-underline-offset:3px} .gt-monat:focus-visible{outline:2px solid #0f172a;outline-offset:2px}
 .gt-st{display:inline-block;border:1px solid var(--rand);border-radius:7px;padding:4px 9px;font-size:12.5px;white-space:nowrap;color:var(--neben)}
 .gt-st.raus{background:var(--gruen-h);border-color:#a7f3d0;color:#065f46} .gt-st.jetzt{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600} .gt-st.ruht{background:var(--gelb-h);border-color:#fde68a;color:#854d0e;white-space:normal}
-.gt-t td small{white-space:nowrap}
+.gt-t td small{white-space:nowrap} .gt-jahre{margin-top:10px} .gt-monw{overflow-x:auto} .gt-mon :is(th,td){white-space:nowrap} .gt-mon :is(th,td):first-child{position:sticky;left:0;background:#fff} .gt-jahre summary{cursor:pointer;padding:10px 0;font-weight:500;color:var(--firma)}
 .gt-bank td{overflow-wrap:anywhere} .gt-bank td:first-child,.gt-bank td.r{white-space:nowrap;overflow-wrap:normal}
 @media (max-width:1279px){ #g-bwa :is(th,td){padding-left:6px;padding-right:6px} } .gt-monat[aria-current]{color:var(--text);text-decoration-thickness:3px} .gt-ein td small{white-space:normal;overflow-wrap:anywhere} #g-bwam,#g-ein{scroll-margin-top:16px}
 .gt-hinweis{margin:10px 0 0;font-size:12.5px;color:var(--neben)} .gt-knoepfe{display:flex;gap:8px;justify-content:flex-end}
@@ -440,6 +440,7 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
     <div class="abschnitt karte liste" id="g-bank" data-gt="bank"></div>
     <div class="gitter g4 abschnitt" id="g-umsatzkpi" data-gt="umsatz"></div>
     <div class="abschnitt karte geld-karte" id="g-saeulen2" data-gt="umsatz"></div>
+    <div class="abschnitt karte geld-karte" id="g-jahre" data-gt="umsatz"></div>
     <div class="abschnitt karte geld-karte" id="g-bwa" data-gt="umsatz"></div>
     <div class="gitter g2 abschnitt" data-gt="umsatz"><div class="karte geld-karte" id="g-bwam"></div><div class="karte geld-karte" id="g-kunden"></div></div>
     <div class="abschnitt karte liste" id="g-ein" data-gt="umsatz"></div>
@@ -1388,6 +1389,17 @@ function renderGPosten(){
     + zeig.map(p => { const t = gTage(p.f); return '<tr><td><b>'+esc(p.name)+'</b><small>'+gNr(p)+'</small></td><td class="nur-gross">'+kdDatum(p.d)+'</td><td>'+gKurz(p.f)+' '+(p.offen > 0 && t > 0 ? badge(t+' T. über','rot') : '')+'</td><td class="r"><b>'+geur(p.offen)+'</b></td></tr>'; }).join('')
     + '</tbody></table></div>' + (l.length > zeig.length ? '<button type="button" class="mehr-knopf" data-galle="1">Alle '+l.length+' anzeigen</button>' : '');
 }
+const gUT = G && G.umsatzTabelle || null;
+if(gUT){ G.umsatz = {...G.umsatz, ...gUT.jahre}; if(gUT.stand > G.umsatzStand) G.umsatzStand = gUT.stand; }
+function renderGJahre(){
+  const k = $('g-jahre'); if(!k) return; if(!gUT){ k.remove(); return; }
+  const u = gUmsatz(), jahre = Object.keys(G.umsatz).map(Number).filter(j => G.umsatz[j].some(x => x)).sort((a,b) => b-a), S = j => gSumme(G.umsatz[j], x => x), max = Math.max(1, ...jahre.map(S)), laeuft = j => j === u.lauf.j;
+  k.innerHTML = '<h2>Umsatz je Jahr <small>netto, mit BAGUS</small></h2><div class="tab-wrap"><table class="gt-t"><thead><tr><th>Jahr</th><th class="nur-gross"></th><th class="r">Umsatz</th><th class="r">Zum Vorjahr</th></tr></thead><tbody>'
+    + jahre.map(j => '<tr><td><b>'+j+'</b>'+(laeuft(j) ? '<small>bis '+gKurz(G.umsatzStand)+'</small>' : '')+'</td><td class="nur-gross" style="width:45%"><div class="gt-anteil"><div style="width:'+S(j)/max*100+'%"></div></div></td><td class="r"><b>'+g0(S(j))+'</b></td><td class="r">'+(!G.umsatz[j-1] ? '–' : laeuft(j) ? (j === u.j ? gProz(u.sum,u.sumVj)+'<small>'+MON[0]+' bis '+MON[u.m-1]+'</small>' : '–') : gProz(S(j),S(j-1)))+'</td></tr>').join('')
+    + '</tbody></table></div><details class="gt-jahre"><summary>Alle Monate zeigen</summary><div class="tab-wrap gt-monw"><table class="gt-t gt-mon"><thead><tr><th>Monat</th>'+jahre.map(j => '<th class="r">'+j+'</th>').join('')+'</tr></thead><tbody>'
+    + MON.map((n,i) => '<tr><td>'+n+'</td>'+jahre.map(j => '<td class="r">'+(G.umsatz[j][i] ? g0(G.umsatz[j][i]) : '–')+'</td>').join('')+'</tr>').join('')
+    + '<tr class="summe"><td>Gesamt</td>'+jahre.map(j => '<td class="r">'+g0(S(j))+'</td>').join('')+'</tr></tbody></table></div></details>'+(laeuft(u.lauf.j) && G.umsatz[u.lauf.j] ? '<p class="gt-hinweis">'+MON[u.lauf.m-1]+' '+u.lauf.j+' läuft noch und zählt beim Vergleich zum Vorjahr nicht mit.</p>' : '');
+}
 function gUmsatz(){
   const j = +G.umsatzStand.slice(0,4), m = +G.umsatzStand.slice(5,7), voll = m > 1 ? {j, m:m-1} : {j:j-1, m:12}, U = (a,b) => ((G.umsatz[a]||[])[b-1]) || 0;
   const vor = voll.m > 1 ? U(voll.j,voll.m-1) : U(voll.j-1,12), bis = a => (G.umsatz[a]||[]).slice(0,voll.m).reduce((s,x)=>s+x,0);
@@ -1415,7 +1427,7 @@ function gTip(el){
 }
 function renderGUmsatz(){
   const u = gUmsatz(), n = u.m, bisN = 'Januar bis '+MON[n-1];
-  $('g-saeulen').innerHTML = gSaeulen(560,235); $('g-saeulen2').innerHTML = gSaeulen(1100,300);
+  $('g-saeulen').innerHTML = gSaeulen(560,235); $('g-saeulen2').innerHTML = gSaeulen(1100,300); renderGJahre();
   $('g-umsatzkpi').innerHTML = gKpi('Umsatz '+MON[n-1]+' '+u.j, g0(u.jetzt), gProz(u.jetzt,u.vor)+' zum '+u.vorName+' · '+gProz(u.jetzt,u.vj)+' zum Vorjahr') + gKpi(bisN+' '+u.j, g0(u.sum), gProz(u.sum,u.sumVj)+' zum Vorjahr')
     + gKpi(MON[u.lauf.m-1]+' '+u.lauf.j+' bisher', g0(u.lauf.u), 'Stand '+gKurz(G.umsatzStand)+', läuft noch') + gKpi('Schnitt je Monat '+u.j, g0(u.sum/n), 'Vorjahr '+g0(u.sumVj/n));
   if(G.eingang) renderGKosten();
