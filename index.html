@@ -348,6 +348,9 @@ button.kk-kachel{font:inherit;text-align:left;cursor:pointer;width:100%} .v-kach
 .au-weg{background:var(--bg);border:1px solid var(--rand);border-radius:6px;padding:8px 10px;margin-top:10px}
 .au-hinweis{background:var(--gelb-h);border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin:0 0 10px;color:#713f12}
 .au-balken{display:grid;grid-template-columns:repeat(6,1fr);gap:3px} .au-balken i{height:5px;border-radius:3px;background:var(--rand)} .au-balken i.ja{background:#15803d} .au-balken i.jetzt{background:#ea580c}
+.au-karte{display:flex;flex-direction:column;min-width:0} .au-karte .kk-kachel{flex:1;width:100%} .au-karte.mit .kk-kachel{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.au-fertig{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px solid var(--rand);border-top:0;border-radius:0 0 12px 12px;background:#fff;color:var(--firma);font:inherit;font-size:13px;font-weight:600;cursor:pointer} .au-fertig:hover{background:var(--bg)} .au-fertig:disabled{opacity:.5;cursor:default}
+.au-hand{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0} .au-hand .btn{min-height:40px}
 @media (max-width:639px){ .au-schritte{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:639px){ .nav a{flex:1 1 0;min-width:0;padding:6px 1px;font-size:10px} }
 
@@ -2040,12 +2043,45 @@ function start(){
   iconsFuellen();
 }
 const AU = D.auftraege, AU_DA = !!(AU && AU.auftraege), AUT = [['uebersicht','Übersicht'],['abrechnen','Abrechnen'],['laufend','Geplant'],['zahlung','Zahlung offen'],['bezahlt','Bezahlt']];
-const AU_GRUPPEN = {abrechnen:['Jetzt abrechnen','rot'], pruefen:['Bitte prüfen','gelb'], nachweis:['Nachweis fehlt','blau'], laeuft:['geplant','grau'], zahlung:['Zahlung offen','grau'], bezahlt:['bezahlt','gruen']};
+const AU_GRUPPEN = {abrechnen:['Jetzt abrechnen','rot'], pruefen:['Bitte prüfen','gelb'], nachweis:['Nachweis fehlt','blau'], laeuft:['geplant','grau'], zahlung:['Zahlung offen','grau'], bezahlt:['bezahlt','gruen'], erledigt:['erledigt','gruen']};
 const AUF = {teil:'uebersicht', kunde:'', wort:'', alle:false};
 const auTag = s => !s ? '' : /^\d{4}-/.test(s) ? s.slice(8,10)+'.'+s.slice(5,7)+'.' : s;
+const AUH = {rows:null, laeuft:false};
+const auNaechste = a => ({abrechnen:'zahlung', nachweis:'abrechnen', zahlung:'bezahlt', pruefen:!a.rechnung ? 'erledigt' : a.bezahlt ? 'bezahlt' : 'zahlung'})[a.gruppe];
+const AU_FOLGT = {zahlung:'steht jetzt unter „Zahlung offen“', abrechnen:'steht jetzt unter „Jetzt abrechnen“', bezahlt:'steht jetzt unter „Bezahlt“', erledigt:'steht jetzt unter „Bezahlt“, ganz unten'};
+const AU_HEISST = {abrechnen:'Rechnung ist geschrieben', nachweis:'Nachweis ist da', zahlung:'Geld ist eingegangen', pruefen:'geprüft, nichts mehr zu tun'};
+function auAnwenden(){
+  if(!AU_DA) return;
+  const da = new Map((AUH.rows||[]).map(h => [h.schluessel+'|'+h.gruppe+'|'+h.termin, h]));
+  AU.auftraege.forEach(a => {
+    if(!a.echt) a.echt = a.gruppe; a.gruppe = a.echt; a.haken = [];
+    for(let h; a.schluessel && a.haken.length < 4 && (h = da.get(a.schluessel+'|'+a.gruppe+'|'+(a.termin||''))); ){ a.haken.push(h); a.gruppe = auNaechste(a); }
+  });
+  (AU.woche||[]).forEach(w => { if(!w.echt) w.echt = w.stand; const a = AU.auftraege[w.a];
+    w.stand = a && a.haken.length && ['abrechnen','pruefen','nachweis'].includes(w.echt) ? ({zahlung:'berechnet', bezahlt:'bezahlt', erledigt:'erledigt', abrechnen:'abrechnen'})[a.gruppe] || w.echt : w.echt; });
+}
+function auNeuZeigen(){ auAnwenden(); if($('au-liste')) auSeite(AUF.teil); if(typeof renderNeu === 'function') renderNeu(); if(typeof woZeigen === 'function') woZeigen(); }
+async function auhLaden(){
+  try { AUH.rows = await DB.api('GET', '/rest/v1/auftrag_haken?select=id,schluessel,gruppe,termin,angelegt_am&zurueck=is.false&order=angelegt_am&limit=2000'); }
+  catch(e){ AUH.rows = null; }
+  auNeuZeigen();
+}
+async function auhZurueck(id){ const r = await DB.api('PATCH', '/rest/v1/auftrag_haken?id=eq.'+id, {zurueck:true}, 'return=representation'); if(!r || !r.length) throw new Error('keine Berechtigung'); await auhLaden(); }
+async function auhSetzen(i){
+  const a = AU.auftraege[i]; if(!a || !AUH.rows || AUH.laeuft || !auNaechste(a)) return;
+  AUH.laeuft = true; const name = auOrt(a.titel)[0];
+  try {
+    const r = await DB.api('POST', '/rest/v1/auftrag_haken', {schluessel:a.schluessel, gruppe:a.gruppe, termin:a.termin||''}, 'return=representation');
+    await auhLaden(); meldung(name+' '+AU_FOLGT[a.gruppe]+'.', () => auhZurueck(r[0].id));
+  } catch(e){ await auhLaden(); meldung('Nicht abgehakt: '+(/duplicate|einmal/.test(e.message) ? 'ist schon erledigt' : e.message)); }
+  finally { AUH.laeuft = false; }
+}
+const auHakbar = a => !!(AUH.rows && a.schluessel && auNaechste(a));
+const auHakenTag = a => a.haken && a.haken.length ? new Date(a.haken[a.haken.length-1].angelegt_am).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}) : '';
 function auSchritte(a){
   const st = [['Beauftragt', a.beauftragt==='ja' ? '✓' : auTag(a.beauftragt)], ['Termin', auTag(a.termin)], ['Gereinigt', auTag(a.gereinigt)],
-              ['Nachweis', a.nachweis==='entfällt' ? 'entfällt' : auTag(a.nachweis)], ['Rechnung', a.rechnung.split(' vom ')[0]], ['Bezahlt', auTag(a.bezahlt)]];
+              ['Nachweis', a.nachweis==='entfällt' ? 'entfällt' : auTag(a.nachweis)], ['Rechnung', a.rechnung.split(' vom ')[0] || (a.haken||[]).some(h => h.gruppe==='abrechnen') && '✓' || ''], ['Bezahlt', auTag(a.bezahlt) || a.gruppe==='bezahlt' && '✓' || '']];
+  if(!st[3][1] && (a.haken||[]).some(h => h.gruppe==='nachweis')) st[3][1] = '✓';
   const jetzt = {abrechnen:4, nachweis:3, zahlung:5, laeuft:a.app?2:a.termin?2:1, pruefen:a.termin?-1:1}[a.gruppe] ?? -1;
   return st.map(([n,w],i) => [n, w, w ? 'ja' : i===jetzt ? 'jetzt' : '']);
 }
@@ -2055,7 +2091,7 @@ function auDetail(a){
   return schritte + (a.hinweis?`<div class="au-hinweis">${gText(a.hinweis)}</div>`:'') + a.text.split('<br>').map(gText).join('<br>') + weg;
 }
 const auRech = a => { const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(a.rechnung||''); return m ? m[3]+'-'+m[2]+'-'+m[1] : ''; };
-const auSub = a => ({abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'kein Termin im Kalender', a.nachweis && a.nachweis!=='entfällt' ? (a.app?'geprüft ':'Nachweis zurück ')+auTag(a.nachweis) : ''].filter(Boolean).join(' · '),
+const auSub = a => a.haken && a.haken.length ? AU_HEISST[a.haken[a.haken.length-1].gruppe]+', abgehakt '+auHakenTag(a)+(a.rechnung ? ' · Rechnung '+a.rechnung.split(' vom ')[0] : '') : ({abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'kein Termin im Kalender', a.nachweis && a.nachweis!=='entfällt' ? (a.app?'geprüft ':'Nachweis zurück ')+auTag(a.nachweis) : ''].filter(Boolean).join(' · '),
   pruefen: a.termin ? 'letzter Termin '+auTag(a.termin) : 'Auftrag vom '+auTag(a.beauftragt)+' · kein Termin',
   nachweis: a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) : 'Auftrag vom '+auTag(a.beauftragt),
   laeuft: a.app ? 'angefordert '+auTag(a.beauftragt) : 'fertig am '+auTag(a.termin)+(a.fortschritt && a.fortschritt[1]>1 ? ` · ${a.fortschritt[0]} von ${a.fortschritt[1]} Terminen vorbei` : ''),
@@ -2063,9 +2099,10 @@ const auSub = a => ({abrechnen: [a.gereinigt ? 'gereinigt '+auTag(a.gereinigt) :
 const auOrt = s => { const m = /^(.*?)(?:, \d{5} ([^(]*))?(?:\s*\((.*)\))?$/.exec(s); return m && m[1] ? [m[1], [(m[3]||''), (m[2]||'').trim()].filter(Boolean).join(' · ')] : [s,'']; };
 function auKachel(a){
   const [t,f] = AU_GRUPPEN[a.gruppe], [strasse,ort] = auOrt(a.titel), alt = a.gruppe === 'zahlung' && auRech(a) ? gTage(auRech(a)) : null;
-  return `<button type="button" class="kk-kachel v-kachel ${f==='blau'||f==='grau'?'':f}" data-aufall="${a.i}"><span class="oben"><span class="bild" aria-hidden="true">${esc(kKuerzel(a.titel))}</span><span class="name" title="${esc(a.titel)}">${esc(strasse)}</span></span>${ort?`<span class="was">${esc(ort)}</span>`:''}`
+  const knopf = auHakbar(a) ? `<button type="button" class="au-fertig" data-aufertig="${a.i}" title="${esc(AU_HEISST[a.gruppe])}" aria-label="${esc('Erledigt: '+strasse+', '+AU_HEISST[a.gruppe])}">${ikon('check')}Erledigt</button>` : '';
+  return `<div class="au-karte${knopf?' mit':''}"><button type="button" class="kk-kachel v-kachel ${f==='blau'||f==='grau'?'':f}" data-aufall="${a.i}"><span class="oben"><span class="bild" aria-hidden="true">${esc(kKuerzel(a.titel))}</span><span class="name" title="${esc(a.titel)}">${esc(strasse)}</span></span>${ort?`<span class="was">${esc(ort)}</span>`:''}`
     + `<span class="ort">${esc(a.kunde)}${a.nr?' · '+esc(a.nr):''}</span><span class="au-balken" title="${esc(auSchritte(a).map(([n,w,c]) => n+(c==='ja'?' ✓':'')).join(', '))}">${auSchritte(a).map(x => `<i class="${x[2]}"></i>`).join('')}</span><span class="ort ganz">${esc(auSub(a))}</span>`
-    + `<span class="unten" style="justify-content:space-between">${a.betrag!=null?`<b>${geur(a.betrag)}</b>`:'<span class="neben klein">ohne Betrag</span>'}${badge(alt!=null ? (alt < 1 ? 'seit heute' : alt === 1 ? 'seit 1 Tag' : 'seit '+alt+' Tagen') : t, f==='rot'?'orange':f)}</span></button>`;
+    + `<span class="unten" style="justify-content:space-between">${a.betrag!=null?`<b>${geur(a.betrag)}</b>`:'<span class="neben klein">ohne Betrag</span>'}${badge(alt!=null ? (alt < 1 ? 'seit heute' : alt === 1 ? 'seit 1 Tag' : 'seit '+alt+' Tagen') : t, f==='rot'?'orange':f)}</span></button>${knopf}</div>`;
 }
 const auAlle = () => AU.auftraege.map((a,i) => ({...a, i})), auG = (l, ...g) => l.filter(a => g.includes(a.gruppe));
 const auSumme = l => { const m = l.filter(a => a.betrag!=null), o = l.length-m.length; return (m.length ? geur(gSumme(m,a=>a.betrag))+' netto' : '')+(o ? (m.length?', ':'')+o+' ohne Betrag' : '') || 'nichts offen'; };
@@ -2073,7 +2110,7 @@ const auGitter = (l, leer) => { const z = AUF.alle ? l : l.slice(0,48); return l
 const auZu = (teil, k, t) => `<a class="mm-link" href="#auftraege/${teil}" data-auzu="${esc(k)}">${t}</a>`;
 function auUebersicht(){
   const l = auAlle(), tun = auG(l,'abrechnen','pruefen'), farbe = ['#0b2a5b','#0369a1','#b45309'];
-  const karte = (k,i) => { const x = l.filter(a => a.kunde===k), offen = x.filter(a => a.gruppe!=='bezahlt'), z = (t,teil,g) => { const n = auG(x,g).length; return `<li><a href="#auftraege/${teil}" data-auzu="${esc(k)}">${t}</a><span>${n && g==='abrechnen' ? badge(n,'orange') : n && g==='pruefen' ? badge(n,'gelb') : n}</span></li>`; };
+  const karte = (k,i) => { const x = l.filter(a => a.kunde===k), offen = x.filter(a => !['bezahlt','erledigt'].includes(a.gruppe)), z = (t,teil,g) => { const n = auG(x,g).length; return `<li><a href="#auftraege/${teil}" data-auzu="${esc(k)}">${t}</a><span>${n && g==='abrechnen' ? badge(n,'orange') : n && g==='pruefen' ? badge(n,'gelb') : n}</span></li>`; };
     return `<div class="karte lg-karte" style="--lg:${farbe[i%3]}"><h2>${esc(k)}</h2><span class="neben klein">${auG(x,'bezahlt').length} schon bezahlt</span><div class="zahlen"><b>${offen.length}</b><span>offen</span></div><ul>${z('Jetzt abrechnen','abrechnen','abrechnen')}${z('Bitte prüfen','abrechnen','pruefen')}${z('Nachweis fehlt','abrechnen','nachweis')}${z('Geplant','laufend','laeuft')}${z('Zahlung offen','zahlung','zahlung')}</ul><div class="fussz"><a class="mm-link" href="${esc(AU.wege[k].url)}" target="_blank" rel="noopener">${esc(AU.wege[k].knopf)}</a></div></div>`; };
   return '<div class="gitter g4 abschnitt">'+gKpi('Jetzt abrechnen', auG(l,'abrechnen').length, auSumme(auG(l,'abrechnen')))+gKpi('Bitte prüfen', auG(l,'pruefen').length, 'Termin oder Zuordnung unklar')+gKpi('Nachweis fehlt', auG(l,'nachweis').length, 'danach Rechnung')+gKpi('Zahlung offen', auG(l,'zahlung').length, auSumme(auG(l,'zahlung')))+'</div>'
     + '<div class="abschnitt lg-karten">'+Object.keys(AU.wege).map(karte).join('')+'</div>'
@@ -2084,8 +2121,8 @@ const AU_TEILE = {
   abrechnen: l => [['abrechnen','Gereinigt, aber keine Rechnung gefunden'],['pruefen','Termin fehlt oder etwas passt nicht zusammen'],['nachweis','Rückmeldung vom Kunden fehlt, danach Rechnung']].map(([g,u],i) => { const x = auG(l,g).sort((a,b) => (a.gereinigt||a.beauftragt).localeCompare(b.gereinigt||b.beauftragt)); return !x.length && i ? '' : vTitel(AU_GRUPPEN[g][0], x.length+' · '+u, i ? 'v-titel' : '')+auGitter(x,'Zurzeit ist nichts abzurechnen.'); }).join(''),
   laufend: l => { const x = auG(l,'laeuft').sort((a,b) => (a.termin||'9999').localeCompare(b.termin||'9999')); return vTitel('Geplant oder in Arbeit', x.length+(x.length===1?' Auftrag':' Aufträge')+', nächster Termin zuerst')+auGitter(x,'Kein laufender Auftrag.'); },
   zahlung: l => { const x = auG(l,'zahlung').sort((a,b) => auRech(a).localeCompare(auRech(b))); return vTitel('Rechnung geschrieben, Zahlung offen', auSumme(x)+', älteste zuerst')+auGitter(x,'Alles bezahlt.')+'<p class="gt-hinweis">„seit … Tagen“ zählt ab Rechnungsdatum, nicht ab Fälligkeit. Gemahnt wird auf der Seite Geld.</p>'; },
-  bezahlt: l => { const x = auG(l,'bezahlt').sort((a,b) => (b.bezahlt||'').localeCompare(a.bezahlt||'')); return vTitel('Bezahlt', x.length+', neueste zuerst')+auGitter(x,'Noch nichts bezahlt.'); }};
-const AU_IN = {abrechnen:['abrechnen','pruefen','nachweis'], laufend:['laeuft'], zahlung:['zahlung'], bezahlt:['bezahlt']};
+  bezahlt: l => { const x = auG(l,'bezahlt').sort((a,b) => (b.bezahlt||'').localeCompare(a.bezahlt||'')); return vTitel('Bezahlt', x.length+', neueste zuerst')+auGitter(x,'Noch nichts bezahlt.')+(auG(l,'erledigt').length ? vTitel('Von dir geprüft und erledigt', String(auG(l,'erledigt').length), 'v-titel')+auGitter(auG(l,'erledigt'),'') : ''); }};
+const AU_IN = {abrechnen:['abrechnen','pruefen','nachweis'], laufend:['laeuft'], zahlung:['zahlung'], bezahlt:['bezahlt','erledigt']};
 function auNurListe(){
   if(AUF.teil === 'uebersicht'){ $('au-liste').innerHTML = auUebersicht(); return; }
   const w = AUF.wort.trim(), basis = auG(auAlle(), ...AU_IN[AUF.teil]).filter(a => !w || lWort([a.titel,a.ort,a.nr,a.kunde,a.rechnung,a.text].join(' '), w));
@@ -2104,7 +2141,9 @@ function auSeite(teil){
 function auFenster(i){
   const a = AU.auftraege[i]; if(!a) return; const [t,f] = AU_GRUPPEN[a.gruppe];
   $('f-ikon').innerHTML = ikon('truck'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = a.titel; $('f-reiter').innerHTML = '';
-  $('f-inhalt').innerHTML = `<div class="wo-detail${gVerdeckt?' verdeckt':''}"><p>${badge(t,f==='rot'?'orange':f)} ${esc(a.kunde)}${a.nr?' · Auftrag '+esc(a.nr):''}${a.betrag!=null?' · '+geur(a.betrag)+' netto':''}${a.rechnung?' · Rechnung '+esc(a.rechnung):''}</p>`+auDetail(a)+'</div>';
+  $('f-inhalt').innerHTML = `<div class="wo-detail${gVerdeckt?' verdeckt':''}"><p>${badge(t,f==='rot'?'orange':f)} ${esc(a.kunde)}${a.nr?' · Auftrag '+esc(a.nr):''}${a.betrag!=null?' · '+geur(a.betrag)+' netto':''}${a.rechnung?' · Rechnung '+esc(a.rechnung):''}</p>`+auDetail(a)
+    + (auHakbar(a) ? `<div class="au-hand"><button type="button" class="btn btn-p" data-aufertig="${i}">Erledigt</button><span class="neben klein">heißt: ${esc(AU_HEISST[a.gruppe])}</span></div>` : '')
+    + (AUH.rows && a.haken.length ? `<div class="au-hand"><button type="button" class="btn btn-o" data-auzurueck="${esc(a.haken[a.haken.length-1].id)}">Haken zurücknehmen</button><span class="neben klein">erledigt am ${auHakenTag(a)}</span></div>` : '')+'</div>';
   $('schleier').classList.add('an');
 }
 function auStarten(){
@@ -2112,6 +2151,13 @@ function auStarten(){
   $('au-stand').textContent = 'Von der Beauftragung bis zum Geldeingang · Stand ' + new Date(AU.stand).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
   const s = $('s-auftraege');
   s.addEventListener('input', e => { if(e.target.id === 'au-suche'){ AUF.wort = e.target.value; AUF.alle = false; auNurListe(); } });
+  auAnwenden();
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-aufertig]'), z = e.target.closest('[data-auzurueck]'); if(!f && !z) return;
+    $('schleier').classList.remove('an');
+    if(f){ f.disabled = true; auhSetzen(+f.dataset.aufertig); } else auhZurueck(z.dataset.auzurueck).then(() => meldung('Haken zurückgenommen'), x => meldung('Nicht zurückgenommen: '+x.message));
+  });
+  window.addEventListener('focus', () => { if(AUH.rows) auhLaden(); });
   s.addEventListener('click', e => {
     const zu = e.target.closest('[data-auzu]'); if(zu){ AUF.kunde = zu.dataset.auzu; AUF.wort = ''; return; }
     const a = e.target.closest('[data-aufall]'); if(a) return auFenster(+a.dataset.aufall);
@@ -2121,7 +2167,7 @@ function auStarten(){
 }
 auStarten();
 const WO_STAND = {abrechnen:['Jetzt abrechnen','orange'], pruefen:['Rechnung prüfen','gelb'], nachweis:['Nachweis fehlt','blau'], teil:['Teiltermin','grau'],
-  geplant:['Geplant','grau'], berechnet:['Berechnet','gruen'], bezahlt:['Bezahlt','gruen']};
+  geplant:['Geplant','grau'], berechnet:['Berechnet','gruen'], bezahlt:['Bezahlt','gruen'], erledigt:['Erledigt','gruen']};
 const WO_TAGE = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const woPlus = (iso, n) => { const [j,m,t] = iso.split('-').map(Number); return isoTag(new Date(j, m-1, t+n)); };
 const woMontag = iso => { const [j,m,t] = iso.split('-').map(Number); return woPlus(iso, -((new Date(j, m-1, t).getDay()+6)%7)); };
@@ -2162,13 +2208,17 @@ woZeigen();
 
 Object.assign(DB, {token:Sitz.token, api:Sitz.api, abmelden(){ Sitz.abmelden(); }});
 start();
+try { const y = +sessionStorage.getItem('acs-hoehe'); sessionStorage.removeItem('acs-hoehe'); if(y) requestAnimationFrame(() => window.scrollTo(0, y)); } catch(e){}
+if(typeof auhLaden === 'function') auhLaden();
 DB.start().then(renderArbeit, e => { renderArbeit(); meldung('Aufgaben nicht erreichbar: '+e.message); });
 Sitz.fertig();
+let zuletzt = Date.now(); ['pointerdown','keydown','wheel','touchmove'].forEach(n => document.addEventListener(n, () => { zuletzt = Date.now(); }, {passive:true, capture:true}));
 setInterval(async () => {
+  if(!document.hidden && Date.now()-zuletzt < 45000) return;
   try { const [k] = await Sitz.api('GET', '/rest/v1/dashboard_stand?select=gebaut&quelle=eq.kern');
-    const beschaeftigt = [...document.querySelectorAll('#arbeit input')].some(x => x.value) || document.querySelector('.schleier.an, .kk-form') || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || location.hash === '#winter/blatt';
-    if(k && k.gebaut !== window.__GEBAUT && !beschaeftigt) location.reload(); } catch(e){}
-}, 300000);
+    const beschaeftigt = [...document.querySelectorAll('#arbeit input')].some(x => x.value) || document.querySelector('.schleier.an, .kk-form, #meldung.an') || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || location.hash === '#winter/blatt';
+    if(k && k.gebaut !== window.__GEBAUT && !beschaeftigt){ try { sessionStorage.setItem('acs-hoehe', String(Math.round(window.scrollY))); } catch(e){} location.reload(); } } catch(e){}
+}, 60000);
 </script>
 <script>
 window.Sitz = (() => {
