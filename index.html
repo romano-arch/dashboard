@@ -1561,7 +1561,7 @@ const KT = [['uebersicht','Übersicht'],['liste','Alle Kunden'],['objekte','Obje
 const KF = {teil:'uebersicht', wort:{}, sort:'gross', lg:'', wahl:{liste:'aktiv', objekte:'', zahlungen:'spaet', ansprechpartner:''}, alle:false, spAlle:false, ap:null};
 const kLink = k => '<a class="lf-name" href="#kunden/'+encodeURIComponent(k.nr)+'">'+esc(k.name)+'</a>';
 const kSum = (k, j, bis) => gSumme(Array.from({length:bis}, (_,i) => (k.m||{})[gM(j,i+1)]||0), x => x);
-const kZeit = () => { if(G) return gUmsatz(); const [,m,j] = KD.skyStand.split('.').map(Number); return m > 1 ? {j, m:m-1} : {j:j-1, m:12}; };
+const kZeit = () => { const [t,m,j] = KD.skyStand.split('.').map(Number); return new Date(j,m,0).getDate()-t < 4 ? {j, m} : m > 1 ? {j, m:m-1} : {j:j-1, m:12}; };
 const kOffen = k => G ? G.posten.filter(p => p.kd === k.nr && p.offen).map(p => ({nr:p.nr, d:p.d, f:p.f, b:p.offen})).sort((a,b) => a.f.localeCompare(b.f)) : k.offen;
 const kSpaet = l => l.filter(p => gTage(p.f) > 0 && (p.offen ?? p.b) > 0);  
 const LG = [['U','Unterhaltsreinigung','wiederkehrend'],['G','Nur Glasreinigung','kommen von Zeit zu Zeit'],['B','Bauendreinigung','einzelne Bauvorhaben'],['W','Winterdienst und Außenflächen','nach Saison'],['S','Sonderreinigung und Sonstiges','einzelne Aufträge']], LG_KURZ = {U:'Unterhalt', G:'Glas', B:'Bauend', W:'Winterdienst/Außen', S:'Sonstiges'};
