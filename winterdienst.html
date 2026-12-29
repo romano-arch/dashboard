@@ -165,6 +165,8 @@ KUNDEN.forEach(k=>k.objekte.forEach(o=>{o.grp=k.grp;OBJ[o.id]=o;o.pos.forEach(p=
 const preis=(p,d,art)=>{let x=null;p.preise.forEach(e=>{if(e.ab<=d)x=e});return x?x[art]:null};
 const aktiv=(o,d)=>!o.ab||o.ab<=d;
 const pauschGilt=(o,ym)=>!!o.pauschale&&(!o.pauschale.bis||ym<=o.pauschale.bis);
+const nachlassSatz=(o,X)=>o.nachlass&&new Set(X.map(e=>e.d+"|"+e.t)).size>=(o.nachlassAb||1)?o.nachlass:0;
+const nachlassText=o=>`−${o.nachlass*100} % Nachlass${o.nachlassAb?" ab "+o.nachlassAb+". Einsatz im Monat":""}`;
 const KEY="acs_winterdienst_probe";
 let E=[];
 let nidZ=0;const nid=()=>"e"+Date.now().toString(36)+"-"+(nidZ++).toString(36)+"-"+Math.random().toString(36).slice(2,10);
@@ -181,7 +183,7 @@ function renderErf(){
       <button class="btn btn-s" data-g="${k.grp}" data-a="s">alle streuen</button></div>`;
     obs.forEach(o=>{
       h+=`<div class="obj"><div class="oh"><b>${o.titel.split(" / ")[0]}</b><small>${o.firma} · Kd ${o.kd}</small>
-        ${o.ab?`<span class="badge bg">neu ab ${dDE(o.ab)}</span>`:""}${o.nachlass?`<span class="badge bm">−10 % Nachlass</span>`:""}
+        ${o.ab?`<span class="badge bg">neu ab ${dDE(o.ab)}</span>`:""}${o.nachlass?`<span class="badge bm">${nachlassText(o)}</span>`:""}
         ${o.pruefen?`<span class="badge by">${o.pruefen}</span>`:""}
         ${pauschGilt(o,d.slice(0,7))?`<span class="badge bb">Pauschale ${eur(o.pauschale.betrag)} / Monat${o.pauschale.bis?" · bis "+o.pauschale.bis.split("-").reverse().join("/"):""}</span>`:""}
         ${stufeBadge(o.id+"|"+d.slice(0,7))}</div>`;
@@ -274,7 +276,7 @@ function renderEin(){
         k.objekte.filter(o=>aktiv(o,d)&&(offen||o.pos.some(p=>byP[p.id]))).forEach(o=>{
           const lk=LK.has(lockKey(o.id,d));
           h+=`<div class="obj"><div class="oh"><b>${o.kurz||o.titel.split(" / ")[0]}</b><small>${o.firma} · Kd ${o.kd}</small>
-            ${o.nachlass?`<span class="badge bm">−10 % Nachlass</span>`:""}${stufeBadge(lockKey(o.id,d))}</div>`;
+            ${o.nachlass?`<span class="badge bm">${nachlassText(o)}</span>`:""}${stufeBadge(lockKey(o.id,d))}</div>`;
           o.pos.filter(p=>offen||byP[p.id]).forEach(p=>{
             const e=byP[p.id],rs=preis(p,d,"rs"),s=preis(p,d,"s"),r=preis(p,d,"r");
             h+=`<div class="pos e${r!=null?" r3":""}"><span class="n">${p.n}</span>
@@ -355,7 +357,7 @@ function berechne(){
       rows+=`<tr><td>${dDE(e.d)}</td><td>${txt}${o.pos.length>1&&p.lvRS?`<br><span class="hint">${p.n} – ${art}</span>`:""}</td><td class="r">1 pauschal</td><td class="r">${pr==null?'<span class="warn">Preis fehlt</span>':eur(pr)}</td></tr>`});
     if(inPausch.length)rows+=`<tr><td></td><td class="hint">${inPausch.length} Einsätze in der Pauschale enthalten: ${inPausch.join(", ")}</td><td></td><td></td></tr>`;
     const lk=o.id+"|"+m,istLock=LK.has(lk);
-    let nl=0;if(o.nachlass){nl=-Math.round(net*o.nachlass*100)/100;rows+=`<tr><td>${rdat}</td><td>abzüglich Nachlass ${o.nachlass*100} %</td><td class="r">1 pauschal</td><td class="r">${eur(nl)}</td></tr>`}
+    let nl=0;const nls=nachlassSatz(o,X);if(nls){nl=-Math.round(net*nls*100)/100;rows+=`<tr><td>${rdat}</td><td>abzüglich Nachlass ${nls*100} %</td><td class="r">1 pauschal</td><td class="r">${eur(nl)}</td></tr>`}
     const n2=Math.round((net+nl)*100)/100,mw=Math.round(n2*19)/100;
     const br=Math.round((n2+mw)*100)/100;
     ges+=n2;gesB+=br;anz++;stz[ST[lk]||"offen"]++;

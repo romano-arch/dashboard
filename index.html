@@ -1915,7 +1915,7 @@ const wiPlus = (m, n) => { const [j,x] = m.split('-').map(Number), d = new Date(
 function wiRech(m){
   return wiObj.map(o => {
     const x = wiE.filter(e => e.d.startsWith(m) && (wiPos.get(e.p)||{}).o === o).sort((a,b) => (a.d+a.t).localeCompare(b.d+b.t)), pa = o.pauschale && (!o.pauschale.bis || m <= o.pauschale.bis) && o.pauschale.monate.includes(+m.slice(5)) && (!o.ab || o.ab <= m+'-01') ? o.pauschale : null;
-    const pr = x.map(e => wiPreis(wiPos.get(e.p), e.d, e.a)), roh = (pa ? pa.betrag : 0)+gSumme(pr, n => n), nl = o.nachlass ? wiRund(roh*o.nachlass) : 0;
+    const pr = x.map(e => wiPreis(wiPos.get(e.p), e.d, e.a)), roh = (pa ? pa.betrag : 0)+gSumme(pr, n => n), nl = o.nachlass && new Set(x.map(e => e.d+'|'+e.t)).size >= (o.nachlassAb||1) ? wiRund(roh*o.nachlass) : 0;
     return {o, m, x, pa, pr, nl, netto:wiRund(roh-nl), fehlt:pr.filter(n => n == null).length, st:wiST[o.id+'|'+m] || 'offen'};
   }).filter(r => r.x.length || r.pa);
 }
@@ -1970,7 +1970,7 @@ function wiRechnungen(){
 function wiObjekte(){
   const w = WIF.wort.trim(), h = vHeute(), basis = wiObj.filter(o => !w || lWort([o.name,o.firma,o.titel,o.kd,...o.pos.map(p => p.n)].join(' '), w)), l = basis.filter(o => !WIF.gruppe || o.k.grp === WIF.gruppe);
   return wiKnoepfe('gruppe', wiGruppen(o => o.k.grp), basis)+vTitel('Objekte im Winterdienst', l.length+(l.length === 1 ? ' Objekt' : ' Objekte'))+(l.length ? '<div class="kk-gitter">'+l.map(o => { const neu = o.ab && o.ab > h;
-    return '<button type="button" class="kk-kachel v-kachel '+(o.pruefen ? 'gelb' : neu ? 'grau' : '')+'" data-wiobj="'+esc(o.id)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(o.name))+'</span><span class="name" title="'+esc(o.name)+'">'+esc(o.name)+'</span></span><span class="was">'+esc(o.firma)+'</span><span class="ort">Kunde '+esc(o.kd)+' · '+o.pos.length+(o.pos.length === 1 ? ' Fläche' : ' Flächen')+'</span><span class="unten">'+(neu ? badge('neu ab '+gKurz(o.ab),'gruen') : '')+(o.pauschale ? badge('Pauschale','blau') : '')+(o.nachlass ? badge(o.nachlass*100+' % Nachlass','grau') : '')+(o.pruefen ? badge(o.pruefen,'gelb') : '')+'</span></button>'; }).join('')+'</div>' : '<div class="karte leer">Kein Objekt gefunden.</div>');
+    return '<button type="button" class="kk-kachel v-kachel '+(o.pruefen ? 'gelb' : neu ? 'grau' : '')+'" data-wiobj="'+esc(o.id)+'"><span class="oben"><span class="bild" aria-hidden="true">'+esc(kKuerzel(o.name))+'</span><span class="name" title="'+esc(o.name)+'">'+esc(o.name)+'</span></span><span class="was">'+esc(o.firma)+'</span><span class="ort">Kunde '+esc(o.kd)+' · '+o.pos.length+(o.pos.length === 1 ? ' Fläche' : ' Flächen')+'</span><span class="unten">'+(neu ? badge('neu ab '+gKurz(o.ab),'gruen') : '')+(o.pauschale ? badge('Pauschale','blau') : '')+(o.nachlass ? badge(o.nachlass*100+' % Nachlass'+(o.nachlassAb ? ' ab '+o.nachlassAb+'. Einsatz' : ''),'grau') : '')+(o.pruefen ? badge(o.pruefen,'gelb') : '')+'</span></button>'; }).join('')+'</div>' : '<div class="karte leer">Kein Objekt gefunden.</div>');
 }
 function wiFenster(titel, inhalt){
   $('f-ikon').innerHTML = ikon('snowflake'); $('f-ikon').className = 'ikon'; $('f-titel').textContent = titel; $('f-reiter').innerHTML = '';
@@ -1988,7 +1988,7 @@ function wiRechFenster(id){
 }
 function wiObjFenster(id){
   const o = wiObj.find(x => x.id === id); if(!o) return; const h = vHeute(), pr = e => ['rs','r','s'].filter(a => e[a] !== undefined && !(a === 'r' && e[a] == null)).map(a => wiArt[a]+' '+(e[a] == null ? 'nach Absprache' : e[a] === 0 ? 'in der Pauschale' : geur(e[a]))).join('<br>');
-  wiFenster(o.name, '<p class="neben" style="margin:0 0 10px;overflow-wrap:anywhere">'+esc(o.firma)+' · Kunde '+esc(o.kd)+'<br>'+esc(o.titel)+'</p>'+(o.pauschale ? '<p style="margin:0 0 10px">'+badge('Pauschale','blau')+' '+geur(o.pauschale.betrag)+' je Monat, November bis März'+(o.pauschale.bis ? ', letztmals '+o.pauschale.bis.split('-').reverse().join('/') : '')+'</p>' : '')+(o.nachlass ? '<p style="margin:0 0 10px">'+o.nachlass*100+' % Nachlass auf die Monatsrechnung</p>' : '')
+  wiFenster(o.name, '<p class="neben" style="margin:0 0 10px;overflow-wrap:anywhere">'+esc(o.firma)+' · Kunde '+esc(o.kd)+'<br>'+esc(o.titel)+'</p>'+(o.pauschale ? '<p style="margin:0 0 10px">'+badge('Pauschale','blau')+' '+geur(o.pauschale.betrag)+' je Monat, November bis März'+(o.pauschale.bis ? ', letztmals '+o.pauschale.bis.split('-').reverse().join('/') : '')+'</p>' : '')+(o.nachlass ? '<p style="margin:0 0 10px">'+o.nachlass*100+' % Nachlass auf die Monatsrechnung'+(o.nachlassAb ? ', erst ab '+o.nachlassAb+' Einsätzen im Monat' : '')+'</p>' : '')
     + '<ul class="v-akt">'+o.pos.map(p => { const g = p.preise.filter((e,i) => e.ab > h || !p.preise[i+1] || p.preise[i+1].ab > h); return '<li><b>'+esc(p.n)+'</b>'+g.map(e => '<br><span class="neben">'+(e.ab > h ? '<b>ab '+kdDatum(e.ab)+':</b> ' : '')+pr(e)+'</span>').join('')+'</li>'; }).join('')+'</ul><p class="gt-hinweis">Netto je Einsatz. Preise ändert Claude auf Zuruf im Blatt.</p>');
 }
 const WI_TEILE = {uebersicht:wiUebersicht, einsaetze:wiEinsaetze, rechnungen:wiRechnungen, objekte:wiObjekte};
